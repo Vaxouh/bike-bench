@@ -67,8 +67,8 @@ dialog textarea{width:100%;height:120px;font:12px ui-monospace,monospace}
 dialog::backdrop{background:#0008}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media print{
- @page{size:A4 portrait;margin:8mm}
- body{display:block;overflow:visible;background:#fff}
+ @page{size:A4 portrait;margin:0}
+ body{display:block;overflow:visible;background:#fff;padding:8mm!important}
  .top,.tabs,details.fiches,dialog,.saved,.vbar,#tip,#form,#bnav{display:none!important}
  #scroll{overflow:visible}
  #sh tr.fz td{position:static}
@@ -179,6 +179,8 @@ body.atelier #bnav button{min-height:68px;font-size:14px}
 #zfl{display:none!important}body.zopen #zfl{display:flex!important;bottom:calc(122px + env(safe-area-inset-bottom))}#zaa{display:none;position:fixed;right:10px;bottom:calc(68px + env(safe-area-inset-bottom));z-index:31;width:44px;height:44px;border-radius:12px;border:1px solid #184F95;background:#184F95;color:#fff;font:700 15px system-ui;box-shadow:0 2px 6px rgba(0,0,0,.25);opacity:.85}@media(max-width:760px){#zaa{display:block}}body.fopen #zaa,body.fopen #zfl{display:none!important}
 #mq{display:none!important}#menu .mh::before{content:'Choisir un tableau';color:#fff;font-weight:700;font-size:16px;align-self:center;flex:1}
 @media print{.vbar,#tip,#form,#bnav{display:none!important}body.vform #scroll{display:block!important}}
+
+@media print{tr.lg4,tr.lgt,#zaa,#zfl{display:none!important}}
 </style>
 <style id="gen">.s0{background:#184F95;color:#FFFFFF;font-weight:700;font-size:18.7px;text-align:center;vertical-align:middle;white-space:pre-wrap}
 .s1{font-size:13.3px;vertical-align:middle;white-space:pre-wrap}
@@ -358,7 +360,7 @@ body.atelier #bnav button{min-height:68px;font-size:14px}
   <div class="srow"><div><b>Imprimer / PDF</b><small>L'onglet affiché, sur une page A4 quand c'est possible.</small></div><button class="btn" id="sPrint">Imprimer</button></div>
   <div class="srow" id="rPdf" hidden><div><b>PDF pour le client</b><small>Version propre de la fiche affichée : sans légende, sans aides ni sources.</small></div><button class="btn" id="sPdf">PDF client</button></div>
   <div class="srow"><div><b>Installer l'appli</b><small id="iHelp">Menu ⋮ du navigateur, puis « Installer l'application » ou « Ajouter à l'écran d'accueil ». Ensuite elle marche aussi sans réseau.</small></div><button class="btn" id="sInstall" hidden>Installer</button></div>
-  <div class="srow"><div><b>Version</b><small>Version 28 déc. 2026 · n°5 (bouton Aa, sans recherche dans Onglets).</small></div></div>
+  <div class="srow"><div><b>Version</b><small>Version 28 déc. 2026 · n°7 (PDF sans en-tête, légende ni bouton Aa).</small></div></div>
   <div class="srow"><div><b>Sauvegarde</b><small>Copier tes fiches pour les garder ailleurs ou les passer sur un autre appareil.</small></div><button class="btn" id="sBackup">Ouvrir</button></div>
   <div class="srow"><div><b>Aide</b><small>Revoir le guide de démarrage.</small></div><button class="btn" id="sHelp">Afficher</button></div>
   <p style="margin:14px 0 0;text-align:right"><button class="btn w" id="sClose" style="border-color:#0004">Fermer</button></p>
@@ -1348,7 +1350,7 @@ function renderSheet(i){
  $('#fiches').hidden=!(s.edit.length&&i!==0);fillSaves();
  document.querySelectorAll('.tabs button').forEach((b,j)=>b.classList.toggle('on',+b.dataset.i===i));
  $('#curName').textContent=s.name;$('#bHome').style.visibility=i===0?'hidden':'visible';$('#bPrev').disabled=navTo(i,-1)===null;$('#bNext').disabled=navTo(i,1)===null;
- document.title=s.name+' · Vaxouh';history.replaceState(null,'','#'+i);
+ document.title=s.name+'';history.replaceState(null,'','#'+i);
  document.body.classList.remove('fopen');updNav();setView();
 }
 function grow(t){t.style.height='auto';t.style.height=t.scrollHeight+'px';}
