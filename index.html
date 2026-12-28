@@ -180,6 +180,9 @@ body.atelier #bnav button{min-height:68px;font-size:14px}
 #mq{display:none!important}#menu .mh::before{content:'Choisir un tableau';color:#fff;font-weight:700;font-size:16px;align-self:center;flex:1}
 @media print{.vbar,#tip,#form,#bnav{display:none!important}body.vform #scroll{display:block!important}}
 
+#phead{display:none}
+@media print{#phead.on{display:flex!important;justify-content:space-between;align-items:baseline;font:700 15px sans-serif;color:#0f3d5e;padding:0 2px 6px;border-bottom:2px solid #184F95;margin-bottom:6px}}
+@media (max-width:760px){#bFall{display:none!important}}
 body.pr tr.lg4,body.pr tr.lgt,body.pr tr.hxr{display:none!important}
 @media print{tr.lg4,tr.lgt,tr.hxr,#zaa,#zfl{display:none!important}td.hxa,td.hxa *{color:transparent!important;text-decoration:none!important}html,body{height:auto!important}*{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}td.hx{color:transparent!important;background:#fff!important;border-color:#fff!important;box-shadow:none!important}td.hxt{color:transparent!important}#sh td{position:static!important}}
 </style>
@@ -341,6 +344,7 @@ body.pr tr.lg4,body.pr tr.lgt,body.pr tr.hxr{display:none!important}
     <input id="fName" type="text" placeholder="Nom (client, vélo)">
     <button class="btn" id="fSave">Enregistrer</button>
     <button class="btn d" id="fReset">Remettre à zéro</button>
+    <button class="btn" id="fAllBtn">Toutes mes fiches</button>
     <button class="btn w pcl" id="fClose" style="border-color:#0004">Fermer</button>
     <span id="fMsg" style="font-size:13px;color:#3b4a5c"></span>
   </div>
@@ -354,6 +358,7 @@ body.pr tr.lg4,body.pr tr.lgt,body.pr tr.hxr{display:none!important}
   <button id="nFich"><span class="bi">🗂</span>Fiches</button>
   <button id="nSet"><span class="bi">⚙</span>Réglages</button>
 </nav>
+<dialog id="fall"><b>Mes fiches enregistrées</b><p style="margin:6px 0 10px;font-size:13px;color:#3b4a5c">Toutes les fiches de tes 4 onglets client. « Ouvrir » va dans le bon onglet et charge la fiche.</p><div id="fallList"></div><p><button class="btn w" id="fallClose" style="border-color:#0004">Fermer</button> <span id="fallMsg" style="font-size:13px"></span></p></dialog>
 <dialog id="set">
   <b style="font-size:17px">Réglages</b>
   <div class="srow"><div><b>Mode atelier</b><small>Gros boutons et gros champs, écran qui reste allumé, contrastes renforcés. Pratique avec des gants ou les mains sales.</small></div><label class="tg"><input type="checkbox" id="tAtelier" aria-label="Mode atelier"><i></i></label></div>
@@ -361,7 +366,8 @@ body.pr tr.lg4,body.pr tr.lgt,body.pr tr.hxr{display:none!important}
   <div class="srow"><div><b>Imprimer / PDF</b><small>L'onglet affiché, sur une page A4 quand c'est possible.</small></div><button class="btn" id="sPrint">Imprimer</button></div>
   <div class="srow" id="rPdf" hidden><div><b>PDF pour le client</b><small>Version propre de la fiche affichée : sans légende, sans aides ni sources.</small></div><button class="btn" id="sPdf">PDF client</button></div>
   <div class="srow"><div><b>Installer l'appli</b><small id="iHelp">Menu ⋮ du navigateur, puis « Installer l'application » ou « Ajouter à l'écran d'accueil ». Ensuite elle marche aussi sans réseau.</small></div><button class="btn" id="sInstall" hidden>Installer</button></div>
-  <div class="srow"><div><b>Version</b><small>Version 28 déc. 2026 · n°11 (sauvegarde par fichier).</small></div></div>
+  <div class="srow"><div><b>Nom de l'atelier (en haut des PDF)</b><small>Écris-le une fois, tu peux le changer quand tu veux. Il s'affiche seulement sur les PDF et les impressions, avec la date que tu as remplie dans le document.</small><input type="text" id="atName" maxlength="60" placeholder="Ex. : Atelier Jonathan" style="width:100%;margin-top:6px;font-size:16px;padding:8px;border:1px solid #b9c4d4;border-radius:8px"></div></div>
+  <div class="srow"><div><b>Version</b><small>Version 28 déc. 2026 · n°16 (en-tête PDF : nom ou date).</small></div></div>
   <div class="srow"><div><b>Sauvegarde</b><small>Télécharger un fichier de sauvegarde, puis l'importer sur un autre appareil.</small></div><button class="btn" id="sBackup">Ouvrir</button></div>
   <div class="srow"><div><b>Aide</b><small>Revoir le guide de démarrage.</small></div><button class="btn" id="sHelp">Afficher</button></div>
   <p style="margin:14px 0 0;text-align:right"><button class="btn w" id="sClose" style="border-color:#0004">Fermer</button></p>
@@ -1357,14 +1363,14 @@ function renderSheet(i){
 function grow(t){t.style.height='auto';t.style.height=t.scrollHeight+'px';}
 function refresh(){const s=SH[cur];
  recs.forEach(rec=>{if(rec.st<0)return;
-  const v=raw(s.name,rec.r,rec.c);const t=fmt(v,M.nf[rec.st]);rec.v=v;rec.t=t;
+  const v=raw(s.name,rec.r,rec.c);const t=fmt(v,isDateRec(s,rec)?'dd/mm/yyyy':M.nf[rec.st]);rec.v=v;rec.t=t;
   if(rec.inp){if(document.activeElement!==rec.inp){
     if(rec.inp.tagName==='SELECT'){let found=[...rec.inp.options].some(o=>o.value===t);if(!found&&t!==''){const op=document.createElement('option');op.value=t;op.textContent=t;rec.inp.append(op);}rec.inp.value=t;}
     else{rec.inp.value=t;if(rec.inp.tagName==='TEXTAREA')grow(rec.inp);}}}
   else if(rec.a)rec.a.textContent=t;
   else if(rec.f||rec.td.textContent!==t)rec.td.textContent=t;});
  applyCF();chipUpd();syncForm();}
-function commit(rec,val){const s=SH[cur];const k=rec.r+','+rec.c;const p=parseIn(val);
+function commit(rec,val){const s=SH[cur];const k=rec.r+','+rec.c;if(isDateRec(s,rec))val=normDate(val);const p=parseIn(val);
  setRaw(s.name,k,p);(S.ed[s.name]=S.ed[s.name]||{})[k]=p;
  // si identique à l'origine, ne garde pas
  const o=orig[s.name][k];if(o===p||(o==null&&p==null))delete S.ed[s.name][k];persist();refresh();flash();}
@@ -1475,7 +1481,7 @@ function descOf(i){if(i===0)return "Choisis un tableau dans la liste ci-dessous,
  for(const g of GROUPS)for(const x of g.items)if(x.n===SH[i].name)return x.d;return '';}
 function applyUI(){const fs=(S.ui.fs||1)*(S.ui.atelier?1.2:1);document.documentElement.style.setProperty('--fs',fs);
  document.body.classList.toggle('atelier',!!S.ui.atelier);$('#tAtelier').checked=!!S.ui.atelier;$('#bAtelier').classList.toggle('on',!!S.ui.atelier);}
-function updNav(){$('#nHome').classList.toggle('on',cur===0);const ok=CLIENT.has(SH[cur].name);$('#fiches').hidden=!ok;$('#nFich').hidden=!ok;$('#nFich').classList.remove('on');if(!ok)document.body.classList.remove('fopen');}
+function updNav(){$('#nHome').classList.toggle('on',cur===0);const ok=CLIENT.has(SH[cur].name);$('#fiches').hidden=!ok;$('#nFich').hidden=false;$('#nFich').classList.remove('on');if(!ok)document.body.classList.remove('fopen');}
 function setView(){updPdf();const m=curMode();document.body.classList.toggle('vform',m==='form');
  const ok=formOK(cur);$('#vsw').hidden=!ok;$('#vForm').textContent=cur===0?'Tuiles':'Formulaire';
  $('#vForm').classList.toggle('on',m==='form');$('#vTab').classList.toggle('on',m==='table');
@@ -1489,7 +1495,25 @@ $('#tipOk').onclick=()=>{S.ui.seen=1;persist();$('#tip').hidden=true;};
 $('#sHelp').onclick=()=>{$('#set').close();$('#tip').hidden=false;};
 $('#nHome').onclick=()=>show(0);$('#nMenu').onclick=openMenu;
 const fpanel=o=>{document.body.classList.toggle('fopen',o);$('#fiches').open=o;$('#nFich').classList.toggle('on',o);};
-$('#nFich').onclick=()=>fpanel(!document.body.classList.contains('fopen'));$('#fClose').onclick=()=>fpanel(false);
+const FALLN=["Fiche de diagnostic vélo","Contrôle avant remise au client","Devis client (pièces, MO, TVA)","Carnet d'entretien du vélo"];
+let armFD=null;
+function fallFill(){const L=$('#fallList');L.replaceChildren();let n=0;
+ FALLN.forEach(sn=>{const m=(S.saves&&S.saves[sn])||{};const ks=Object.keys(m);if(!ks.length)return;n+=ks.length;
+  const h=document.createElement('div');h.textContent=sn;h.style.cssText='font-weight:700;color:#184F95;margin:10px 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.04em';L.append(h);
+  ks.forEach(k=>{const r=document.createElement('div');r.style.cssText='display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid #e1e7ef';
+   const t=document.createElement('span');t.textContent=k;t.style.cssText='flex:1;min-width:0;word-break:break-word';
+   const o=document.createElement('button');o.className='btn';o.textContent='Ouvrir';
+   o.onclick=()=>{const i=SH.findIndex(x=>x.name===sn);if(i<0)return;$('#fall').close();show(i);S.ed[sn]=JSON.parse(JSON.stringify(m[k]));persist();applyEdits(sn,S.ed[sn]);refresh();setView();flash('✓ Fiche chargée');};
+   const d=document.createElement('button');d.className='btn d';d.textContent='Supprimer';
+   d.onclick=()=>{const id=sn+'|'+k;if(armFD!==id){armFD=id;d.textContent='Confirmer ?';setTimeout(()=>{if(armFD===id){armFD=null;d.textContent='Supprimer';}},3500);return;}armFD=null;delete S.saves[sn][k];persist();fillSaves();fallFill();};
+   r.append(t,o,d);L.append(r);});});
+ if(!n){const e=document.createElement('p');e.textContent='Aucune fiche enregistrée pour le moment. Ouvre la fiche de diagnostic, le contrôle, le devis ou le carnet, remplis-la, puis « Enregistrer ».';e.style.cssText='font-size:14px;color:#3b4a5c';L.append(e);}}
+function fallOpen(){fallFill();try{$('#fall').showModal()}catch(e){$('#fall').setAttribute('open','')}}
+$('#fAllBtn').onclick=()=>{fpanel(false);fallOpen();};
+$('#fallClose').onclick=()=>$('#fall').close();
+$('#nFich').onclick=()=>{if(CLIENT.has(SH[cur].name))fpanel(!document.body.classList.contains('fopen'));else fallOpen();};
+const bAll=el('button','btn');bAll.id='bFall';bAll.innerHTML='<span class="ic ico">🗂</span><span class="lb opt">Fiches</span>';bAll.onclick=fallOpen;$('#bPrint').after(bAll);
+$('#fClose').onclick=()=>fpanel(false);
 $('#nSet').onclick=()=>{try{$('#set').showModal()}catch(e){$('#set').setAttribute('open','')}};$('#sClose').onclick=()=>$('#set').close();
 $('#sMinus').onclick=()=>textSize(-1);$('#sPlus').onclick=()=>textSize(1);$('#sFit').onclick=()=>textSize(0);$('#sAll').onclick=()=>{fitAll();};
 $('#sPrint').onclick=()=>{$('#set').close();setTimeout(()=>{try{window.print()}catch(e){}},200);};
@@ -1634,6 +1658,12 @@ const CLIENT=new Set(['Fiche de diagnostic vélo','Contrôle avant remise au cli
 function clientRows(s,i,tb){if(!CLIENT.has(s.name))return;const rw=[...tb.rows];rw[0].classList.add('cx');let cut=-1;
  for(let r=1;r<rw.length&&cut<0;r++){const c=s.cells.find(x=>x[0]===r&&x[1]===0);const t=c&&typeof c[3]==='string'?c[3]:'';if(/^(\d+\.\s*)?(À RETENIR|SOURCES)/.test(t))cut=r;}
  if(cut>0)for(let r=cut;r<rw.length;r++)rw[r].classList.add('cx');}
+function isDateRec(s,rec){if(rec._d!==undefined)return rec._d;const c=s.cells.find(x=>x[0]===rec.r&&x[1]===0);return rec._d=rec.c>0&&/^Date\b/i.test(String((c&&c[3])||'').trim());}
+function normDate(v){const t=String(v).trim();let m;
+ if((m=/^(\d{2})(\d{2})(\d{4})$/.exec(t)))return m[1]+'/'+m[2]+'/'+m[3];
+ if((m=/^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(t)))return m[3]+'/'+m[2]+'/'+m[1];
+ if((m=/^(\d{1,2})[.\-\s](\d{1,2})[.\-\s](\d{2,4})$/.exec(t)))return m[1]+'/'+m[2]+'/'+m[3];
+ return t;}
 function hdrRows(s,i,tb){if(i===0)return;const rw=[...tb.rows];const h0=s.cells.find(x=>x[0]===5&&x[1]===0);
  if(h0&&String(h0[3]||'').trim()==='Donnée'&&rw[5])rw[5].classList.add('hxr');
  const c=rw[0]&&rw[0].cells[0];if(c&&/Accueil/.test(c.textContent))c.classList.add('hxa');}
@@ -1641,12 +1671,17 @@ function helpRows(s,i,tb){if(i===0)return;const h0=s.cells.find(x=>x[0]===5&&x[1
  if(!h0||!h2||!/^aide$/i.test(String(h2[3]||'').trim()))return;let end=s.nrows;
  for(let r=6;r<s.nrows;r++){const c=s.cells.find(x=>x[0]===r&&x[1]===0);if(c&&c[2]===h0[2]){end=r;break;}}
  const rw=[...tb.rows];for(let r=5;r<end&&r<rw.length;r++){let col=0;[...rw[r].cells].forEach(td=>{if(col>=2)td.classList.add(r===5?'hxt':'hx');col+=td.colSpan||1;});}}
+const phead=document.createElement('div');phead.id='phead';$('#scroll').insertBefore(phead,$('#wrap'));
+$('#atName').value=S.ui.atName||'';$('#atName').oninput=e=>{S.ui.atName=e.target.value.trim();persist();};
+function docDate(){const s=SH[cur];const r=recs.find(x=>x.c>0&&x.t&&isDateRec(s,x)&&/^\d{2}\/\d{2}\/\d{4}$/.test(x.t));return r?r.t:'';}
+function fillHead(){const nm=(S.ui.atName||'').trim(),dt=cur===0?'':docDate();phead.replaceChildren();phead.classList.remove('on');if((!nm&&!dt)||cur===0)return 0;
+ const a=document.createElement('span');a.textContent=nm;const b=document.createElement('span');b.textContent=dt;phead.append(a,b);phead.classList.add('on');return 40;}
 let _pz=null,_ph='';
 addEventListener('beforeprint',()=>{const w=$('#wrap'),t=document.getElementById('sh');if(!w||!t||!SH[cur])return;_pz=w.style.zoom;_ph=t.style.height;
- document.body.classList.add('pr');w.style.zoom=1;t.style.height='';const tw=SH[cur].colw.reduce((x,y)=>x+y,0)+4,th=t.offsetHeight||1;
- const PW=728,PH=1035;const z=Math.max(.3,Math.min(PW/tw,PH/th));w.style.zoom=z;
+ const hh=fillHead();document.body.classList.add('pr');w.style.zoom=1;t.style.height='';const tw=SH[cur].colw.reduce((x,y)=>x+y,0)+4,th=t.offsetHeight||1;
+ const PW=728,PH=1035-hh;const z=Math.max(.3,Math.min(PW/tw,PH/th));w.style.zoom=z;
  if(th*z<PH)t.style.height=Math.min(PH/z,th*1.6)+'px';});
-addEventListener('afterprint',()=>{const w=$('#wrap'),t=document.getElementById('sh');document.body.classList.remove('pr');if(w&&_pz!==null){w.style.zoom=_pz;t.style.height=_ph;_pz=null;}});
+addEventListener('afterprint',()=>{const w=$('#wrap'),t=document.getElementById('sh');document.body.classList.remove('pr');phead.classList.remove('on');if(w&&_pz!==null){w.style.zoom=_pz;t.style.height=_ph;_pz=null;}});
 function pdfClient(){document.body.classList.add('pdfc');const done=()=>{document.body.classList.remove('pdfc');removeEventListener('afterprint',done);};addEventListener('afterprint',done);setTimeout(()=>{try{window.print()}catch(e){done();}},60);}
 const bPdf=el('button','btn');bPdf.id='bPdf';bPdf.hidden=true;bPdf.innerHTML='<span class="ic ico">📄</span><span class="lb opt">PDF client</span>';$('#bPrint').after(bPdf);
 bPdf.onclick=pdfClient;$('#sPdf').onclick=()=>{$('#set').close();setTimeout(pdfClient,200);};
