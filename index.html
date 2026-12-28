@@ -361,8 +361,8 @@ body.pr tr.lg4,body.pr tr.lgt,body.pr tr.hxr{display:none!important}
   <div class="srow"><div><b>Imprimer / PDF</b><small>L'onglet affiché, sur une page A4 quand c'est possible.</small></div><button class="btn" id="sPrint">Imprimer</button></div>
   <div class="srow" id="rPdf" hidden><div><b>PDF pour le client</b><small>Version propre de la fiche affichée : sans légende, sans aides ni sources.</small></div><button class="btn" id="sPdf">PDF client</button></div>
   <div class="srow"><div><b>Installer l'appli</b><small id="iHelp">Menu ⋮ du navigateur, puis « Installer l'application » ou « Ajouter à l'écran d'accueil ». Ensuite elle marche aussi sans réseau.</small></div><button class="btn" id="sInstall" hidden>Installer</button></div>
-  <div class="srow"><div><b>Version</b><small>Version 28 déc. 2026 · n°10 (PDF : sans Accueil ni Donnée/Valeur).</small></div></div>
-  <div class="srow"><div><b>Sauvegarde</b><small>Copier tes fiches pour les garder ailleurs ou les passer sur un autre appareil.</small></div><button class="btn" id="sBackup">Ouvrir</button></div>
+  <div class="srow"><div><b>Version</b><small>Version 28 déc. 2026 · n°11 (sauvegarde par fichier).</small></div></div>
+  <div class="srow"><div><b>Sauvegarde</b><small>Télécharger un fichier de sauvegarde, puis l'importer sur un autre appareil.</small></div><button class="btn" id="sBackup">Ouvrir</button></div>
   <div class="srow"><div><b>Aide</b><small>Revoir le guide de démarrage.</small></div><button class="btn" id="sHelp">Afficher</button></div>
   <p style="margin:14px 0 0;text-align:right"><button class="btn w" id="sClose" style="border-color:#0004">Fermer</button></p>
 </dialog>
@@ -372,12 +372,12 @@ body.pr tr.lg4,body.pr tr.lgt,body.pr tr.hxr{display:none!important}
 </dialog>
 <dialog id="dlg">
   <b>Sauvegarde de tes fiches</b>
-  <p>Tes saisies sont gardées dans ce navigateur, sur cet appareil. Pour les mettre à l'abri ou les passer sur un autre appareil : copie le texte ci-dessous, colle-le dans tes notes ou un mail, puis recolle-le ici pour importer.</p>
+  <p>Tes saisies sont gardées dans ce navigateur, sur cet appareil. Pour les mettre à l'abri ou les passer sur un autre appareil : télécharge le fichier de sauvegarde, puis importe-le sur l'autre appareil.</p><p><button class="btn" id="dlfile">Télécharger le fichier</button> <span id="dmsg"></span></p><p><b>Importer un fichier</b> (remplace les saisies de cet appareil)</p><p><input type="file" id="impfile" accept=".json,application/json,text/plain"></p><details><summary>Ou copier / coller le texte</summary>
   <textarea id="exp" readonly></textarea>
   <p><button class="btn" id="copy">Copier</button> <span id="cmsg"></span></p>
   <p><b>Importer</b> (remplace les saisies de cet appareil)</p>
   <textarea id="imp" placeholder="Colle ici le texte de sauvegarde"></textarea>
-  <p><button class="btn" id="doimp">Importer</button> <button class="btn w" id="close" style="border-color:#0004">Fermer</button> <span id="imsg"></span></p>
+  <p><button class="btn" id="doimp">Importer le texte</button></p></details><p><button class="btn w" id="close" style="border-color:#0004">Fermer</button> <span id="imsg"></span></p>
 </dialog>
 <script>/*!
  * Copyright (c) HANDSONCODE sp. z o. o.
@@ -1493,6 +1493,8 @@ $('#nFich').onclick=()=>fpanel(!document.body.classList.contains('fopen'));$('#f
 $('#nSet').onclick=()=>{try{$('#set').showModal()}catch(e){$('#set').setAttribute('open','')}};$('#sClose').onclick=()=>$('#set').close();
 $('#sMinus').onclick=()=>textSize(-1);$('#sPlus').onclick=()=>textSize(1);$('#sFit').onclick=()=>textSize(0);$('#sAll').onclick=()=>{fitAll();};
 $('#sPrint').onclick=()=>{$('#set').close();setTimeout(()=>{try{window.print()}catch(e){}},200);};
+$('#dlfile').onclick=()=>{try{const d=new Date(),p2=n=>String(n).padStart(2,'0');const b=new Blob([JSON.stringify(S)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='sauvegarde-atelier-'+d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())+'.json';document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1000);$('#dmsg').textContent='Fichier téléchargé.';}catch(e){$('#dmsg').textContent='Téléchargement impossible : utilise le texte ci-dessous.';}};
+$('#impfile').onchange=()=>{const f=$('#impfile').files&&$('#impfile').files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$('#imp').value=String(r.result||'');$('#doimp').click();$('#impfile').value='';};r.onerror=()=>{$('#imsg').textContent='Fichier illisible.';};r.readAsText(f);};
 $('#sBackup').onclick=()=>{$('#set').close();$('#bBackup').click();};
 let wl=null;async function wake(on){try{if(on&&'wakeLock' in navigator){if(!wl)wl=await navigator.wakeLock.request('screen');}else if(wl){await wl.release();wl=null;}}catch(e){wl=null;}}
 document.addEventListener('visibilitychange',()=>{if(S.ui.atelier&&document.visibilityState==='visible'){wl=null;wake(true);}});
