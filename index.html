@@ -1425,10 +1425,10 @@ $('#mq').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();c
 addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openMenu();}});
 
 /* ---------- zoom ---------- */
-function setZoom(z){zoom=Math.max(0.25,Math.min(2,z));$('#wrap').style.zoom=zoom;}
+function setZoom(z){zoom=Math.max(0.25,Math.min(3,z));$('#wrap').style.zoom=zoom;}
 function fit(){if(!$('#scroll').clientWidth)return;const w=SH[cur].colw.reduce((a,b)=>a+b,0)+4;const av=$('#scroll').clientWidth-2;
- const narrow=av<760;setZoom(narrow?Math.max(0.28,Math.min(1,av/w)):Math.min(1,av/w));tbl.classList.toggle('stk',SH[cur].colw[0]*zoom<av*.42&&w*zoom>av+4);}
-function textSize(d){if(document.body.classList.contains('vform')){const f=d===0?1:Math.max(.8,Math.min(1.6,Math.round(((S.ui.fs||1)+d*0.1)*10)/10));S.ui.fs=f;persist();applyUI();}else if(d===0)fit();else setZoom(zoom+d*0.1);}
+ const narrow=av<760;setZoom((narrow?Math.max(0.5,Math.min(1,av/w)):Math.min(1,av/w))*zmul());tbl.classList.toggle('stk',SH[cur].colw[0]*zoom<av*.42&&w*zoom>av+4);}
+function textSize(d){if(document.body.classList.contains('vform')){const f=d===0?1:Math.max(.8,Math.min(1.6,Math.round(((S.ui.fs||1)+d*0.1)*10)/10));S.ui.fs=f;persist();applyUI();}else if(d===0){S.ui.zm=1;persist();fit();}else{S.ui.zm=Math.max(.6,Math.min(2.5,(S.ui.zm||1)*(d>0?1.15:1/1.15)));persist();fit();}}
 $('#zIn').onclick=()=>textSize(1);$('#zOut').onclick=()=>textSize(-1);$('#zFit').onclick=()=>textSize(0);
 let rz,lw=innerWidth;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(innerWidth!==lw){lw=innerWidth;if(!document.body.classList.contains('vform'))fit();}},150);});
 let savedH=[];
@@ -1615,7 +1615,9 @@ function legendRows(s,i,tb){if(i===0)return;const rw=[...tb.rows];const leg=[];
  const paint=()=>{const o=lgOpen();sp.textContent=o?'▾ Légende des couleurs (toucher pour masquer)':'▸ Légende des couleurs : orange = à remplir, jaune = au choix, vert = résultat (toucher pour voir)';document.body.classList.toggle('lgc',!o);};
  tr.onclick=()=>{S.ui.lgo=!lgOpen();persist();paint();fit();};paint();rw[leg[0]].before(tr);}
 const lgOpen=()=>S.ui.lgo===undefined?true:!!S.ui.lgo;
-$('#fzIn').onclick=()=>setZoom(zoom+0.1);$('#fzOut').onclick=()=>setZoom(zoom-0.1);$('#fzFit').onclick=()=>fit();
+$('#fzIn').onclick=()=>textSize(1);$('#fzOut').onclick=()=>textSize(-1);$('#fzFit').onclick=()=>fitAll();
+function zmul(){const root=parseFloat(getComputedStyle(document.documentElement).fontSize)||16;return (S.ui.zm||1)*Math.max(.85,Math.min(2,root/16));}
+function fitAll(){const w=SH[cur].colw.reduce((a,b)=>a+b,0)+4,av=$('#scroll').clientWidth-2;S.ui.zm=1;persist();setZoom(Math.max(.28,Math.min(1,av/w)));tbl.classList.toggle('stk',SH[cur].colw[0]*zoom<av*.42&&w*zoom>av+4);}
 const CLIENT=new Set(['Fiche de diagnostic vélo','Contrôle avant remise au client','Devis client (pièces, MO, TVA)',"Carnet d'entretien du vélo"]);
 function clientRows(s,i,tb){if(!CLIENT.has(s.name))return;const rw=[...tb.rows];rw[0].classList.add('cx');let cut=-1;
  for(let r=1;r<rw.length&&cut<0;r++){const c=s.cells.find(x=>x[0]===r&&x[1]===0);const t=c&&typeof c[3]==='string'?c[3]:'';if(/^(\d+\.\s*)?(À RETENIR|SOURCES)/.test(t))cut=r;}
