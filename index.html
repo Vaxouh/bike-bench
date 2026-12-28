@@ -176,9 +176,8 @@ body.atelier #bnav button{min-height:68px;font-size:14px}
  #fin .flds{grid-template-columns:1fr}
 }
 @media (min-width:761px){.vh{max-width:70%}}
-#zfl{display:none!important}
+#zfl{display:none!important}body.zopen #zfl{display:flex!important;bottom:calc(122px + env(safe-area-inset-bottom))}#zaa{display:none;position:fixed;right:10px;bottom:calc(68px + env(safe-area-inset-bottom));z-index:31;width:44px;height:44px;border-radius:12px;border:1px solid #184F95;background:#184F95;color:#fff;font:700 15px system-ui;box-shadow:0 2px 6px rgba(0,0,0,.25);opacity:.85}@media(max-width:760px){#zaa{display:block}}body.fopen #zaa,body.fopen #zfl{display:none!important}
 #mq{display:none!important}#menu .mh::before{content:'Choisir un tableau';color:#fff;font-weight:700;font-size:16px;align-self:center;flex:1}
-#scroll{touch-action:pan-x pan-y}
 @media print{.vbar,#tip,#form,#bnav{display:none!important}body.vform #scroll{display:block!important}}
 </style>
 <style id="gen">.s0{background:#184F95;color:#FFFFFF;font-weight:700;font-size:18.7px;text-align:center;vertical-align:middle;white-space:pre-wrap}
@@ -343,7 +342,7 @@ body.atelier #bnav button{min-height:68px;font-size:14px}
     <span id="fMsg" style="font-size:13px;color:#3b4a5c"></span>
   </div>
 </details>
-<div id="zfl" aria-label="Zoom"><button id="fzOut" aria-label="Réduire">A−</button><button id="fzFit" aria-label="Ajuster à la largeur">↔</button><button id="fzIn" aria-label="Agrandir">A+</button></div><div id="form"><div id="fin"></div></div>
+<button id="zaa" aria-label="Taille du texte">Aa</button><div id="zfl" aria-label="Zoom"><button id="fzOut" aria-label="Réduire">A−</button><button id="fzFit" aria-label="Ajuster à la largeur">↔</button><button id="fzIn" aria-label="Agrandir">A+</button></div><div id="form"><div id="fin"></div></div>
 <div id="scroll"><div id="hbox"></div><div id="wrap"><table id="sh"></table></div></div>
 <div class="tabs" id="tabs"></div>
 <nav id="bnav" aria-label="Navigation principale">
@@ -355,11 +354,11 @@ body.atelier #bnav button{min-height:68px;font-size:14px}
 <dialog id="set">
   <b style="font-size:17px">Réglages</b>
   <div class="srow"><div><b>Mode atelier</b><small>Gros boutons et gros champs, écran qui reste allumé, contrastes renforcés. Pratique avec des gants ou les mains sales.</small></div><label class="tg"><input type="checkbox" id="tAtelier" aria-label="Mode atelier"><i></i></label></div>
-  <div class="srow"><div><b>Taille du texte</b><small>Sur téléphone : pince le tableau avec deux doigts pour zoomer, touche deux fois pour revenir à la taille normale.</small></div><div class="bt"><button class="btn" id="sMinus">A−</button><button class="btn" id="sPlus">A+</button><button class="btn" id="sFit">Normal</button><button class="btn" id="sAll">Tout voir</button></div></div>
+  <div class="srow"><div><b>Taille du texte</b><small>Agrandir ou réduire ce que tu vois. Sur téléphone, le bouton « Aa » (en bas à droite) donne aussi ces réglages.</small></div><div class="bt"><button class="btn" id="sMinus">A−</button><button class="btn" id="sPlus">A+</button><button class="btn" id="sFit">Normal</button><button class="btn" id="sAll">Tout voir</button></div></div>
   <div class="srow"><div><b>Imprimer / PDF</b><small>L'onglet affiché, sur une page A4 quand c'est possible.</small></div><button class="btn" id="sPrint">Imprimer</button></div>
   <div class="srow" id="rPdf" hidden><div><b>PDF pour le client</b><small>Version propre de la fiche affichée : sans légende, sans aides ni sources.</small></div><button class="btn" id="sPdf">PDF client</button></div>
   <div class="srow"><div><b>Installer l'appli</b><small id="iHelp">Menu ⋮ du navigateur, puis « Installer l'application » ou « Ajouter à l'écran d'accueil ». Ensuite elle marche aussi sans réseau.</small></div><button class="btn" id="sInstall" hidden>Installer</button></div>
-  <div class="srow"><div><b>Version</b><small>Version 28 déc. 2026 · n°4 (zoom au pincement, sans boutons flottants, sans recherche).</small></div></div>
+  <div class="srow"><div><b>Version</b><small>Version 28 déc. 2026 · n°5 (bouton Aa, sans recherche dans Onglets).</small></div></div>
   <div class="srow"><div><b>Sauvegarde</b><small>Copier tes fiches pour les garder ailleurs ou les passer sur un autre appareil.</small></div><button class="btn" id="sBackup">Ouvrir</button></div>
   <div class="srow"><div><b>Aide</b><small>Revoir le guide de démarrage.</small></div><button class="btn" id="sHelp">Afficher</button></div>
   <p style="margin:14px 0 0;text-align:right"><button class="btn w" id="sClose" style="border-color:#0004">Fermer</button></p>
@@ -1620,16 +1619,10 @@ function legendRows(s,i,tb){if(i===0)return;const rw=[...tb.rows];const leg=[];
  tr.onclick=()=>{S.ui.lgo=!lgOpen();persist();paint();fit();};paint();rw[leg[0]].before(tr);}
 const lgOpen=()=>S.ui.lgo===undefined?true:!!S.ui.lgo;
 $('#fzIn').onclick=()=>textSize(1);$('#fzOut').onclick=()=>textSize(-1);$('#fzFit').onclick=()=>fitAll();
-(function(){const sc=$('#scroll');let p0=null,lastT=0,lx=0,ly=0;
-const dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
-sc.addEventListener('touchstart',e=>{if(e.touches.length===2){const r=sc.getBoundingClientRect();const fx=(e.touches[0].clientX+e.touches[1].clientX)/2-r.left,fy=(e.touches[0].clientY+e.touches[1].clientY)/2-r.top;
- const z0=zoom;p0={d:dist(e.touches),z0:z0,cx:(sc.scrollLeft+fx)/z0,cy:(sc.scrollTop+fy)/z0,base:z0/zmul(),rf:zmul()/(S.ui.zm||1)};e.preventDefault();}
- else if(e.touches.length===1){const t=e.touches[0],n=Date.now();const tg=e.target;
-  if(n-lastT<320&&Math.hypot(t.clientX-lx,t.clientY-ly)<30&&!(tg.closest&&tg.closest('input,select,textarea,button,a'))){S.ui.zm=1;persist();fit();lastT=0;}else{lastT=n;lx=t.clientX;ly=t.clientY;}}},{passive:false});
-sc.addEventListener('touchmove',e=>{if(p0&&e.touches.length===2){e.preventDefault();const r=sc.getBoundingClientRect();const fx=(e.touches[0].clientX+e.touches[1].clientX)/2-r.left,fy=(e.touches[0].clientY+e.touches[1].clientY)/2-r.top;
- setZoom(p0.z0*dist(e.touches)/p0.d);sc.scrollLeft=p0.cx*zoom-fx;sc.scrollTop=p0.cy*zoom-fy;}},{passive:false});
-const end=e=>{if(p0&&e.touches.length<2){S.ui.zm=Math.max(.4,Math.min(4,zoom/(p0.base*p0.rf)));persist();p0=null;lastT=0;}};
-sc.addEventListener('touchend',end);sc.addEventListener('touchcancel',end);})();
+(function(){let tm;const cl=()=>document.body.classList.remove('zopen');
+$('#zaa').onclick=()=>{document.body.classList.toggle('zopen');clearTimeout(tm);tm=setTimeout(cl,6000);};
+['fzIn','fzOut','fzFit'].forEach(id=>$('#'+id).addEventListener('click',()=>{clearTimeout(tm);tm=setTimeout(cl,6000);}));
+$('#scroll').addEventListener('scroll',()=>{if(document.body.classList.contains('zopen')){clearTimeout(tm);tm=setTimeout(cl,2500);}},{passive:true});})();
 function zmul(){const root=parseFloat(getComputedStyle(document.documentElement).fontSize)||16;return (S.ui.zm||1)*Math.max(.85,Math.min(2,root/16));}
 function fitAll(){const w=SH[cur].colw.reduce((a,b)=>a+b,0)+4,av=$('#scroll').clientWidth-2;S.ui.zm=1;persist();setZoom(Math.max(.28,Math.min(1,av/w)));tbl.classList.remove('stk');}
 const CLIENT=new Set(['Fiche de diagnostic vélo','Contrôle avant remise au client','Devis client (pièces, MO, TVA)',"Carnet d'entretien du vélo"]);
