@@ -181,6 +181,7 @@ body.atelier #bnav button{min-height:68px;font-size:14px}
 @media print{.vbar,#tip,#form,#bnav{display:none!important}body.vform #scroll{display:block!important}}
 
 #phead{display:none}
+#mlist button{position:relative;padding-right:48px}.stf{position:absolute;right:6px;top:50%;transform:translateY(-50%);font-style:normal;font-size:24px;line-height:1;color:#c98a00;padding:8px;cursor:pointer}#fin .tile{position:relative;padding-right:46px}#fin .tile .stf{top:10px;transform:none}.bkn{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#fff6cc;border:1px solid #e6d27a;border-radius:10px;padding:8px 12px;margin:0 0 8px;font-size:13.5px}.bkn span{flex:1 1 200px}
 @media print{#phead.on{display:flex!important;justify-content:space-between;align-items:baseline;font:700 15px sans-serif;color:#0f3d5e;padding:0 2px 6px;border-bottom:2px solid #184F95;margin-bottom:6px}}
 @media (max-width:760px){#bFall{display:none!important}}
 body.pr tr.lg4,body.pr tr.lgt,body.pr tr.hxr{display:none!important}
@@ -358,7 +359,7 @@ body.pr tr.lg4,body.pr tr.lgt,body.pr tr.hxr{display:none!important}
   <button id="nFich"><span class="bi">🗂</span>Fiches</button>
   <button id="nSet"><span class="bi">⚙</span>Réglages</button>
 </nav>
-<dialog id="fall"><b>Mes fiches enregistrées</b><p style="margin:6px 0 10px;font-size:13px;color:#3b4a5c">Toutes les fiches de tes 4 onglets client. « Ouvrir » va dans le bon onglet et charge la fiche.</p><div id="fallList"></div><p><button class="btn w" id="fallClose" style="border-color:#0004">Fermer</button> <span id="fallMsg" style="font-size:13px"></span></p></dialog>
+<dialog id="fall"><b>Mes fiches enregistrées</b><p style="margin:6px 0 10px;font-size:13px;color:#3b4a5c">Toutes les fiches de tes 4 onglets client. « Ouvrir » va dans le bon onglet et charge la fiche.</p><div id="fallBk"></div><input type="search" id="fallQ" placeholder="Chercher un client ou un vélo…" aria-label="Chercher une fiche" style="width:100%;font-size:16px;padding:8px;border:1px solid #b9c4d4;border-radius:8px;margin-bottom:6px"><div id="fallList"></div><p><button class="btn w" id="fallClose" style="border-color:#0004">Fermer</button> <span id="fallMsg" style="font-size:13px"></span></p></dialog>
 <dialog id="set">
   <b style="font-size:17px">Réglages</b>
   <div class="srow"><div><b>Mode atelier</b><small>Gros boutons et gros champs, écran qui reste allumé, contrastes renforcés. Pratique avec des gants ou les mains sales.</small></div><label class="tg"><input type="checkbox" id="tAtelier" aria-label="Mode atelier"><i></i></label></div>
@@ -367,7 +368,7 @@ body.pr tr.lg4,body.pr tr.lgt,body.pr tr.hxr{display:none!important}
   <div class="srow" id="rPdf" hidden><div><b>PDF pour le client</b><small>Version propre de la fiche affichée : sans légende, sans aides ni sources.</small></div><button class="btn" id="sPdf">PDF client</button></div>
   <div class="srow"><div><b>Installer l'appli</b><small id="iHelp">Menu ⋮ du navigateur, puis « Installer l'application » ou « Ajouter à l'écran d'accueil ». Ensuite elle marche aussi sans réseau.</small></div><button class="btn" id="sInstall" hidden>Installer</button></div>
   <div class="srow"><div><b>Nom de l'atelier (en haut des PDF)</b><small>Écris-le une fois, tu peux le changer quand tu veux. Il s'affiche seulement sur les PDF et les impressions, avec la date que tu as remplie dans le document.</small><input type="text" id="atName" maxlength="60" placeholder="Ex. : Atelier Jonathan" style="width:100%;margin-top:6px;font-size:16px;padding:8px;border:1px solid #b9c4d4;border-radius:8px"></div></div>
-  <div class="srow"><div><b>Version</b><small>Version 28 déc. 2026 · n°16 (en-tête PDF : nom ou date).</small></div></div>
+  <div class="srow"><div><b>Version</b><small>Version 28 déc. 2026 · n°17 (fiches triées, favoris, rappel de sauvegarde).</small></div></div>
   <div class="srow"><div><b>Sauvegarde</b><small>Télécharger un fichier de sauvegarde, puis l'importer sur un autre appareil.</small></div><button class="btn" id="sBackup">Ouvrir</button></div>
   <div class="srow"><div><b>Aide</b><small>Revoir le guide de démarrage.</small></div><button class="btn" id="sHelp">Afficher</button></div>
   <p style="margin:14px 0 0;text-align:right"><button class="btn w" id="sClose" style="border-color:#0004">Fermer</button></p>
@@ -1401,7 +1402,7 @@ function applyCF(){const s=SH[cur];if(!s.cf.length)return;
   });});}
 
 /* ---------- navigation ---------- */
-function show(i){renderSheet(i);}
+function show(i){renderSheet(i);noteRecent(i);}
 function openLink(l){const p=parseLink(l);if(!p)return;if(p.url){window.open(p.url,'_blank');return;}
  const i=byName[p.sheet];if(i===undefined)return;show(i);}
 $('#bHome').onclick=()=>show(0);
@@ -1455,7 +1456,7 @@ function fillSaves(){const n=SH[cur].name;const m=S.saves[n]||{};const sel=$('#f
  const names=Object.keys(m);if(!names.length){const o=document.createElement('option');o.textContent='(aucune fiche enregistrée)';o.value='';sel.append(o);}
  names.forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=k;sel.append(o);});$('#fMsg').textContent='';}
 $('#fSave').onclick=()=>{const n=SH[cur].name;const nm=$('#fName').value.trim();if(!nm){$('#fMsg').textContent='Écris un nom (client, vélo).';return;}
- (S.saves[n]=S.saves[n]||{})[nm]=JSON.parse(JSON.stringify(S.ed[n]||{}));persist();fillSaves();$('#fSel').value=nm;$('#fMsg').textContent='Enregistrée.';flash('✓ Fiche enregistrée');};
+ (S.saves[n]=S.saves[n]||{})[nm]=JSON.parse(JSON.stringify(S.ed[n]||{}));(S.meta=S.meta||{});(S.meta[n]=S.meta[n]||{})[nm]=Date.now();persist();fillSaves();$('#fSel').value=nm;$('#fMsg').textContent='Enregistrée.';flash('✓ Fiche enregistrée');};
 $('#fLoad').onclick=()=>{const n=SH[cur].name;const k=$('#fSel').value;const f=(S.saves[n]||{})[k];if(!f)return;S.ed[n]=JSON.parse(JSON.stringify(f));persist();applyEdits(n,S.ed[n]);refresh();$('#fMsg').textContent='Fiche chargée.';flash('✓ Fiche chargée');};
 let armD=false,armR=false;
 $('#fDel').onclick=function(){const n=SH[cur].name;const k=$('#fSel').value;if(!k)return;if(!armD){armD=true;this.textContent='Confirmer ?';setTimeout(()=>{armD=false;this.textContent='Supprimer';},3500);return;}
@@ -1487,7 +1488,7 @@ function setView(){updPdf();const m=curMode();document.body.classList.toggle('vf
  $('#vForm').classList.toggle('on',m==='form');$('#vTab').classList.toggle('on',m==='table');
  $('#vh').textContent=descOf(cur);
  if(m==='form'){buildForm();$('#form').scrollTo(0,0);}else{recs.forEach(r=>{r.fin=null;r.fres=null;});}
- $('#hbox').replaceChildren(...(m==='table'&&cur===0?[heroEl()]:[]));if(m==='table')fit();
+ $('#hbox').replaceChildren(...(m==='table'&&cur===0?[heroEl(),...(()=>{const k=backupBanner();return k?[k]:[]})()]:[]));if(m==='table')fit();
  $('#scroll').scrollTo(0,0);}
 $('#vForm').onclick=()=>{S.ui.mode='form';persist();setView();};
 $('#vTab').onclick=()=>{S.ui.mode='table';persist();setView();};
@@ -1497,19 +1498,20 @@ $('#nHome').onclick=()=>show(0);$('#nMenu').onclick=openMenu;
 const fpanel=o=>{document.body.classList.toggle('fopen',o);$('#fiches').open=o;$('#nFich').classList.toggle('on',o);};
 const FALLN=["Fiche de diagnostic vélo","Contrôle avant remise au client","Devis client (pièces, MO, TVA)","Carnet d'entretien du vélo"];
 let armFD=null;
-function fallFill(){const L=$('#fallList');L.replaceChildren();let n=0;
- FALLN.forEach(sn=>{const m=(S.saves&&S.saves[sn])||{};const ks=Object.keys(m);if(!ks.length)return;n+=ks.length;
+function fallFill(){const L=$('#fallList');L.replaceChildren();let n=0;const qv=norm($('#fallQ').value||'').trim();const bkb=$('#fallBk');bkb.replaceChildren();{const bk=backupBanner();if(bk)bkb.append(bk);}
+ FALLN.forEach(sn=>{const m=(S.saves&&S.saves[sn])||{};const ks=sortedKeys(sn).filter(k=>!qv||norm(k).includes(qv));if(!ks.length)return;n+=ks.length;
   const h=document.createElement('div');h.textContent=sn;h.style.cssText='font-weight:700;color:#184F95;margin:10px 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.04em';L.append(h);
   ks.forEach(k=>{const r=document.createElement('div');r.style.cssText='display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid #e1e7ef';
-   const t=document.createElement('span');t.textContent=k;t.style.cssText='flex:1;min-width:0;word-break:break-word';
+   const t=document.createElement('span');t.style.cssText='flex:1;min-width:0;word-break:break-word';t.textContent=k;{const ts=((S.meta||{})[sn]||{})[k];if(ts){const sm=document.createElement('small');sm.textContent=fmtDay(ts);sm.style.cssText='display:block;color:#4a5a6e;font-size:12px';t.append(sm);}}
    const o=document.createElement('button');o.className='btn';o.textContent='Ouvrir';
    o.onclick=()=>{const i=SH.findIndex(x=>x.name===sn);if(i<0)return;$('#fall').close();show(i);S.ed[sn]=JSON.parse(JSON.stringify(m[k]));persist();applyEdits(sn,S.ed[sn]);refresh();setView();flash('✓ Fiche chargée');};
    const d=document.createElement('button');d.className='btn d';d.textContent='Supprimer';
    d.onclick=()=>{const id=sn+'|'+k;if(armFD!==id){armFD=id;d.textContent='Confirmer ?';setTimeout(()=>{if(armFD===id){armFD=null;d.textContent='Supprimer';}},3500);return;}armFD=null;delete S.saves[sn][k];persist();fillSaves();fallFill();};
    r.append(t,o,d);L.append(r);});});
- if(!n){const e=document.createElement('p');e.textContent='Aucune fiche enregistrée pour le moment. Ouvre la fiche de diagnostic, le contrôle, le devis ou le carnet, remplis-la, puis « Enregistrer ».';e.style.cssText='font-size:14px;color:#3b4a5c';L.append(e);}}
-function fallOpen(){fallFill();try{$('#fall').showModal()}catch(e){$('#fall').setAttribute('open','')}}
+ if(!n){const e=document.createElement('p');e.textContent=qv?'Aucune fiche ne correspond.':'Aucune fiche enregistrée pour le moment. Ouvre la fiche de diagnostic, le contrôle, le devis ou le carnet, remplis-la, puis « Enregistrer ».';e.style.cssText='font-size:14px;color:#3b4a5c';L.append(e);}}
+function fallOpen(){$('#fallQ').value='';fallFill();try{$('#fall').showModal()}catch(e){$('#fall').setAttribute('open','')}}
 $('#fAllBtn').onclick=()=>{fpanel(false);fallOpen();};
+$('#fallQ').oninput=fallFill;
 $('#fallClose').onclick=()=>$('#fall').close();
 $('#nFich').onclick=()=>{if(CLIENT.has(SH[cur].name))fpanel(!document.body.classList.contains('fopen'));else fallOpen();};
 const bAll=el('button','btn');bAll.id='bFall';bAll.innerHTML='<span class="ic ico">🗂</span><span class="lb opt">Fiches</span>';bAll.onclick=fallOpen;$('#bPrint').after(bAll);
@@ -1517,7 +1519,9 @@ $('#fClose').onclick=()=>fpanel(false);
 $('#nSet').onclick=()=>{try{$('#set').showModal()}catch(e){$('#set').setAttribute('open','')}};$('#sClose').onclick=()=>$('#set').close();
 $('#sMinus').onclick=()=>textSize(-1);$('#sPlus').onclick=()=>textSize(1);$('#sFit').onclick=()=>textSize(0);$('#sAll').onclick=()=>{fitAll();};
 $('#sPrint').onclick=()=>{$('#set').close();setTimeout(()=>{try{window.print()}catch(e){}},200);};
-$('#dlfile').onclick=()=>{try{const d=new Date(),p2=n=>String(n).padStart(2,'0');const b=new Blob([JSON.stringify(S)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='sauvegarde-atelier-'+d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())+'.json';document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1000);$('#dmsg').textContent='Fichier téléchargé.';}catch(e){$('#dmsg').textContent='Téléchargement impossible : utilise le texte ci-dessous.';}};
+$('#copy').addEventListener('click',()=>{S.ui.lastBackup=Date.now();persist();});
+$('#bBackup').addEventListener('click',()=>{$('#dmsg').textContent=S.ui.lastBackup?'Dernière sauvegarde : '+fmtDay(S.ui.lastBackup)+'.':'Aucune sauvegarde faite pour le moment.';});
+$('#dlfile').onclick=()=>{try{const d=new Date(),p2=n=>String(n).padStart(2,'0');const b=new Blob([JSON.stringify(S)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='sauvegarde-atelier-'+d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())+'.json';document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1000);S.ui.lastBackup=Date.now();persist();$('#dmsg').textContent='Fichier téléchargé.';}catch(e){$('#dmsg').textContent='Téléchargement impossible : utilise le texte ci-dessous.';}};
 $('#impfile').onchange=()=>{const f=$('#impfile').files&&$('#impfile').files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$('#imp').value=String(r.result||'');$('#doimp').click();$('#impfile').value='';};r.onerror=()=>{$('#imsg').textContent='Fichier illisible.';};r.readAsText(f);};
 $('#sBackup').onclick=()=>{$('#set').close();$('#bBackup').click();};
 let wl=null;async function wake(on){try{if(on&&'wakeLock' in navigator){if(!wl)wl=await navigator.wakeLock.request('screen');}else if(wl){await wl.release();wl=null;}}catch(e){wl=null;}}
@@ -1537,13 +1541,13 @@ function heroEl(){const BIKE0='<svg viewBox="0 0 640 220" xmlns="http://www.w3.o
  hb.append(b1,inp);if(S.ui.hero){const b2=el('button');b2.type='button';b2.textContent='Image par d\u00e9faut';b2.onclick=()=>{delete S.ui.hero;persist();setView();};hb.append(b2);}
  hero.append(hi,ht);return hero;}
 function buildTiles(F){F.append(heroEl());
- const q=el('input','tq');q.type='search';q.placeholder='Chercher un tableau : chaîne, pression, couple…';q.setAttribute('aria-label','Chercher un tableau');F.append(q);const box=el('div');box.style.cssText='display:flex;flex-direction:column;gap:10px';F.append(box);
+ const q=el('input','tq');q.type='search';q.placeholder='Chercher un tableau : chaîne, pression, couple…';q.setAttribute('aria-label','Chercher un tableau');F.append(q);const box=el('div');box.style.cssText='display:flex;flex-direction:column;gap:10px';{const bk=backupBanner();if(bk)F.append(bk);}F.append(box);
  const draw=()=>{box.replaceChildren();const k=norm(q.value).trim();let any=false;
-  GROUPS.slice(1).forEach(g=>{const it=g.items.filter(x=>!k||norm(x.n+' '+x.d+' '+g.t).includes(k));if(!it.length)return;any=true;
+  (k?GROUPS.slice(1):[...extraGroups(),...GROUPS.slice(1)]).forEach(g=>{const it=g.items.filter(x=>!k||norm(x.n+' '+x.d+' '+g.t).includes(k));if(!it.length)return;any=true;
    const h=el('div','fh');h.textContent=g.t;box.append(h);const gr=el('div','tiles');
    it.forEach(x=>{const b=el('button','tile');const n=el('b');n.textContent=x.n;const d=el('span');d.textContent=x.d;b.append(n,d);
     if(SH[byName[x.n]].edit.length){const bd=el('span','bd');bd.textContent='À remplir';b.append(bd);}
-    b.onclick=()=>show(byName[x.n]);gr.append(b);});box.append(gr);});
+    b.append(starEl(x.n,draw));b.onclick=()=>show(byName[x.n]);gr.append(b);});box.append(gr);});
   if(!any){const d=el('div','lg');d.textContent='Aucun tableau ne correspond.';box.append(d);}};
  q.oninput=draw;draw();}
 function buildForm(){const F=$('#fin');F.replaceChildren();recs.forEach(r=>{r.fin=null;r.fres=null;});
@@ -1664,6 +1668,32 @@ function normDate(v){const t=String(v).trim();let m;
  if((m=/^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(t)))return m[3]+'/'+m[2]+'/'+m[1];
  if((m=/^(\d{1,2})[.\-\s](\d{1,2})[.\-\s](\d{2,4})$/.exec(t)))return m[1]+'/'+m[2]+'/'+m[3];
  return t;}
+const fmtDay=ts=>new Date(ts).toLocaleDateString('fr-FR');
+function sortedKeys(sn){const m=(S.saves&&S.saves[sn])||{},mt=(S.meta||{})[sn]||{};return Object.keys(m).sort((a,b)=>(mt[b]||0)-(mt[a]||0));}
+function fillSaves(){const n=SH[cur].name;const m=S.saves[n]||{};const mt=(S.meta||{})[n]||{};const sel=$('#fSel');sel.replaceChildren();
+ const names=sortedKeys(n);if(!names.length){const o=document.createElement('option');o.textContent='(aucune fiche enregistrée)';o.value='';sel.append(o);}
+ names.forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=k+(mt[k]?' ('+fmtDay(mt[k])+')':'');sel.append(o);});$('#fMsg').textContent='';}
+const favs=()=>(S.ui.fav=S.ui.fav||[]);
+function toggleFav(n){const f=favs(),i=f.indexOf(n);if(i>=0)f.splice(i,1);else f.push(n);persist();}
+function noteRecent(i){if(!i||!SH[i])return;const n=SH[i].name;S.ui.rec=[n,...(S.ui.rec||[]).filter(x=>x!==n)].slice(0,6);persist();}
+function itemOf(n){for(const g of GROUPS)for(const x of g.items)if(x.n===n)return x;return null;}
+function extraGroups(){const out=[];const f=favs().map(itemOf).filter(Boolean);if(f.length)out.push({t:'★ Favoris',items:f});
+ const r=(S.ui.rec||[]).filter(n=>!favs().includes(n)&&n!==SH[cur].name).map(itemOf).filter(Boolean).slice(0,4);if(r.length)out.push({t:'Récents',items:r});return out;}
+function starEl(n,redraw){const st=document.createElement('i');st.className='stf';const on=favs().includes(n);st.textContent=on?'★':'☆';st.setAttribute('aria-label',on?'Retirer des favoris':'Ajouter aux favoris');
+ st.onclick=ev=>{ev.stopPropagation();ev.preventDefault();toggleFav(n);redraw();};return st;}
+function buildMenu(q){const L=$('#mlist');L.replaceChildren();q=norm(q||'').trim();let any=false;
+ const groups=q?GROUPS:[GROUPS[0],...extraGroups(),...GROUPS.slice(1)];
+ groups.forEach(gr=>{const it=gr.items.filter(x=>!q||norm(x.n+' '+x.d+' '+gr.t).includes(q));if(!it.length)return;any=true;
+  if(gr.t){const h=document.createElement('h4');h.textContent=gr.t;L.append(h);}
+  it.forEach(x=>{const b=document.createElement('button');if(byName[x.n]===cur)b.className='on';const bb=document.createElement('b');bb.textContent=x.n;const sp=document.createElement('span');sp.textContent=x.d;b.append(bb,sp);
+   if(x.n!=='Accueil')b.append(starEl(x.n,()=>buildMenu(q)));
+   b.onclick=()=>{$('#menu').close();show(byName[x.n]);};L.append(b);});});
+ if(!any){const d=document.createElement('div');d.className='none';d.textContent='Aucun onglet ne correspond.';L.append(d);}}
+function backupBanner(){const total=Object.values(S.saves||{}).reduce((a,m)=>a+Object.keys(m).length,0);if(!total)return null;
+ const lb=S.ui.lastBackup,days=lb?Math.floor((Date.now()-lb)/864e5):null;if(lb&&days<30)return null;
+ const d=document.createElement('div');d.className='bkn';const t=document.createElement('span');
+ t.textContent=lb?'Dernière sauvegarde de tes fiches : il y a '+days+' jours.':'Tes fiches ne sont pas encore sauvegardées. Si tu vides les données du navigateur, elles sont perdues.';
+ const b=document.createElement('button');b.className='btn';b.textContent='Sauvegarder (fichier)';b.onclick=()=>{$('#dlfile').click();d.remove();};d.append(t,b);return d;}
 function hdrRows(s,i,tb){if(i===0)return;const rw=[...tb.rows];const h0=s.cells.find(x=>x[0]===5&&x[1]===0);
  if(h0&&String(h0[3]||'').trim()==='Donnée'&&rw[5])rw[5].classList.add('hxr');
  const c=rw[0]&&rw[0].cells[0];if(c&&/Accueil/.test(c.textContent))c.classList.add('hxa');}
@@ -1686,6 +1716,8 @@ function pdfClient(){document.body.classList.add('pdfc');const done=()=>{documen
 const bPdf=el('button','btn');bPdf.id='bPdf';bPdf.hidden=true;bPdf.innerHTML='<span class="ic ico">📄</span><span class="lb opt">PDF client</span>';$('#bPrint').after(bPdf);
 bPdf.onclick=pdfClient;$('#sPdf').onclick=()=>{$('#set').close();setTimeout(pdfClient,200);};
 const updPdf=()=>{const ok=CLIENT.has(SH[cur].name);bPdf.hidden=!ok;$('#rPdf').hidden=!ok;};
+(function(){const ua=navigator.userAgent,sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+ $('#iHelp').textContent=sa?'Déjà installée sur cet appareil ✓.':/iPhone|iPad|iPod/.test(ua)?'Sur iPhone ou iPad, dans Safari : touche le bouton Partager (le carré avec une flèche), puis « Sur l\'écran d\'accueil ». Ensuite elle marche aussi sans réseau.':/Android/.test(ua)?'Sur Android, dans Chrome : menu ⋮ puis « Installer l\'application » (ou « Ajouter à l\'écran d\'accueil »). Ensuite elle marche aussi sans réseau.':'Dans Chrome ou Edge : icône d\'installation dans la barre d\'adresse, ou menu ⋮ puis « Installer ». Ensuite elle marche aussi sans réseau.';})();
 let dip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e;$('#sInstall').hidden=false;});
 $('#sInstall').onclick=async()=>{if(!dip)return;dip.prompt();try{await dip.userChoice;}catch(e){}dip=null;$('#sInstall').hidden=true;};
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){navigator.serviceWorker.register('sw.js').catch(()=>{});}
