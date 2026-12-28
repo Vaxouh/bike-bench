@@ -180,7 +180,8 @@ body.atelier #bnav button{min-height:68px;font-size:14px}
 #mq{display:none!important}#menu .mh::before{content:'Choisir un tableau';color:#fff;font-weight:700;font-size:16px;align-self:center;flex:1}
 @media print{.vbar,#tip,#form,#bnav{display:none!important}body.vform #scroll{display:block!important}}
 
-@media print{tr.lg4,tr.lgt,#zaa,#zfl{display:none!important}}
+body.pr tr.lg4,body.pr tr.lgt{display:none!important}
+@media print{tr.lg4,tr.lgt,#zaa,#zfl{display:none!important}html,body{height:auto!important}*{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}td.hx{color:transparent!important;background:#fff!important;border-color:#fff!important;box-shadow:none!important}td.hxt{color:transparent!important}#sh td{position:static!important}}
 </style>
 <style id="gen">.s0{background:#184F95;color:#FFFFFF;font-weight:700;font-size:18.7px;text-align:center;vertical-align:middle;white-space:pre-wrap}
 .s1{font-size:13.3px;vertical-align:middle;white-space:pre-wrap}
@@ -360,7 +361,7 @@ body.atelier #bnav button{min-height:68px;font-size:14px}
   <div class="srow"><div><b>Imprimer / PDF</b><small>L'onglet affiché, sur une page A4 quand c'est possible.</small></div><button class="btn" id="sPrint">Imprimer</button></div>
   <div class="srow" id="rPdf" hidden><div><b>PDF pour le client</b><small>Version propre de la fiche affichée : sans légende, sans aides ni sources.</small></div><button class="btn" id="sPdf">PDF client</button></div>
   <div class="srow"><div><b>Installer l'appli</b><small id="iHelp">Menu ⋮ du navigateur, puis « Installer l'application » ou « Ajouter à l'écran d'accueil ». Ensuite elle marche aussi sans réseau.</small></div><button class="btn" id="sInstall" hidden>Installer</button></div>
-  <div class="srow"><div><b>Version</b><small>Version 28 déc. 2026 · n°7 (PDF sans en-tête, légende ni bouton Aa).</small></div></div>
+  <div class="srow"><div><b>Version</b><small>Version 28 déc. 2026 · n°9 (PDF : 1 page A4 remplie).</small></div></div>
   <div class="srow"><div><b>Sauvegarde</b><small>Copier tes fiches pour les garder ailleurs ou les passer sur un autre appareil.</small></div><button class="btn" id="sBackup">Ouvrir</button></div>
   <div class="srow"><div><b>Aide</b><small>Revoir le guide de démarrage.</small></div><button class="btn" id="sHelp">Afficher</button></div>
   <p style="margin:14px 0 0;text-align:right"><button class="btn w" id="sClose" style="border-color:#0004">Fermer</button></p>
@@ -1346,7 +1347,7 @@ function renderSheet(i){
    else if(rec.link){const a=document.createElement('a');a.addEventListener('click',e=>{e.preventDefault();openLink(rec.link);});rec.a=a;td.append(a);}
    tr.append(td);recs.push(rec);}
   tb.append(tr);}
- tbl.append(tb);refresh();clientRows(s,i,tb);legendRows(s,i,tb);
+ tbl.append(tb);refresh();clientRows(s,i,tb);helpRows(s,i,tb);legendRows(s,i,tb);
  $('#fiches').hidden=!(s.edit.length&&i!==0);fillSaves();
  document.querySelectorAll('.tabs button').forEach((b,j)=>b.classList.toggle('on',+b.dataset.i===i));
  $('#curName').textContent=s.name;$('#bHome').style.visibility=i===0?'hidden':'visible';$('#bPrev').disabled=navTo(i,-1)===null;$('#bNext').disabled=navTo(i,1)===null;
@@ -1631,6 +1632,16 @@ const CLIENT=new Set(['Fiche de diagnostic vélo','Contrôle avant remise au cli
 function clientRows(s,i,tb){if(!CLIENT.has(s.name))return;const rw=[...tb.rows];rw[0].classList.add('cx');let cut=-1;
  for(let r=1;r<rw.length&&cut<0;r++){const c=s.cells.find(x=>x[0]===r&&x[1]===0);const t=c&&typeof c[3]==='string'?c[3]:'';if(/^(\d+\.\s*)?(À RETENIR|SOURCES)/.test(t))cut=r;}
  if(cut>0)for(let r=cut;r<rw.length;r++)rw[r].classList.add('cx');}
+function helpRows(s,i,tb){if(i===0)return;const h0=s.cells.find(x=>x[0]===5&&x[1]===0),h2=s.cells.find(x=>x[0]===5&&x[1]===2);
+ if(!h0||!h2||!/^aide$/i.test(String(h2[3]||'').trim()))return;let end=s.nrows;
+ for(let r=6;r<s.nrows;r++){const c=s.cells.find(x=>x[0]===r&&x[1]===0);if(c&&c[2]===h0[2]){end=r;break;}}
+ const rw=[...tb.rows];for(let r=5;r<end&&r<rw.length;r++){let col=0;[...rw[r].cells].forEach(td=>{if(col>=2)td.classList.add(r===5?'hxt':'hx');col+=td.colSpan||1;});}}
+let _pz=null,_ph='';
+addEventListener('beforeprint',()=>{const w=$('#wrap'),t=document.getElementById('sh');if(!w||!t||!SH[cur])return;_pz=w.style.zoom;_ph=t.style.height;
+ document.body.classList.add('pr');w.style.zoom=1;t.style.height='';const tw=SH[cur].colw.reduce((x,y)=>x+y,0)+4,th=t.offsetHeight||1;
+ const PW=728,PH=1035;const z=Math.max(.3,Math.min(PW/tw,PH/th));w.style.zoom=z;
+ if(th*z<PH)t.style.height=Math.min(PH/z,th*1.6)+'px';});
+addEventListener('afterprint',()=>{const w=$('#wrap'),t=document.getElementById('sh');document.body.classList.remove('pr');if(w&&_pz!==null){w.style.zoom=_pz;t.style.height=_ph;_pz=null;}});
 function pdfClient(){document.body.classList.add('pdfc');const done=()=>{document.body.classList.remove('pdfc');removeEventListener('afterprint',done);};addEventListener('afterprint',done);setTimeout(()=>{try{window.print()}catch(e){done();}},60);}
 const bPdf=el('button','btn');bPdf.id='bPdf';bPdf.hidden=true;bPdf.innerHTML='<span class="ic ico">📄</span><span class="lb opt">PDF client</span>';$('#bPrint').after(bPdf);
 bPdf.onclick=pdfClient;$('#sPdf').onclick=()=>{$('#set').close();setTimeout(pdfClient,200);};
