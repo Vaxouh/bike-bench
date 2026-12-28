@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Atelier cycles : tableaux du mécanicien</title>
+<meta name="claude:search" content="Appli d'atelier pour mécanicien cycles : compatibilité de transmission, couples de serrage, fiche diagnostic, contrôle avant remise, carnet d'entretien et devis, avec listes déroulantes colorées. Les fiches se sauvent dans le navigateur. Équivalent des onglets d'atelier d'un classeur Excel.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#184F95">
+<style>
+:root{--navy:#032042;--blue:#184F95;--blue100:#CDE2FB;--orange:#EC835A;--yellow:#FAB219;--gray:#C3C2B7;--green:#91D68B;--red:#EC7E7E;--line:#b9c4d4;--bg:#f4f7fb;--ink:#14202e}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.top{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;display:flex;gap:10px;align-items:center;padding:8px 12px;flex-wrap:wrap}
+.top h1{font-size:16px;margin:0;flex:1;min-width:140px}
+.btn{font:inherit;font-size:14px;border:1px solid #fff5;background:var(--blue);color:#fff;border-radius:6px;padding:6px 12px;cursor:pointer}
+.btn:hover{background:#2563b8}
+.btn.alt{background:#fff;color:var(--navy);border-color:#fff}
+.btn.danger{background:#b3261e}
+main{max-width:1050px;margin:0 auto;padding:12px}
+.title{background:var(--blue);color:#fff;font-weight:700;font-size:17px;padding:10px 14px;border-radius:6px 6px 0 0}
+.legend{display:grid;grid-template-columns:230px 1fr;border:1px solid var(--line);border-top:0;background:#fff}
+.legend div{padding:6px 10px;border-top:1px solid var(--line)}
+.legend div:nth-child(-n+2){border-top:0}
+.legend .k{font-weight:700}
+.sec{background:var(--blue100);font-weight:700;padding:7px 12px;margin-top:14px;border:1px solid var(--line);border-bottom:0}
+.tw{overflow-x:auto;background:#fff;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%}
+th{background:var(--blue);color:#fff;text-align:left;padding:7px 9px;font-size:14px;position:sticky;top:0}
+td{border:1px solid var(--line);padding:6px 9px;vertical-align:top}
+tr.s td{background:var(--blue100);font-weight:700}
+.req{background:var(--orange)}.pick{background:var(--yellow)}.opt{background:var(--gray)}.res{background:var(--green);font-weight:700}
+.c-green{background:var(--green)}.c-yellow{background:var(--yellow)}.c-orange{background:var(--orange)}.c-red{background:var(--red)}.c-gray{background:var(--gray)}
+input,select,textarea{font:inherit;width:100%;border:1px solid #0003;border-radius:4px;padding:5px 6px;background:#fff}
+input.req,input.pick,input.opt,select.pick,textarea.opt{border-color:#0004}
+input.req{background:var(--orange)}input.pick{background:var(--yellow)}input.opt,textarea.opt{background:var(--gray)}
+select.pick{background:var(--yellow);font-weight:700}
+select.c-green{background:var(--green)}select.c-yellow{background:var(--yellow)}select.c-orange{background:var(--orange)}select.c-red{background:var(--red)}select.c-gray{background:var(--gray)}
+.num{text-align:right}
+.note{color:#3b4a5c;font-size:13.5px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:#fff;border:1px solid var(--line);padding:8px;margin:10px 0}
+.bar select,.bar input{width:auto;min-width:150px;flex:1}
+.bar label{font-weight:700}
+.home .grp{margin-top:12px}
+.home a.card{display:block;background:#fff;border:1px solid var(--line);border-top:0;padding:10px 12px;color:var(--blue);text-decoration:none;cursor:pointer}
+.home a.card b{display:block;font-size:16px;text-decoration:underline}
+.home a.card span{color:var(--ink);font-size:14px}
+.home a.card:hover{background:#eef5ff}
+.verd{font-size:16px;padding:9px 12px;font-weight:700}
+.tag{display:inline-block;padding:1px 8px;border-radius:10px;font-weight:700;font-size:13px}
+dialog{border:0;border-radius:8px;max-width:640px;width:94vw;padding:16px;box-shadow:0 8px 40px #0007}
+dialog textarea{height:130px;font-family:ui-monospace,monospace;font-size:12px}
+dialog::backdrop{background:#0008}
+tr.cor td{color:#8b1a1a;font-weight:700}tr.ok td.t{color:#6b7480}
+@media (max-width:720px){
+ .legend{grid-template-columns:1fr}.legend div:nth-child(2){border-top:0}
+ table.stack thead{display:none}
+ table.stack tr{display:block;border:1px solid var(--line);margin:0 0 8px;background:#fff}
+ table.stack tr.s{background:var(--blue100)}
+ table.stack td{display:block;border:0;border-bottom:1px solid #0001}
+ table.stack td[data-l]::before{content:attr(data-l);display:block;font-size:12px;color:#51607a;font-weight:700}
+ table.stack td.hide-m{display:none}
+}
+@media print{
+ @page{size:A4 portrait;margin:10mm}
+ body{background:#fff;font-size:11px}
+ .top,.noprint,.bar{display:none!important}
+ main{max-width:none;padding:0}
+ th{position:static}
+ .tw{overflow:visible}
+ table.stack thead{display:table-header-group}
+ table.stack tr{display:table-row;border:0;margin:0}
+ table.stack td{display:table-cell;border:1px solid var(--line)}
+ table.stack td[data-l]::before{display:none}
+ table.stack td.hide-m{display:table-cell}
+ tr{break-inside:avoid}
+ select{appearance:none;border:0}
+}
+</style>
+</head>
+<body>
+<div class="top noprint">
+  <button class="btn alt" id="home">← Accueil</button>
+  <h1 id="ttl">Atelier cycles</h1>
+  <button class="btn" id="print">Imprimer</button>
+  <button class="btn" id="backup">Sauvegarde</button>
+</div>
+<main id="app"></main>
+<dialog id="dlg">
+  <b>Sauvegarde de tes fiches</b>
+  <p class="note">Les fiches sont gardées dans ce navigateur, sur cet appareil. Pour les garder en sécurité ou les passer sur un autre appareil : copie le texte ci-dessous et colle-le ailleurs (notes, mail), puis recolle-le ici pour importer.</p>
+  <textarea id="exp" readonly></textarea>
+  <p><button class="btn" id="copy">Copier</button> <span class="note" id="cmsg"></span></p>
+  <p><b>Importer</b> (remplace les fiches de cet appareil)</p>
+  <textarea id="imp" placeholder="Colle ici le texte de sauvegarde"></textarea>
+  <p><button class="btn" id="doimp">Importer</button> <button class="btn alt" id="close" style="border-color:#0004">Fermer</button> <span class="note" id="imsg"></span></p>
+</dialog>
+<script>
+const D = {"couples": {"legend": {"title": "COUPLES DE SERRAGE (valeurs indicatives : la valeur gravée sur la pièce prime)", "rows": [["À REMPLIR : obligatoire", "Non utilisé dans ce tableau."], ["À REMPLIR AU CHOIX", "Non utilisé dans ce tableau."], ["FACULTATIF", "Colonne « Couple appliqué » : remplis-la seulement si tu veux le verdict Sous-serré, OK ou Sur-serré."], ["RÉSULTAT (calcul automatique)", "Ces cases se calculent toutes seules (conversion in·lb et verdict). Les cases blanches sont du texte et des tableaux de référence : ne les modifie pas."]]}, "guide": [["Comment l'utiliser", "Entre ton couple réel dans la colonne grise (facultatif) : le verdict dit Sous-serré, OK ou Sur-serré. La valeur gravée sur la pièce, ou donnée par le fabricant, prime toujours sur ce tableau."], ["N·m et in·lb", "N·m = newton-mètre, l'unité de couple lue sur une clé dynamométrique. in·lb = pouce-livre (certaines clés). 1 N·m ≈ 8,85 in·lb."], ["Pièces en carbone", "Sur le carbone (potence, cintre, tige de selle), respecte le couple du fabricant : un serrage trop fort peut abîmer la pièce."]], "head": ["Pièce", "Min (N·m)", "Max (N·m)", "Min (in·lb)", "Max (in·lb)", "Remarque", "Couple appliqué (N·m), facultatif", "Verdict"], "items": [["Pédales", 35, 55, "Graisse sur le filetage. Pédale gauche = filetage inversé"], ["Manivelle sur axe carré", 34, 44, "Shimano : 34 à 44 N·m (Park Tool). Contrôler à nouveau après 50 km"], ["Manivelle Hollowtech II (vis de pincement)", 12, 14, "Précharge du capuchon : ≈ 0,7 à 1,5 N·m"], ["Cuvettes de boîtier filetées", 35, 50, "BSA : côté droit à l'envers"], ["Cassette (bague de blocage)", 30, 50, "Bague de blocage Shimano 40 N·m (fourchette 30 à 50 selon fabricant)"], ["Disque Center Lock", 40, 40, "Shimano : 40 N·m. Outil de cassette"], ["Disque 6 vis, Shimano (Torx T25)", 2, 4, "Shimano : 2 à 4 N·m. SRAM et Avid : 6,2 N·m, autres marques 4 à 6 : lis la valeur de ta marque. Serrage en étoile"], ["Étrier de frein à disque (fixation)", 6, 8, "Shimano : 6 à 8 N·m (adaptateur ou cadre). Selon étrier"], ["Potence : pince de cintre", 4, 8, "Carbone : 4 à 5 N·m en général"], ["Potence : vis sur le pivot de fourche", 5, 8, "Serrer en alternance"], ["Collier de selle / tige de selle", 5, 8, "Carbone : valeur du fabricant"], ["Axe traversant", 8, 15, "Lire la valeur sur la pièce"], ["Leviers de frein / manettes (pince)", 4, 6, "Selon fabricant"], ["Dérailleur arrière (fixation sur patte)", 8, 10, ""], ["Dérailleur avant (collier)", 5, 7, ""], ["Vis de plateau, acier (Shimano)", 7.9, 10.7, "Park Tool : Shimano 7,9 à 10,7 N·m. Vis alu : 5 à 10 N·m"], ["Vis de plateau, acier (SRAM / Truvativ)", 12.1, 14, "Park Tool : Truvativ 12,1 à 14 N·m. Race Face : 11,3 N·m"], ["Cassette SRAM XD / XDR (bague)", 40, 40, "Manuel SRAM : 40 N·m (354 in·lb)"], ["Écrou d'axe de roue plein (sans blocage)", 29.4, 44, "Park Tool : 29,4 à 44 N·m (axes pleins non démontables)"]], "sources_title": "SOURCES ET POINTS À FAIRE CONFIRMER (relecture du 28/12/2026)", "sources_text": "Shimano : Technical Service Instructions SI-0095A (disque 6 vis 2 à 4 N·m, Center Lock 40 N·m, pédales 35 à 55 N·m) et Dealer's Manual Torque (si.shimano.com), vérifiés en ligne ; Park Tool « Torque Specifications and Concepts » (manivelle carrée 34 à 44, vis de plateau, axes pleins) ; manuel SRAM Apex 1x12 (bague XD/XDR 40 N·m) ; liste de couples Cube pour les dérailleurs et les leviers. Pour les autres lignes (potence, tige de selle, axes traversants, pièces en carbone), ce sont des fourchettes génériques non revues une à une : à faire confirmer. La valeur gravée sur la pièce ou donnée par le fabricant prime toujours."}, "compat": {"legend": {"title": "COMPATIBILITÉ DE TRANSMISSION : ÇA VA AVEC QUOI ?", "rows": [["À REMPLIR : obligatoire", "Non utilisé dans ce tableau."], ["À REMPLIR AU CHOIX", "Choisis une association dans la liste jaune : le résultat s'affiche en vert."], ["FACULTATIF", "Non utilisé dans ce tableau."], ["RÉSULTAT (calcul automatique)", "Les cases vertes se calculent toutes seules. Statuts : Vérifié = source officielle ; Usage courant = source secondaire sérieuse ; À confirmer = à contrôler sur la notice de la pièce."]]}, "intro": "La liste contient les associations qui posent le plus de problèmes à l'atelier.", "hint": "← touche la liste pour changer", "first": "Cassette Shimano route 12v sur corps HG 11v", "items": [["Cassette Shimano route 12v sur corps HG 11v", "Oui", "Les cassettes route 12v (R8100, R9200) se montent aussi sur un corps HG route 11v : la roue existante est conservée.", "Vérifié", "Shimano : fiche CS-R8101-12 et guide des corps de roue libre"], ["Cassette Shimano VTT 12v sur corps HG", "Non", "Le 12v VTT demande un corps Micro Spline : l'HG ne reçoit pas le pignon de 10 dents.", "Vérifié", "Shimano : tableau C-731 ; BikeRadar (Micro Spline)"], ["Cassette route 12v SRAM sur corps HG 11v", "Non", "Les cassettes route 12v SRAM sont prévues pour un corps XDR. SRAM signale une exception avec un départ à 11 dents : lire la fiche de la cassette.", "Vérifié", "SRAM support : compatibilité Rival, Force, Red AXS"], ["Cassette SRAM Eagle sur corps XD", "Oui", "Eagle demande un corps XD.", "Vérifié", "SRAM support : compatibilité Eagle AXS"], ["Cassette T-Type (Transmission) sur corps XD", "Oui", "Même standard XD qu'Eagle, mais le dérailleur T-Type exige un cadre UDH.", "Usage courant", "BikeRadar (test XX T-Type) ; SRAM support (UDH)"], ["Cassette XD sur corps XDR", "Oui, sous condition", "Avec une entretoise de 1,85 mm. À contrôler sur la notice SRAM.", "À confirmer", "The Bike Affair (SRAM AXS compatibility)"], ["Cassette route XDR sur corps XD", "Non", "Le XDR est plus long que le XD : une cassette route XDR ne se monte pas sur un corps XD.", "À confirmer", "The Bike Affair (SRAM AXS compatibility)"], ["Cassette Campagnolo 10-12v sur corps N3W", "Oui, sous condition", "Il faut une bague de blocage allongée ou l'adaptateur Campagnolo (kit de mise à niveau).", "Vérifié", "Campagnolo : page Ekar 13 speed ; BikeRadar"], ["Cassette Campagnolo 13v sur corps N3W", "Oui", "Standard natif du 13v (Ekar, Record 13, Super Record 13), sans adaptateur.", "Vérifié", "Campagnolo : pages Record 13 et Ekar"], ["Chaîne Shimano et chaîne SRAM, même vitesse (8 à 11v)", "Oui", "Chaînes et cassettes des deux marques sont interchangeables pour une même vitesse.", "Usage courant", "Velo (Mixing road groupsets)"], ["Chaîne Shimano et chaîne SRAM en 12v", "Déconseillé", "Profils de dents et de plaques différents : prendre la chaîne de la marque de la cassette.", "À confirmer", "CT Yeh (article) : pas de source officielle trouvée"], ["Chaîne Shimano 12v pour route et VTT", "Oui", "Même chaîne HG 12v (CN-M8100, M7100...) pour la route, le GRX et le VTT 12v.", "Vérifié", "Shimano : tableau 2026-2027 ; Bike-Components (fiche R8101)"], ["Chaîne route 12v SRAM (Flattop) sur Eagle", "Non", "Trop étroite pour les dents Eagle : usure et sauts de chaîne.", "Vérifié", "SRAM support : Flattop et Eagle"], ["Chaîne T-Type sur transmission Eagle (non T-Type)", "Non", "Les chaînes T-Type et leur PowerLock ne vont pas avec Eagle.", "Vérifié", "SRAM support : Transmission et Eagle"], ["Chaîne route 12v SRAM sur Transmission T-Type", "Non", "Elle ressemble à la chaîne T-Type mais n'est pas compatible.", "Vérifié", "SRAM support : Transmission et route AXS"], ["Chaîne T-Type sur pédalier route SRAM 1x", "Oui, sous condition", "Seulement en montage « aventure » : dérailleur et cassette T-Type, cadre UDH.", "Vérifié", "SRAM support : Transmission et route AXS"], ["Dérailleur T-Type sur cadre sans patte UDH", "Non", "Transmission est sans patte de dérailleur : cadre UDH obligatoire (logo UDH sur la patte).", "Vérifié", "SRAM support : UDH"], ["Cassette Transmission sur dérailleur Eagle classique", "Non", "Les cassettes Transmission sont réservées aux composants T-Type.", "Vérifié", "SRAM support : Transmission et Eagle"], ["Commandes AXS (route, Pod) avec dérailleur Transmission", "Oui", "Toutes les commandes AXS, les Blips sans fil et la BlipBox fonctionnent.", "Vérifié", "SRAM support : commandes et Transmission"], ["Commandes AXS route avec dérailleur Eagle AXS", "Oui", "Association dans l'appli AXS. Cassettes 10-50, 10-52 ou 11-50 ; pignon maxi 52 dents.", "Vérifié", "SRAM support : Eagle AXS"], ["Commandes Shimano avec dérailleur SRAM (mécanique)", "Déconseillé", "Rapports de tirage de câble différents : indexage faux.", "Usage courant", "Competitive Cyclist (Shimano / SRAM)"], ["Commandes et dérailleurs Shimano route 11v entre eux", "Oui", "Tous les composants route 11v (et GRX 11v) sont compatibles entre eux.", "Usage courant", "BikeRadar : guide des dérailleurs arrière"], ["Commandes route et dérailleur VTT Shimano 11v", "Déconseillé", "BikeRadar : tirages de câble différents route et VTT. Un forum dit l'inverse : vérifier la référence exacte dans le tableau Shimano.", "À confirmer", "BikeRadar ; Shimano (tableaux de compatibilité)"], ["Commandes et dérailleurs Shimano VTT 12v entre eux", "Oui", "Toutes les gammes VTT 12v (XTR, XT, SLX, Deore) sont compatibles entre elles.", "Usage courant", "BikeRadar : guide des dérailleurs arrière"], ["Dérailleur VTT Shimano sur route ou GRX 1x12 avec cassette VTT", "Oui", "Shimano liste des dérailleurs VTT (RD-M9250, M8250 : 9-45 ; M9250 SGS, M6250 SGS : 10-51) dans ses tableaux route et GRX 1x12.", "Vérifié", "Shimano : tableau de compatibilité 2026-2027"]], "notes": ["Une même vitesse ne veut pas dire compatible : route et VTT, Eagle et Transmission, XD et XDR, Shimano et SRAM changent les règles. En cas de doute, lire la notice de la pièce.", "Corps de roue libre : le 12v VTT Shimano veut du Micro Spline, le 12v SRAM veut du XD (VTT) ou du XDR (route), le Campagnolo 13v veut du N3W. La route 12v Shimano garde l'HG.", "Transmission SRAM (T-Type) : cadre UDH, chaîne, cassette et dérailleur T-Type uniquement. Les commandes AXS, elles, restent compatibles.", "Le tirage de câble (mécanique) change selon la marque, la vitesse et parfois la gamme : mélanger commandes et dérailleurs sans tableau officiel donne un indexage faux."], "sources": [["Corps de roue libre Shimano (HG, HG L2, Micro Spline)", "Vérifié", "Shimano : tableau de compatibilité C-731, guide des corps de roue libre, fiches CS-R8101-12 (productinfo.shimano.com, bike.shimano.com)."], ["SRAM : Eagle, T-Type, route AXS, UDH, commandes AXS", "Vérifié", "Pages Compatibilité du support SRAM (support.sram.com), consultées le 28/12/2026."], ["Campagnolo N3W, 10 à 13 vitesses", "Vérifié", "campagnolo.com (pages Ekar 13 speed, Record 13) ; BikeRadar."], ["Chaîne et cassette Shimano/SRAM jusqu'à 11v ; Shimano VTT 12v ; route 11v", "Usage courant", "Velo (Outside) et BikeRadar (guide des dérailleurs) : sources sérieuses, mais pas un tableau officiel lu en entier."], ["Commandes route/VTT 11v ; chaîne 12v Shimano ou SRAM ; XD sur XDR et XDR sur XD", "À confirmer", "Sources secondaires qui se contredisent ou sans notice : à confirmer sur la notice de la pièce."], ["Autres marques et anciennes générations (7 à 10v, Microshift, Sunrace, Rotor, Campagnolo avant 2015)", "À confirmer", "Non couvertes ici."]], "sources_title": "SOURCES ET POINTS À FAIRE CONFIRMER (relecture du 28/12/2026)"}, "controle": {"legend": {"title": "CONTRÔLE AVANT REMISE DU VÉLO", "rows": [["À REMPLIR : obligatoire", "Client, vélo, date et mécanicien (cases orange)."], ["À REMPLIR AU CHOIX", "Colonne Fait : touche la case et choisis Fait, À corriger ou Sans objet. La case se colore."], ["FACULTATIF", "Remarque : note un défaut. Pour un autre vélo, touche « Nouveau vélo » en haut."], ["RÉSULTAT (calcul automatique)", "Avancement et verdict : calcul automatique."]]}, "info": [["Client", "Nom ou numéro de dossier."], ["Vélo", "Marque, modèle, taille."], ["Date de remise", "Jour de la remise au client."], ["Mécanicien", "Qui a fait les contrôles."]], "items": [["Roues et pneus", "Pression des pneus réglée", "Selon le poids et l'usage : onglet Pression des pneus."], ["Roues et pneus", "Usure et coupures des pneus", "Flancs, bande de roulement, corps étrangers."], ["Roues et pneus", "Voile et tension des rayons", "Roue tournée dans le cadre ou sur le montage, rayons détendus."], ["Roues et pneus", "Axes et blocages serrés", "Axe traversant au couple : onglet Couples de serrage."], ["Roues et pneus", "Jeu des roulements de moyeu", "Aucun jeu latéral à la roue."], ["Roues et pneus", "Cassette et bague de blocage serrées", "Couple : onglet Couples de serrage."], ["Freinage", "Course des leviers et point dur", "Franc, sans effet spongieux, avant et arrière."], ["Freinage", "Plaquettes : épaisseur restante", "Seuils : onglet Usure disques-plaquettes."], ["Freinage", "Disques : usure, voile, propreté", "Aucune trace d'huile ou de graisse."], ["Freinage", "Étriers centrés, vis au couple", "Disque libre sans frottement."], ["Freinage", "Aucune fuite hydraulique", "Raccords, durites, leviers."], ["Freinage", "Essai de freinage à l'arrêt", "Avant puis arrière, vélo poussé."], ["Transmission", "Usure de la chaîne mesurée", "Outil de mesure : onglet Usure de chaîne."], ["Transmission", "Chaîne propre et lubrifiée", "Excès d'huile essuyé."], ["Transmission", "Indexation : tous les rapports", "Montée et descente sans bruit ni saut."], ["Transmission", "Butées du dérailleur réglées", "La chaîne ne peut pas sortir de la cassette."], ["Transmission", "Patte de dérailleur droite", "Contrôle d'alignement si le vélo a chuté."], ["Transmission", "Pédalier sans jeu, vis au couple", "Couples : onglet Couples de serrage."], ["Transmission", "Pédales serrées", "Pédale gauche : filetage inversé."], ["Direction et cockpit", "Jeu de direction réglé", "Aucun jeu ni point dur."], ["Direction et cockpit", "Potence et cintre serrés au couple", "Carbone : valeur du fabricant."], ["Direction et cockpit", "Leviers et manettes orientés et serrés", "Position de conduite du client."], ["Direction et cockpit", "Rubans ou poignées en bon état", "Fixés, sans jeu."], ["Direction et cockpit", "Câbles et gaines : usure et longueur", "Embouts posés, aucune gaine écrasée."], ["Cadre, selle, suspension", "Cadre et fourche sans fissure ni choc", "Soudures, zones carbone, pattes."], ["Cadre, selle, suspension", "Tige de selle serrée, repère de hauteur", "Couple : onglet Couples de serrage."], ["Cadre, selle, suspension", "Selle droite et serrée", "Hauteur du client : onglet Hauteur de selle."], ["Cadre, selle, suspension", "Suspension : pression et SAG réglés", "Valeurs : onglets SAG suspension et Suspension et poids."], ["Équipement et essai", "Équipement réglementaire", "Sonnette, éclairage, catadioptres (règles du pays : à confirmer)."], ["Équipement et essai", "Garde-boue, béquille, porte-bagages fixés", "Vis serrées, aucun frottement."], ["Équipement et essai", "Essai sur route", "Bruits, direction, freins, changements de vitesse."], ["Équipement et essai", "Couples critiques revérifiés", "Clé dynamométrique : potence, cintre, tige de selle, roues."], ["Équipement et essai", "Vélo nettoyé et remis au client", "Explications données, devis ou facture remis."]], "sources": [["Liste de contrôle d'atelier (roues, freins, transmission, direction, cadre, essai)", "Usage courant", "Pratique d'atelier courante, recoupée avec la fiche diagnostic et les onglets de ce classeur. Les couples renvoient à l'onglet Couples de serrage."], ["Équipement réglementaire (sonnette, éclairage, catadioptres)", "À confirmer", "Dépend du pays et de l'usage : à confirmer avec le Code de la route en vigueur."]], "sources_title": "SOURCES ET POINTS À FAIRE CONFIRMER (relecture du 28/12/2026)"}, "diag": {"legend": {"title": "FICHE DIAGNOSTIC VÉLO", "rows": [["À REMPLIR : obligatoire", "Date et vélo : pour reconnaître la fiche."], ["À REMPLIR AU CHOIX", "Vérifié et État : choisis dans la liste déroulante."], ["FACULTATIF", "Kilométrage, Observations : écris librement. Pour un autre vélo, touche « Nouveau vélo » en haut."], ["RÉSULTAT (calcul automatique)", "Le résumé en haut de la fiche se calcule tout seul."]]}, "info": [["Date de la fiche", "Écris la date du contrôle (par exemple 28/12/2026)."], ["Vélo et propriétaire", "Marque, modèle, couleur, nom du client : de quoi reconnaître le vélo."], ["Kilométrage (km)", "Facultatif : à noter s'il est connu (compteur ou estimation du client)."]], "sum": [["Éléments contrôlés", "Nombre de lignes où tu as choisi « Oui » dans Vérifié."], ["À surveiller", "Nombre d'éléments à revoir à la prochaine visite."], ["À remplacer", "Nombre d'éléments à remplacer ou à réparer avant de rouler."]], "items": [{"sec": "CADRE ET FOURCHE"}, {"name": "Cadre + fourche", "what": "Cherche fissures, déformations, traces de choc et peinture qui cloque près des soudures. Regarde l'alignement de la fourche dans le cadre."}, {"sec": "SELLE"}, {"name": "Tige de selle / collier de serrage", "what": "Tige sans fissure, repère de hauteur mini visible, rotation sans point dur. Collier sans fissure, serré au couple indiqué."}, {"name": "Chariot de selle", "what": "Rails sans fissure ni déformation, pince bien serrée, selle sans jeu ni déchirure."}, {"sec": "ROUES"}, {"name": "Centrage de la roue", "what": "Roue centrée dans la fourche ou le cadre, même écart de chaque côté. Contrôle le serrage de l'axe ou du blocage rapide."}, {"name": "Pneus", "what": "Usure du profil, coupures, fissures des flancs, corps étrangers. Pression adaptée (la plage est gravée sur le flanc)."}, {"name": "Jantes", "what": "Fissures près des œillets, usure de la piste de freinage, chocs, déformations."}, {"name": "Voile / saut", "what": "Fais tourner la roue sur un support : écart latéral (voile) et vertical (saut). Si l'écart est visible ou frotte, reprends les rayons."}, {"name": "Rayons", "what": "Rayons cassés, tordus ou rouillés, tension régulière (même son au pincement), nipples grippés."}, {"name": "Axe + moyeu", "what": "Jeu latéral des roulements, rotation douce sans point dur, axe droit, serrage des cônes ou des roulements."}, {"sec": "FREINS"}, {"name": "Leviers", "what": "Course et retour francs, pas de jeu à l'axe, portée bien réglée, fixation serrée sur le cintre."}, {"name": "Gaines + câbles / durites", "what": "Câble : brins effilochés, rouille, gaine fendue. Durite : fuite, pli, craquelures. Levier spongieux : purge à prévoir."}, {"name": "Étriers / mâchoires", "what": "Fixation serrée, étrier aligné sur le disque ou la jante, pistons qui bougent librement, pas de fuite. Mâchoires : ressort de rappel et hauteur des patins."}, {"name": "Plaquettes / patins", "what": "Épaisseur de matière (voir l'onglet Usure disques-plaquettes), plaquettes vitrifiées ou huilées. Patins : usure, indicateur, sens de montage."}, {"name": "Disques", "what": "Épaisseur mini gravée (onglet Usure disques-plaquettes), voile, traces de bleu, huile, fissures, vis serrées."}, {"sec": "TRANSMISSION"}, {"name": "Shifters", "what": "Chaque vitesse passe nettement, retour des leviers franc, pas de jeu, fixation serrée."}, {"name": "Gaines + câbles", "what": "Câbles sans rouille ni brin cassé, gaines non écrasées, embouts en place, tension correcte."}, {"name": "Dérailleurs AV / AR", "what": "Butées haute et basse, indexation, galets qui tournent, pas de jeu dans le parallélogramme."}, {"name": "Patte de dérailleur", "what": "Patte droite (contrôle à l'outil d'alignement), sans fissure ni pli visible."}, {"name": "Chape du dérailleur AR", "what": "Chape droite et non tordue, galets sans jeu ni dent cassée, rotation libre."}, {"name": "Fourchette du dérailleur AV", "what": "Cage parallèle au grand plateau et placée juste au-dessus des dents (écart exact dans la notice du fabricant)."}, {"name": "Chaîne / courroie", "what": "Mesure l'usure (onglet Usure de chaîne), maillons raides, rouille, maillon rapide. Courroie : dents abîmées, fissures, tension."}, {"name": "Plateaux", "what": "Dents crochues ou en dents de requin, voile, vis de plateau serrées."}, {"name": "Jeu de pédalier", "what": "Jeu latéral des manivelles, bruit ou point dur à la rotation, serrage du boîtier (onglet Boîtiers de pédalier)."}, {"name": "Manivelles / pédales", "what": "Fixation des manivelles et des pédales (pas de vis droit et gauche : onglet Filetages), axes droits, rotation libre."}, {"name": "Cassette / roue libre", "what": "Dents usées, cliquets qui accrochent, jeu, bruit. Serrage de l'écrou de cassette."}, {"sec": "POSTE DE PILOTAGE"}, {"name": "Cintre / potence / embouts", "what": "Cintre sans fissure ni rayure profonde, potence serrée au couple, embouts de cintre présents, bon alignement avec la roue."}, {"name": "Poignées / guidoline", "what": "Poignées qui ne tournent pas, guidoline propre et bien enroulée."}, {"name": "Jeu de direction", "what": "Frein avant serré, balance le vélo d'avant en arrière : pas de claquement. Rotation sans point dur (onglet Jeux de direction)."}, {"sec": "SUSPENSIONS"}, {"name": "Suspension avant", "what": "Fuite d'huile, plongeurs rayés, débattement, SAG (onglet SAG suspension), entretien selon l'intervalle du fabricant."}, {"name": "Suspension arrière", "what": "Amortisseur : fuite, pression, SAG. Jeu aux articulations et aux roulements de biellette."}, {"sec": "SÉCURITÉ"}, {"name": "Éclairage", "what": "Feux avant et arrière allumés, piles ou batterie, fixation, orientation, conformité au code de la route."}, {"name": "Réflecteurs", "what": "Présence et propreté des réflecteurs exigés (avant, arrière, roues, pédales)."}, {"name": "Sonnette", "what": "Présente, bien fixée et audible."}, {"sec": "ACCESSOIRES"}, {"name": "Accessoires", "what": "Garde-boue, porte-bagages, béquille, antivol, porte-bidon : fixation, jeu, frottements."}], "sources": [["Liste des 34 éléments", "Vérifié", "Fiche de diagnostic du GRETA (titre pro Technicien vendeur cycles), reprise telle quelle."], ["Colonne « Que contrôler »", "Usage courant", "Contrôles classiques d'atelier, rédigés pour ce tableur. À faire valider par ton formateur."], ["Niveaux d'état (Bon, À surveiller, À remplacer)", "À confirmer", "Échelle choisie pour ce tableur : adapte-la à celle de ta fiche papier."]], "sources_title": "SOURCES ET POINTS À FAIRE CONFIRMER (relecture du 28/12/2026)"}, "carnet": {"legend": {"title": "CARNET D'ENTRETIEN ET USURE DES PIÈCES", "rows": [["À REMPLIR : obligatoire", "Tape le kilométrage actuel du vélo, puis le kilométrage à la pose de chaque pièce. Sans eux, l'état reste « À renseigner »."], ["À REMPLIR AU CHOIX", "Durées de vie et intervalles déjà écrits (repères indicatifs). Change-les selon ton usage."], ["FACULTATIF", "Non utilisé dans ce tableau."], ["RÉSULTAT (calcul automatique)", "Ces cases se calculent toutes seules. L'état change de couleur tout seul : vert OK, jaune bientôt, rouge à remplacer."]]}, "km": ["Kilométrage actuel du vélo (km)", 1200, "Le compteur total du vélo (compteur GPS ou application). Mets-le à jour avant de regarder les états."], "seuil": ["Seuil d'alerte (% de la durée de vie)", 80, "À partir de ce pourcentage, l'état passe à « Bientôt ». 100 % = à remplacer."], "wear": [["Chaîne", 0, 3000], ["Cassette", 0, 9000], ["Plateaux", 0, 20000], ["Pneu avant", 0, 5000], ["Pneu arrière", 0, 3500], ["Plaquettes avant", 0, 2000], ["Plaquettes arrière", 0, 2000]], "dates": [["Liquide anti-crevaison (tubeless)", 3], ["Dépose et inspection du pneu tubeless", 12]], "retenir": ["« Km à la pose » = kilométrage du vélo au moment où tu as monté la pièce (0 si elle est d'origine). Remets-le à jour à chaque changement de pièce.", "Les durées de vie sont des repères, pas des garanties : mesure toujours l'usure réelle (testeur d'usure pour la chaîne, pied à coulisse pour les disques). Voir les onglets « Usure de chaîne » et « Usure disques-plaquettes ». Le testeur prime sur les kilomètres."], "sources": [["Chaîne : 3000 à 5000 km ; cassette après 2 à 5 chaînes", "Usage courant", "Cycling Weekly (chaîne entre 3000 et 5000 km, 2 à 3 chaînes par cassette) ; Shimano (cassette toutes les 3 à 5 chaînes)."], ["Valeurs de départ : chaîne 3000 km, cassette 9000 km", "À confirmer", "Choix prudent dans le bas de la fourchette des sources. À adapter à ton usage."], ["Liquide tubeless : 3 mois ; pneu déposé : 12 mois", "Usage courant", "BikeRadar (appoint tous les 3 à 6 mois, pneu déposé tous les 12 à 18 mois) ; Competitive Cyclist (2 à 9 mois selon l'usage)."], ["Plateaux, pneus, plaquettes", "À confirmer", "Valeurs indicatives sans source constructeur : l'usure varie beaucoup (poids, terrain, météo, style de freinage)."], ["Seuils d'alerte : 80 % de la vie, 30 jours avant l'échéance", "À confirmer", "Choix pratique de ce tableur, pas une norme."]], "sources_title": "SOURCES ET POINTS À FAIRE CONFIRMER (relecture du 28/12/2026)"}, "devis": {"legend": {"title": "DEVIS ATELIER — pièces, main-d'œuvre, TVA et total", "rows": [["À REMPLIR : obligatoire", "Cellule orange : non utilisée ici, tous les champs ont une valeur par défaut ou sont facultatifs."], ["À REMPLIR AU CHOIX", "Cellule jaune : lignes du devis et paramètres (taux horaire, TVA) à adapter à votre atelier."], ["FACULTATIF", "Cellule grise : client, vélo, date, remise, acompte."], ["RÉSULTAT (calcul automatique)", "Cellule verte : calculée par formule, ne pas modifier."]]}, "params": [["Client", "", "Nom du client ou de l'atelier qui commande."], ["Vélo (marque, modèle)", "", "Ex. : VTT 29 pouces, marque et modèle, couleur."], ["Date du devis", "", "Saisir la date en texte, par exemple 28/12/2026."], ["Taux horaire de main-d'œuvre (€ HT)", 40, "Valeur d'exemple à remplacer par le taux de votre atelier."], ["Taux de TVA (%)", 20, "20 % : taux normal appliqué à la main-d'œuvre et aux pièces neuves (voir sources)."], ["Remise (%)", 0, "Facultatif : remise commerciale appliquée sur le sous-total HT."], ["Acompte déjà versé (€ TTC)", 0, "Facultatif : déduit du total TTC pour obtenir le reste à payer."]], "parts": [["Chaîne 11 vitesses (exemple)", 1, 29.9, "Exemple à remplacer."], ["Plaquettes de frein, paire (exemple)", 1, 18.5, "Exemple à remplacer."], ["", "", "", ""], ["", "", "", ""], ["", "", "", ""], ["", "", "", ""], ["", "", "", ""], ["", "", "", ""], ["", "", "", ""], ["", "", "", ""]], "labor": [["Révision générale (exemple)", 1.5, "Exemple à remplacer."], ["Pose de la chaîne et réglage du dérailleur (exemple)", 0.5, "Exemple à remplacer."], ["", "", ""], ["", "", ""], ["", "", ""], ["", "", ""]], "totals": [["Total pièces HT", "Somme des lignes de la section 2."], ["Total main-d'œuvre HT", "Somme des lignes de la section 3."], ["Sous-total HT", "Pièces plus main-d'œuvre."], ["Remise", "Montant négatif : remise en euros."], ["Total HT après remise", "Base de calcul de la TVA."], ["TVA", "Total HT après remise × taux de TVA."], ["TOTAL TTC", "Montant à payer toutes taxes comprises."], ["Acompte déjà versé", "Saisi dans l'en-tête."], ["RESTE À PAYER", "Total TTC moins l'acompte."]], "retenir": ["Un devis clair détaille chaque pièce (quantité et prix unitaire HT) et chaque opération de main-d'œuvre (heures et taux horaire), puis annonce le total TTC.", "Les lignes d'exemple (jaunes) sont modifiables : remplacer la désignation, la quantité et le prix, ou les effacer pour les ignorer dans le total.", "Le taux horaire de la section 3 se recopie automatiquement depuis l'en-tête : le changer sur une ligne pour une opération facturée autrement.", "Ce tableau est un modèle de calcul, pas un document juridique : vérifier les mentions obligatoires auprès d'un comptable ou de l'organisme de l'atelier."], "sources": [["TVA 20 % : taux normal sur la main-d'œuvre et les pièces neuves d'un atelier", "Vérifié", "keobiz.fr (TVA garage) : taux normal de 20 % pour la majorité des opérations"], ["Taux réduit de 5,5 % pour la réparation de cycles", "À confirmer", "assemblee-nationale.fr : propositions de loi et amendements qui visent à le créer ; à vérifier dans la loi de finances en vigueur avec un comptable"], ["Taux horaire de 40 € HT", "À confirmer", "Valeur d'exemple sans source : à remplacer par le taux réel de l'atelier"]], "sources_title": "SOURCES ET POINTS À FAIRE CONFIRMER (relecture du 28/12/2026)"}};
+const TABS = [
+ {id:'compat',name:'Compatibilité',theme:'TRANSMISSION',desc:"Cassette, chaîne, dérailleur, commandes : ça va avec quoi ? Verdict coloré (Shimano, SRAM, Campagnolo)."},
+ {id:'couples',name:'Couples de serrage',theme:'RÉGLAGES ET ATELIER',desc:"Couples de serrage courants en Nm, avec verdict si tu entres ton couple réel."},
+ {id:'diag',name:'Fiche diagnostic',theme:'ENTRETIEN ET DIAGNOSTIC',desc:"Contrôle complet du vélo : 34 éléments avec conseils, état et observations."},
+ {id:'controle',name:'Contrôle avant remise',theme:'ENTRETIEN ET DIAGNOSTIC',desc:"Liste de 33 points à choisir (Fait, À corriger, Sans objet) avant de rendre le vélo, avec verdict coloré."},
+ {id:'carnet',name:"Carnet d'entretien",theme:'ENTRETIEN ET DIAGNOSTIC',desc:"Kilométrage et dates des pièces, avec alertes de remplacement."},
+ {id:'devis',name:'Devis atelier',theme:'ENTRETIEN ET DIAGNOSTIC',desc:"Pièces, main-d'œuvre, TVA, remise, acompte et total."}
+];
+const FICHE_TABS = ['diag','controle','carnet','devis'];
+const KEY = 'atelier-cycles-v1';
+let S;
+function load(){try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
+ if(!S||typeof S!=='object')S={};
+ S.f=S.f||{};S.one=S.one||{};}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+load();
+
+const $=(s,r=document)=>r.querySelector(s);
+function h(tag,attrs,...kids){const e=document.createElement(tag);
+ if(attrs)for(const k in attrs){const v=attrs[k];
+  if(k==='class')e.className=v;else if(k==='text')e.textContent=v;else if(k.startsWith('on'))e.addEventListener(k.slice(2),v);
+  else if(v!==false&&v!=null)e.setAttribute(k,v);}
+ for(const c of kids.flat()){if(c==null||c===false)continue;e.append(c.nodeType?c:document.createTextNode(c));}
+ return e;}
+const num=v=>{if(v===''||v==null)return null;const n=parseFloat(String(v).replace(',','.'));return isNaN(n)?null:n;};
+const eur=n=>n.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+
+/* ---------- common blocks ---------- */
+const LEG=['orange','yellow','gray','green'];
+function legend(L){const g=h('div',{class:'legend'});
+ L.rows.forEach((r,i)=>{g.append(h('div',{class:'k c-'+LEG[i],text:r[0]}),h('div',{text:r[1]}));});
+ return [h('div',{class:'title',text:L.title}),g];}
+function sec(t){return h('div',{class:'sec',text:t});}
+const STAT={'Vérifié':'green','Usage courant':'yellow','À confirmer':'orange'};
+function sources(title,rows){
+ const t=h('table',{class:'stack'},h('thead',null,h('tr',null,h('th',{text:rows[0][0]}),h('th',{text:rows[0][1]}),h('th',{text:rows[0][2]}))),
+  h('tbody',null,rows.slice(1).map(r=>h('tr',null,h('td',{'data-l':'Point',text:r[0]}),h('td',{'data-l':'Statut',class:'c-'+(STAT[r[1]]||'gray'),text:r[1]}),h('td',{'data-l':'Source',text:r[2]})))));
+ return [sec(title),h('div',{class:'tw'},t)];}
+function notes(title,arr){return [sec(title),h('div',{class:'tw',style:'padding:8px 12px'},arr.map(t=>h('p',{style:'margin:6px 0',text:t})))];}
+function setCls(e,c){[...e.classList].filter(x=>x.startsWith('c-')).forEach(x=>e.classList.remove(x));if(c)e.classList.add('c-'+c);}
+
+/* ---------- fiches storage ---------- */
+function fstore(tab){const f=S.f[tab]=S.f[tab]||{cur:null,list:{}};
+ if(!f.cur||!f.list[f.cur]){const ids=Object.keys(f.list);if(ids.length)f.cur=ids[0];else{const id=uid();f.list[id]={name:'',d:defaults(tab)};f.cur=id;}}
+ return f;}
+function defaults(tab){const d={};
+ if(tab==='carnet'){d.km=D.carnet.km[1];d.seuil=D.carnet.seuil[1];D.carnet.wear.forEach((w,i)=>{d['pose'+i]=w[1];d['life'+i]=w[2];});D.carnet.dates.forEach((x,i)=>{d['int'+i]=i===0?3:12;});}
+ if(tab==='devis'){const p=D.devis.params;d.rate=p[3][1];d.tva=p[4][1];d.rem=p[5][1];d.acc=p[6][1];
+  D.devis.parts.forEach((x,i)=>{d['pd'+i]=x[0];d['pq'+i]=x[1];d['pp'+i]=x[2];d['pr'+i]=x[3];});
+  D.devis.labor.forEach((x,i)=>{d['ld'+i]=x[0];d['lh'+i]=x[1];d['lr'+i]='';d['lm'+i]=x[2];});}
+ return d;}
+function ficheName(f){const x=f.list[f.cur];return x.name||'';}
+
+/* ---------- navigation ---------- */
+let cur='home';
+function go(t){cur=t;history.replaceState(null,'','#'+t);render();window.scrollTo(0,0);}
+function render(){const app=$('#app');app.replaceChildren();
+ $('#home').style.visibility=cur==='home'?'hidden':'visible';
+ const tab=TABS.find(x=>x.id===cur);
+ $('#ttl').textContent=tab?tab.name:'Atelier cycles';document.title=(tab?tab.name+' · ':'')+'Atelier cycles';
+ if(!tab){renderHome(app);return;}
+ if(FICHE_TABS.includes(cur))app.append(ficheBar(cur));
+ app.append(...RENDER[cur]());}
+function renderHome(app){app.className='home';
+ app.append(h('div',{class:'title',text:"ACCUEIL : LES TABLEAUX D'ATELIER"}),
+  h('div',{class:'legend',style:'grid-template-columns:1fr'},h('div',{text:"Touche le nom d'un tableau pour l'ouvrir. En haut de chaque tableau, une légende explique les couleurs : orange = à remplir, jaune = au choix, gris = facultatif, vert = résultat."})));
+ let last='';TABS.forEach(t=>{if(t.theme!==last){last=t.theme;app.append(h('div',{class:'sec grp',text:t.theme}));}
+  app.append(h('a',{class:'card',tabindex:0,role:'button',onclick:()=>go(t.id),onkeydown:e=>{if(e.key==='Enter')go(t.id)}},h('b',{text:t.name}),h('span',{text:t.desc})));});
+ app.append(h('p',{class:'note',style:'margin-top:16px',text:"Les autres tableaux (filetages, développement, pressions, reach et stack…) restent dans le classeur Excel ou Google Sheets."}));}
+$('#home').onclick=()=>go('home');
+$('#print').onclick=()=>{try{window.print()}catch(e){}};
+
+/* ---------- fiche toolbar ---------- */
+let delArmed=false;
+function ficheBar(tab){const f=fstore(tab);
+ const sel=h('select',{'aria-label':'Choisir une fiche'},Object.keys(f.list).map(id=>h('option',{value:id,text:f.list[id].name||('Fiche sans nom')})));
+ sel.value=f.cur;sel.onchange=()=>{f.cur=sel.value;persist();render();};
+ const nm=h('input',{type:'text',placeholder:'Nom de la fiche (client, vélo)',value:f.list[f.cur].name});
+ nm.oninput=()=>{f.list[f.cur].name=nm.value;persist();const o=sel.selectedOptions[0];if(o)o.textContent=nm.value||'Fiche sans nom';};
+ const nw=h('button',{class:'btn',text:'Nouveau vélo',onclick:()=>{const id=uid();f.list[id]={name:'',d:defaults(tab)};f.cur=id;persist();render();}});
+ const dup=h('button',{class:'btn',text:'Dupliquer',onclick:()=>{const id=uid();const o=f.list[f.cur];f.list[id]={name:(o.name?o.name+' (copie)':''),d:JSON.parse(JSON.stringify(o.d))};f.cur=id;persist();render();}});
+ const del=h('button',{class:'btn danger',text:'Supprimer'});
+ del.onclick=()=>{if(!delArmed){delArmed=true;del.textContent='Confirmer ?';setTimeout(()=>{delArmed=false;del.textContent='Supprimer';},3500);return;}
+  delArmed=false;delete f.list[f.cur];f.cur=null;persist();render();};
+ return h('div',{class:'bar noprint'},h('label',{text:'Fiche :'}),sel,nm,nw,dup,del);}
+
+/* ---------- bindings ---------- */
+function bind(inp,d,key,after,numeric){const v=d[key];inp.value=v==null?'':v;
+ const fn=()=>{d[key]=inp.value;persist();after&&after();};inp.addEventListener('input',fn);inp.addEventListener('change',fn);return inp;}
+
+const RENDER={};
+
+/* ---------- Compatibilité ---------- */
+const VC={'Oui':'green','Oui, sous condition':'yellow','Déconseillé':'orange','Non':'red'};
+RENDER.compat=()=>{const C=D.compat;const st=S.one.compat=S.one.compat||{};
+ if(!st.sel||!C.items.some(i=>i[0]===st.sel))st.sel=C.first;
+ const sel=h('select',{class:'pick','aria-label':'Association à vérifier'},C.items.map(i=>h('option',{value:i[0],text:i[0]})));sel.value=st.sel;
+ const rows=['Compatible ?','Condition ou piège','Fiabilité','Source'].map(l=>[l,h('td',{class:'res'}),]);
+ const upd=()=>{const it=C.items.find(i=>i[0]===sel.value)||C.items[0];
+  const vals=[it[1],it[2],it[3],it[4]];rows.forEach((r,i)=>{r[1].textContent=vals[i];});
+  setCls(rows[0][1],VC[it[1]]);setCls(rows[2][1],STAT[it[3]]);};
+ sel.onchange=()=>{st.sel=sel.value;persist();upd();};
+ const res=h('table',{class:'stack'},h('tbody',null,rows.map(r=>h('tr',null,h('td',{style:'width:190px;font-weight:700',text:r[0]}),r[1]))));
+ const all=h('table',{class:'stack'},h('thead',null,h('tr',null,['Association','Compatible ?','Condition ou piège','Statut','Source'].map(x=>h('th',{text:x})))),
+  h('tbody',null,C.items.map(i=>h('tr',null,h('td',{'data-l':'Association',text:i[0]}),h('td',{'data-l':'Compatible ?',class:'c-'+VC[i[1]],style:'font-weight:700',text:i[1]}),h('td',{'data-l':'Condition ou piège',text:i[2]}),h('td',{'data-l':'Statut',class:'c-'+(STAT[i[3]]||'gray'),text:i[3]}),h('td',{'data-l':'Source',text:i[4]})))));
+ upd();
+ return [...legend(C.legend),sec("1. CHOISIS L'ASSOCIATION À VÉRIFIER"),h('div',{class:'tw',style:'padding:8px 12px'},h('p',{class:'note',style:'margin:0 0 8px',text:C.intro}),sel,h('p',{class:'note noprint',style:'margin:6px 0 0',text:'← touche la liste pour changer'})),
+  h('div',{class:'tw',style:'margin-top:8px'},res),sec('2. TOUTES LES ASSOCIATIONS'),h('div',{class:'tw'},all),
+  ...notes('3. À RETENIR',C.notes),...sources(C.sources_title,C.sources)];};
+
+/* ---------- Couples de serrage ---------- */
+RENDER.couples=()=>{const C=D.couples;const d=S.one.couples=S.one.couples||{};
+ const guide=h('div',{class:'tw'},h('table',null,h('tbody',null,C.guide.map(g=>h('tr',null,h('td',{style:'width:190px;font-weight:700',text:g[0]}),h('td',{text:g[1]}))))));
+ const body=h('tbody');const refs=[];
+ C.items.forEach((it,i)=>{const mn=it[1],mx=it[2];const inl=n=>Math.round(n*8.85);
+  const g=h('input',{type:'text',inputmode:'decimal',class:'opt num','aria-label':'Couple appliqué pour '+it[0]});
+  const v=h('td',{class:'res','data-l':'Verdict'});
+  const calc=()=>{const x=num(g.value);let r='';if(x!=null){r=(x>=mn&&x<=mx)?'OK':(x<mn?'Sous-serré':'Sur-serré');}
+   v.textContent=r;setCls(v,r==='OK'?'green':r==='Sous-serré'?'orange':r?'red':'');v.style.background=r==='Sous-serré'?'#F4AE94':r==='Sur-serré'?'#F4ABAB':'';if(r==='OK')v.style.background='';};
+  bind(g,d,'g'+i,calc);calc();
+  body.append(h('tr',null,h('td',{'data-l':'Pièce',text:it[0],style:'font-weight:700'}),h('td',{'data-l':'Min (N·m)',class:'num',style:'background:#CDE2FB',text:String(mn).replace('.',',')}),h('td',{'data-l':'Max (N·m)',class:'num',style:'background:#CDE2FB',text:String(mx).replace('.',',')}),
+   h('td',{'data-l':'Min (in·lb)',class:'num res',text:String(inl(mn))}),h('td',{'data-l':'Max (in·lb)',class:'num res',text:String(inl(mx))}),h('td',{'data-l':'Remarque',text:it[3]}),h('td',{'data-l':C.head[6]},g),v));});
+ const t=h('table',{class:'stack'},h('thead',null,h('tr',null,C.head.map(x=>h('th',{text:x})))),body);
+ return [...legend(C.legend),sec('Comment l\'utiliser'),guide,sec('TABLEAU DES COUPLES'),h('div',{class:'tw'},t),
+  sec(C.sources_title),h('div',{class:'tw',style:'padding:8px 12px'},h('p',{style:'margin:0',text:C.sources_text}))];};
+
+/* ---------- Fiche diagnostic ---------- */
+RENDER.diag=()=>{const C=D.diag;const f=fstore('diag');const d=f.list[f.cur].d;
+ const sum={};const refresh=()=>{
+  const items=C.items.map((x,i)=>x.name?i:-1).filter(i=>i>=0);
+  const ok=items.filter(i=>d['v'+i]==='Oui').length,sv=items.filter(i=>d['s'+i]==='À surveiller').length,rp=items.filter(i=>d['s'+i]==='À remplacer').length;
+  sum.a.textContent=ok+' sur '+items.length;sum.b.textContent=sv;sum.c.textContent=rp;
+  let v,c;if(ok===0&&sv===0&&rp===0){v='Fiche à remplir';c='gray';}else if(rp>0){v='Réparation nécessaire : '+rp+' élément(s) à remplacer';c='red';}else if(sv>0){v='À surveiller : '+sv+' élément(s)';c='yellow';}else{v='Rien à signaler';c='green';}
+  sum.d.textContent=v;setCls(sum.d,c);};
+ const info=C.info.map((x,i)=>{const key=['date','velo','km'][i];const inp=h('input',{type:i===0?'date':'text',class:i<2?'req':'opt',inputmode:i===2?'numeric':null,'aria-label':x[0]});bind(inp,d,key);
+  return h('tr',null,h('td',{style:'width:200px;font-weight:700',text:x[0]}),h('td',{style:'width:260px'},inp),h('td',{class:'note',text:x[1]}));});
+ sum.a=h('td',{class:'res'});sum.b=h('td',{class:'res'});sum.c=h('td',{class:'res'});sum.d=h('td',{class:'res verd',colspan:2});
+ const srows=[[C.sum[0][0],sum.a,C.sum[0][1]],[C.sum[1][0],sum.b,C.sum[1][1]],[C.sum[2][0],sum.c,C.sum[2][1]]].map(r=>h('tr',null,h('td',{style:'width:200px;font-weight:700',text:r[0]}),r[1].tagName?r[1]:r[1],h('td',{class:'note',text:r[2]})));
+ srows.push(h('tr',null,h('td',{style:'font-weight:700',text:'Verdict'}),sum.d));
+ const body=h('tbody');
+ C.items.forEach((x,i)=>{
+  if(x.sec){body.append(h('tr',{class:'s'},h('td',{colspan:5,text:x.sec})));return;}
+  const vs=h('select',{class:'pick','aria-label':'Vérifié : '+x.name},h('option',{value:'',text:''}),h('option',{value:'Oui',text:'Oui'}),h('option',{value:'Non',text:'Non'}));
+  const ss=h('select',{class:'pick','aria-label':'État : '+x.name},['','Bon','À surveiller','À remplacer'].map(o=>h('option',{value:o,text:o})));
+  const ob=h('textarea',{rows:2,class:'opt','aria-label':'Observations : '+x.name});
+  const col=()=>{vs.className='pick'+(vs.value==='Oui'?' c-green':vs.value==='Non'?' c-orange':'');
+   ss.className='pick'+(ss.value==='Bon'?' c-green':ss.value==='À surveiller'?' c-yellow':ss.value==='À remplacer'?' c-red':'');};
+  bind(vs,d,'v'+i,()=>{col();refresh();});bind(ss,d,'s'+i,()=>{col();refresh();});bind(ob,d,'o'+i);col();
+  body.append(h('tr',null,h('td',{'data-l':'Élément',style:'font-weight:700',text:x.name}),h('td',{'data-l':'Que contrôler',text:x.what}),h('td',{'data-l':'Vérifié',style:'min-width:90px'},vs),h('td',{'data-l':'État',style:'min-width:120px'},ss),h('td',{'data-l':'Observations',style:'min-width:170px'},ob)));});
+ refresh();
+ return [...legend(C.legend),sec('EN-TÊTE ET RÉSUMÉ'),h('div',{class:'tw'},h('table',{class:'stack'},h('tbody',null,info,srows))),
+  sec('TABLEAU DE DIAGNOSTIC'),h('div',{class:'tw'},h('table',{class:'stack'},h('thead',null,h('tr',null,['Élément','Que contrôler','Vérifié','État','Observations'].map(x=>h('th',{text:x})))),body)),
+  ...sources(C.sources_title,C.sources)];};
+
+/* ---------- Contrôle avant remise ---------- */
+RENDER.controle=()=>{const C=D.controle;const f=fstore('controle');const d=f.list[f.cur].d;
+ const keys=['client','velo','date','meca'];const types=['text','text','date','text'];
+ const info=C.info.map((x,i)=>{const inp=h('input',{type:types[i],class:'req','aria-label':x[0]});bind(inp,d,keys[i]);
+  return h('tr',null,h('td',{style:'width:200px;font-weight:700',text:x[0]}),h('td',{style:'width:260px'},inp),h('td',{class:'note',text:x[1]}));});
+ const prog=h('td',{class:'res'}),verd=h('td',{class:'res verd'});const rowEls=[];
+ const n=C.items.length;
+ const refresh=()=>{let fait=0,cor=0,so=0;C.items.forEach((x,i)=>{const v=d['f'+i];if(v==='Fait')fait++;else if(v==='À corriger')cor++;else if(v==='Sans objet')so++;
+   const tr=rowEls[i];if(tr){tr.classList.toggle('cor',v==='À corriger');tr.classList.toggle('ok',v==='Fait');}});
+  prog.textContent=(fait+so)+' / '+n+' contrôles traités';
+  let t,c;if(cor>0){t='À CORRIGER : '+cor+' point(s)';c='red';}else if(fait+so===n){t='PRÊT À REMETTRE';c='green';}else{t='À terminer : '+(n-fait-so)+' contrôle(s)';c='orange';}
+  verd.textContent=t;setCls(verd,c);};
+ const body=h('tbody');let lastZ='';
+ C.items.forEach((x,i)=>{
+  const sl=h('select',{class:'pick','aria-label':'Fait : '+x[1]},['','Fait','À corriger','Sans objet'].map(o=>h('option',{value:o,text:o})));
+  const rm=h('input',{type:'text',class:'opt','aria-label':'Remarque : '+x[1]});
+  const col=()=>{sl.className='pick'+(sl.value==='Fait'?' c-green':sl.value==='À corriger'?' c-red':sl.value==='Sans objet'?' c-gray':'');};
+  bind(sl,d,'f'+i,()=>{col();refresh();});bind(rm,d,'r'+i);col();
+  const tr=h('tr',null,h('td',{'data-l':'Zone',class:'t hide-m'+(x[0]===lastZ?'':''),text:x[0]}),h('td',{'data-l':'Contrôle',class:'t',style:'font-weight:700',text:x[1]}),h('td',{'data-l':'Comment',class:'t',text:x[2]}),h('td',{'data-l':'Fait',style:'min-width:120px'},sl),h('td',{'data-l':'Remarque',style:'min-width:160px'},rm));
+  rowEls.push(tr);
+  if(x[0]!==lastZ){lastZ=x[0];body.append(h('tr',{class:'s'},h('td',{colspan:5,text:x[0]})));}
+  body.append(tr);});
+ refresh();
+ return [...legend(C.legend),sec('1. LE VÉLO'),h('div',{class:'tw'},h('table',{class:'stack'},h('tbody',null,info))),
+  sec('2. AVANCEMENT'),h('div',{class:'tw'},h('table',null,h('tbody',null,h('tr',null,h('td',{style:'width:200px;font-weight:700',text:'Contrôles faits'}),prog),h('tr',null,h('td',{style:'font-weight:700',text:'Verdict'}),verd)))),
+  sec('3. LISTE DE CONTRÔLE'),h('div',{class:'tw'},h('table',{class:'stack'},h('thead',null,h('tr',null,['Zone','Contrôle','Comment','Fait','Remarque'].map(x=>h('th',{text:x})))),body)),
+  ...sources(C.sources_title,[['Point','Statut','Source'],...C.sources])];};
+
+/* ---------- Carnet d'entretien ---------- */
+const edate=(iso,m)=>{const [y,mo,da]=iso.split('-').map(Number);const t=new Date(y,mo-1+m,1);const last=new Date(t.getFullYear(),t.getMonth()+1,0).getDate();return new Date(t.getFullYear(),t.getMonth(),Math.min(da,last));};
+const fmtD=dt=>dt.toLocaleDateString('fr-FR');
+const EC={'OK':'green','Bientôt':'yellow','À REMPLACER':'red','EN RETARD':'red','À renseigner':'gray'};
+RENDER.carnet=()=>{const C=D.carnet;const f=fstore('carnet');const d=f.list[f.cur].d;
+ const upd=[];const run=()=>upd.forEach(u=>u());
+ const kmI=h('input',{type:'text',inputmode:'numeric',class:'req','aria-label':C.km[0]}),seI=h('input',{type:'text',inputmode:'numeric',class:'pick','aria-label':C.seuil[0]});
+ bind(kmI,d,'km',run);bind(seI,d,'seuil',run);
+ const top=h('table',null,h('tbody',null,h('tr',null,h('td',{style:'width:260px;font-weight:700',text:C.km[0]}),h('td',{style:'width:160px'},kmI),h('td',{class:'note',text:C.km[2]})),
+  h('tr',null,h('td',{style:'font-weight:700',text:C.seuil[0]}),h('td',null,seI),h('td',{class:'note',text:C.seuil[2]}))));
+ const wb=h('tbody');
+ C.wear.forEach((w,i)=>{const pose=h('input',{type:'text',inputmode:'numeric',class:'req','aria-label':'Km à la pose : '+w[0]}),life=h('input',{type:'text',inputmode:'numeric',class:'pick','aria-label':'Durée de vie : '+w[0]});
+  const dk=h('td',{class:'res num','data-l':'Km parcourus'}),ep=h('td',{class:'res num','data-l':'Vie utilisée (%)'}),et=h('td',{class:'res','data-l':'État',style:'font-weight:700'});
+  upd.push(()=>{const km=num(d.km),p=num(d['pose'+i]),l=num(d['life'+i]),se=num(d.seuil);
+   const kp=(km==null)?null:km-(p==null?0:p);const pct=(kp==null||l==null||l===0)?null:Math.round(kp/l*100);
+   dk.textContent=kp==null?'':String(kp);ep.textContent=pct==null?'':pct+' %';
+   let s;if(d['pose'+i]===''||d['life'+i]===''||km==null||pct==null)s='À renseigner';else if(pct>=100)s='À REMPLACER';else if(pct>=(se==null?80:se))s='Bientôt';else s='OK';
+   et.textContent=s;setCls(et,EC[s]);});
+  bind(pose,d,'pose'+i,run);bind(life,d,'life'+i,run);
+  wb.append(h('tr',null,h('td',{'data-l':'Pièce',style:'font-weight:700',text:w[0]}),h('td',{'data-l':'Km à la pose'},pose),h('td',{'data-l':'Durée de vie conseillée (km)'},life),dk,ep,et));});
+ const db=h('tbody');
+ C.dates.forEach((x,i)=>{const dt=h('input',{type:'date',class:'req','aria-label':'Dernière fois : '+x[0]}),iv=h('input',{type:'text',inputmode:'numeric',class:'pick','aria-label':'Intervalle : '+x[0]});
+  const nx=h('td',{class:'res','data-l':'Prochaine échéance'}),jr=h('td',{class:'res num','data-l':'Jours restants'}),et=h('td',{class:'res','data-l':'État',style:'font-weight:700'});
+  upd.push(()=>{const m=num(d['int'+i]);const last=d['dt'+i];let s;
+   if(!last||m==null){nx.textContent='';jr.textContent='';s='À renseigner';}
+   else{const nd=edate(last,m);const t=new Date();t.setHours(0,0,0,0);const j=Math.round((nd-t)/86400000);nx.textContent=fmtD(nd);jr.textContent=String(j);s=j<0?'EN RETARD':j<=30?'Bientôt':'OK';}
+   et.textContent=s;setCls(et,EC[s]);});
+  bind(dt,d,'dt'+i,run);bind(iv,d,'int'+i,run);
+  db.append(h('tr',null,h('td',{'data-l':'Intervention',style:'font-weight:700',text:x[0]}),h('td',{'data-l':'Dernière fois (date)'},dt),h('td',{'data-l':'Intervalle (mois)'},iv),nx,jr,et));});
+ run();
+ const th=a=>h('thead',null,h('tr',null,a.map(x=>h('th',{text:x}))));
+ return [...legend(C.legend),sec('TON VÉLO'),h('div',{class:'tw'},top),
+  sec("PIÈCES D'USURE (au kilométrage)"),h('div',{class:'tw'},h('table',{class:'stack'},th(['Pièce','Km à la pose','Durée de vie conseillée (km)','Km parcourus','Vie utilisée (%)','État']),wb)),
+  sec('ÉCHÉANCES PAR DATE'),h('div',{class:'tw'},h('table',{class:'stack'},th(['Intervention','Dernière fois (date)','Intervalle (mois)','Prochaine échéance','Jours restants','État']),db)),
+  ...notes('À RETENIR',C.retenir),...sources(C.sources_title,[['Point','Statut','Source'],...C.sources])];};
+
+/* ---------- Devis atelier ---------- */
+RENDER.devis=()=>{const C=D.devis;const f=fstore('devis');const d=f.list[f.cur].d;
+ const upd=[];const run=()=>upd.forEach(u=>u());const P=C.params;
+ const pin=(i,key,type,cls)=>{const inp=h('input',{type,class:cls,inputmode:type==='text'&&i>=3?'decimal':null,'aria-label':P[i][0]});return bind(inp,d,key,run);};
+ const head=h('table',{class:'stack'},h('tbody',null,[[0,'client','text','opt'],[1,'velo','text','opt'],[2,'date','date','opt'],[3,'rate','text','pick'],[4,'tva','text','pick'],[5,'rem','text','opt'],[6,'acc','text','opt']].map(([i,k,t,c])=>
+  h('tr',null,h('td',{style:'width:260px;font-weight:700',text:P[i][0]}),h('td',{style:'width:230px'},pin(i,k,t,c)),h('td',{class:'note',text:P[i][2]})))));
+ const th=a=>h('thead',null,h('tr',null,a.map(x=>h('th',{text:x}))));
+ const line=(q,p,rate)=>{if(q==null||p==null)return null;const ht=Math.round(q*p*100)/100;return ht;};
+ const ttc=(ht,tva)=>ht==null?null:Math.round(ht*(1+(tva||0)/100)*100)/100;
+ const pb=h('tbody'),lb=h('tbody');const cells=[];
+ C.parts.forEach((x,i)=>{const de=h('input',{type:'text',class:'pick','aria-label':'Désignation'}),q=h('input',{type:'text',inputmode:'decimal',class:'pick num','aria-label':'Quantité'}),p=h('input',{type:'text',inputmode:'decimal',class:'pick num','aria-label':'Prix unitaire HT'}),rm=h('input',{type:'text',class:'opt','aria-label':'Remarque'});
+  const ht=h('td',{class:'res num','data-l':'Total HT (€)'}),tt=h('td',{class:'res num','data-l':'Total TTC (€)'});
+  upd.push(()=>{const v=line(num(d['pq'+i]),num(d['pp'+i]));const t=ttc(v,num(d.tva));ht.textContent=v==null?'':eur(v);tt.textContent=t==null?'':eur(t);cells[i]={ht:v};});
+  bind(de,d,'pd'+i,run);bind(q,d,'pq'+i,run);bind(p,d,'pp'+i,run);bind(rm,d,'pr'+i);
+  pb.append(h('tr',null,h('td',{'data-l':'Désignation'},de),h('td',{'data-l':'Quantité',style:'width:90px'},q),h('td',{'data-l':'Prix unitaire HT (€)',style:'width:130px'},p),ht,tt,h('td',{'data-l':'Remarque'},rm)));});
+ const lc=[];
+ C.labor.forEach((x,i)=>{const de=h('input',{type:'text',class:'pick','aria-label':'Opération'}),hr=h('input',{type:'text',inputmode:'decimal',class:'pick num','aria-label':'Heures'}),rt=h('input',{type:'text',inputmode:'decimal',class:'pick num','aria-label':'Taux horaire HT'}),rm=h('input',{type:'text',class:'opt','aria-label':'Remarque'});
+  const ht=h('td',{class:'res num','data-l':'Total HT (€)'}),tt=h('td',{class:'res num','data-l':'Total TTC (€)'});
+  upd.push(()=>{const r=d['lr'+i]!==''&&d['lr'+i]!=null?num(d['lr'+i]):num(d.rate);rt.placeholder=d.rate;const v=line(num(d['lh'+i]),r);const t=ttc(v,num(d.tva));ht.textContent=v==null?'':eur(v);tt.textContent=t==null?'':eur(t);lc[i]={ht:v};});
+  bind(de,d,'ld'+i,run);bind(hr,d,'lh'+i,run);bind(rt,d,'lr'+i,run);bind(rm,d,'lm'+i);
+  lb.append(h('tr',null,h('td',{'data-l':'Opération'},de),h('td',{'data-l':'Heures',style:'width:90px'},hr),h('td',{'data-l':'Taux horaire HT (€)',style:'width:130px'},rt),ht,tt,h('td',{'data-l':'Remarque'},rm)));});
+ const tot=C.totals;const tc=tot.map(()=>h('td',{class:'res num','data-l':'Montant (€)'}));
+ upd.push(()=>{const sum=a=>a.reduce((s,x)=>s+(x&&x.ht!=null?x.ht:0),0);
+  const p=Math.round(sum(cells)*100)/100,l=Math.round(sum(lc)*100)/100,sub=Math.round((p+l)*100)/100;
+  const rem=(-Math.round(sub*(num(d.rem)||0))/100)||0;const htr=Math.round((sub+rem)*100)/100;const tv=Math.round(htr*(num(d.tva)||0))/100;const ttcv=Math.round((htr+tv)*100)/100;const ac=num(d.acc)||0;const rest=Math.round((ttcv-ac)*100)/100;
+  [p,l,sub,rem,htr,tv,ttcv,ac,rest].forEach((v,i)=>{tc[i].textContent=eur(v);});});
+ run();
+ const tb=h('tbody',null,tot.map((t,i)=>h('tr',null,h('td',{'data-l':'Libellé',style:'font-weight:700',text:t[0]}),tc[i],h('td',{'data-l':'Remarque',class:'note',text:t[1]}))));
+ tc[6].style.fontSize='17px';tc[8].style.fontSize='17px';
+ return [...legend(C.legend),sec('1. EN-TÊTE ET PARAMÈTRES'),h('div',{class:'tw'},head),
+  sec('2. PIÈCES ET FOURNITURES'),h('div',{class:'tw'},h('table',{class:'stack'},th(['Désignation','Quantité','Prix unitaire HT (€)','Total HT (€)','Total TTC (€)','Remarque']),pb)),
+  sec("3. MAIN-D'ŒUVRE"),h('div',{class:'tw'},h('table',{class:'stack'},th(['Opération','Heures','Taux horaire HT (€)','Total HT (€)','Total TTC (€)','Remarque']),lb)),
+  sec('4. TOTAUX'),h('div',{class:'tw'},h('table',{class:'stack'},th(['Libellé','Montant (€)','Remarque']),tb)),
+  ...notes('5. À RETENIR',C.retenir),...sources(C.sources_title,[['Point','Statut','Source'],...C.sources])];};
+
+/* ---------- backup ---------- */
+const dlg=$('#dlg');
+$('#backup').onclick=()=>{$('#exp').value=JSON.stringify(S);$('#cmsg').textContent='';$('#imsg').textContent='';try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}};
+$('#close').onclick=()=>dlg.close();
+$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText($('#exp').value);$('#cmsg').textContent='Copié.';}catch(e){$('#exp').select();$('#cmsg').textContent='Sélectionné : copie avec Ctrl+C.';}};
+$('#doimp').onclick=()=>{try{const o=JSON.parse($('#imp').value);if(!o||typeof o!=='object'||!o.f)throw 0;S=o;S.one=S.one||{};persist();$('#imsg').textContent='Importé.';render();}catch(e){$('#imsg').textContent='Texte non reconnu.';}};
+
+addEventListener('hashchange',()=>{const t=location.hash.slice(1);if(t&&t!==cur&&(t==='home'||TABS.some(x=>x.id===t))){cur=t;render();}});
+(()=>{const t=location.hash.slice(1);if(t&&TABS.some(x=>x.id===t))cur=t;render();})();
+</script>
+</body>
+</html>
