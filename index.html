@@ -181,6 +181,7 @@ body.atelier #bnav button{min-height:68px;font-size:14px}
 @media print{.vbar,#tip,#form,#bnav{display:none!important}body.vform #scroll{display:block!important}}
 
 #phead{display:none}
+#fall,#set{padding:0;max-width:560px;width:94vw;max-height:88vh;overflow:hidden}#fall[open],#set[open]{display:flex;flex-direction:column}.mh2{display:flex;gap:8px;align-items:center;padding:10px 12px;background:#032042;color:#fff;flex:none}.mh2 b{flex:1;font-size:16px;color:#fff}.dbody{overflow:auto;padding:14px;flex:1;min-height:0;-webkit-overflow-scrolling:touch}.fhd{display:none;position:sticky;top:0;z-index:3}body.fopen .fhd{display:flex}body.fopen #fClose{display:none}
 #mlist button{position:relative;padding-right:48px}.stf{position:absolute;right:6px;top:50%;transform:translateY(-50%);font-style:normal;font-size:24px;line-height:1;color:#c98a00;padding:8px;cursor:pointer}#fin .tile{position:relative;padding-right:46px}#fin .tile .stf{top:10px;transform:none}.bkn{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#fff6cc;border:1px solid #e6d27a;border-radius:10px;padding:8px 12px;margin:0 0 8px;font-size:13.5px}.bkn span{flex:1 1 200px}
 @media print{#phead.on{display:flex!important;justify-content:space-between;align-items:baseline;font:700 15px sans-serif;color:#0f3d5e;padding:0 2px 6px;border-bottom:2px solid #184F95;margin-bottom:6px}}
 @media (max-width:760px){#bFall{display:none!important}}
@@ -337,6 +338,7 @@ body.pr tr.lg4,body.pr tr.lgt,body.pr tr.hxr{display:none!important}
 <div id="tip" hidden><div><b>Bienvenue : comment ça marche</b><ol><li>Choisis un tableau (bouton « Onglets » ou liste de l'Accueil).</li><li>Remplis les champs à trait orange (obligatoire) ou jaune (au choix). Les résultats se calculent tout seuls.</li><li>Sur la fiche de diagnostic, le contrôle, le devis et le carnet : « Fiches » garde un dossier par client.</li></ol></div><button class="btn" id="tipOk">Compris</button></div>
 <details class="fiches" id="fiches" hidden>
   <summary>Fiches de cet onglet (enregistrer, charger, remettre à zéro)</summary>
+  <div class="mh2 fhd"><b>Fiches de cet onglet</b><button class="btn w" id="fClose2" style="border-color:#0004">Fermer</button></div>
   <div class="fb">
     <p class="fhelp" style="flex:1 1 100%;margin:0 0 4px;font-size:13px;color:#3b4a5c">Une fiche garde tout ce que tu as saisi dans cet onglet. Écris un nom (client, vélo) puis « Enregistrer ». « Charger » la rouvre. « Remettre à zéro » vide l'onglet pour un nouveau vélo.</p>
     <select id="fSel" aria-label="Fiches enregistrées"></select>
@@ -359,20 +361,18 @@ body.pr tr.lg4,body.pr tr.lgt,body.pr tr.hxr{display:none!important}
   <button id="nFich"><span class="bi">🗂</span>Fiches</button>
   <button id="nSet"><span class="bi">⚙</span>Réglages</button>
 </nav>
-<dialog id="fall"><b>Mes fiches enregistrées</b><p style="margin:6px 0 10px;font-size:13px;color:#3b4a5c">Toutes les fiches de tes 4 onglets client. « Ouvrir » va dans le bon onglet et charge la fiche.</p><div id="fallBk"></div><input type="search" id="fallQ" placeholder="Chercher un client ou un vélo…" aria-label="Chercher une fiche" style="width:100%;font-size:16px;padding:8px;border:1px solid #b9c4d4;border-radius:8px;margin-bottom:6px"><div id="fallList"></div><p><button class="btn w" id="fallClose" style="border-color:#0004">Fermer</button> <span id="fallMsg" style="font-size:13px"></span></p></dialog>
-<dialog id="set">
-  <b style="font-size:17px">Réglages</b>
+<dialog id="fall"><div class="mh2"><b>Mes fiches</b><button class="btn w" id="fallClose" style="border-color:#0004">Fermer</button></div><div class="dbody"><p style="margin:0 0 10px;font-size:13px;color:#3b4a5c">Toutes les fiches de tes 4 onglets client. « Ouvrir » va dans le bon onglet et charge la fiche.</p><div id="fallBk"></div><input type="search" id="fallQ" placeholder="Chercher un client ou un vélo…" aria-label="Chercher une fiche" style="width:100%;font-size:16px;padding:8px;border:1px solid #b9c4d4;border-radius:8px;margin-bottom:6px"><div id="fallList"></div><span id="fallMsg" style="font-size:13px"></span></div></dialog>
+<dialog id="set"><div class="mh2"><b>Réglages</b><button class="btn w" id="sClose" style="border-color:#0004">Fermer</button></div><div class="dbody">
   <div class="srow"><div><b>Mode atelier</b><small>Gros boutons et gros champs, écran qui reste allumé, contrastes renforcés. Pratique avec des gants ou les mains sales.</small></div><label class="tg"><input type="checkbox" id="tAtelier" aria-label="Mode atelier"><i></i></label></div>
   <div class="srow"><div><b>Taille du texte</b><small>Agrandir ou réduire ce que tu vois. Sur téléphone, le bouton « Aa » (en bas à droite) donne aussi ces réglages.</small></div><div class="bt"><button class="btn" id="sMinus">A−</button><button class="btn" id="sPlus">A+</button><button class="btn" id="sFit">Normal</button><button class="btn" id="sAll">Tout voir</button></div></div>
   <div class="srow"><div><b>Imprimer / PDF</b><small>L'onglet affiché, sur une page A4 quand c'est possible.</small></div><button class="btn" id="sPrint">Imprimer</button></div>
   <div class="srow" id="rPdf" hidden><div><b>PDF pour le client</b><small>Version propre de la fiche affichée : sans légende, sans aides ni sources.</small></div><button class="btn" id="sPdf">PDF client</button></div>
   <div class="srow"><div><b>Installer l'appli</b><small id="iHelp">Menu ⋮ du navigateur, puis « Installer l'application » ou « Ajouter à l'écran d'accueil ». Ensuite elle marche aussi sans réseau.</small></div><button class="btn" id="sInstall" hidden>Installer</button></div>
   <div class="srow"><div><b>Nom de l'atelier (en haut des PDF)</b><small>Écris-le une fois, tu peux le changer quand tu veux. Il s'affiche seulement sur les PDF et les impressions, avec la date que tu as remplie dans le document.</small><input type="text" id="atName" maxlength="60" placeholder="Ex. : Atelier Jonathan" style="width:100%;margin-top:6px;font-size:16px;padding:8px;border:1px solid #b9c4d4;border-radius:8px"></div></div>
-  <div class="srow"><div><b>Version</b><small>Version 28 déc. 2026 · n°17 (fiches triées, favoris, rappel de sauvegarde).</small></div></div>
+  <div class="srow"><div><b>Version</b><small>Version 28 déc. 2026 · n°18 (fenêtres avec titre et Fermer fixes).</small></div></div>
   <div class="srow"><div><b>Sauvegarde</b><small>Télécharger un fichier de sauvegarde, puis l'importer sur un autre appareil.</small></div><button class="btn" id="sBackup">Ouvrir</button></div>
   <div class="srow"><div><b>Aide</b><small>Revoir le guide de démarrage.</small></div><button class="btn" id="sHelp">Afficher</button></div>
-  <p style="margin:14px 0 0;text-align:right"><button class="btn w" id="sClose" style="border-color:#0004">Fermer</button></p>
-</dialog>
+</div></dialog>
 <dialog id="menu">
   <div class="mh"><input id="mq" type="search" placeholder="Chercher un onglet : chaîne, pression, couple…" autocomplete="off" aria-label="Chercher un onglet"><button class="btn w" id="mclose">Fermer</button></div>
   <div id="mlist"></div>
@@ -1515,7 +1515,7 @@ $('#fallQ').oninput=fallFill;
 $('#fallClose').onclick=()=>$('#fall').close();
 $('#nFich').onclick=()=>{if(CLIENT.has(SH[cur].name))fpanel(!document.body.classList.contains('fopen'));else fallOpen();};
 const bAll=el('button','btn');bAll.id='bFall';bAll.innerHTML='<span class="ic ico">🗂</span><span class="lb opt">Fiches</span>';bAll.onclick=fallOpen;$('#bPrint').after(bAll);
-$('#fClose').onclick=()=>fpanel(false);
+$('#fClose').onclick=()=>fpanel(false);$('#fClose2').onclick=()=>fpanel(false);
 $('#nSet').onclick=()=>{try{$('#set').showModal()}catch(e){$('#set').setAttribute('open','')}};$('#sClose').onclick=()=>$('#set').close();
 $('#sMinus').onclick=()=>textSize(-1);$('#sPlus').onclick=()=>textSize(1);$('#sFit').onclick=()=>textSize(0);$('#sAll').onclick=()=>{fitAll();};
 $('#sPrint').onclick=()=>{$('#set').close();setTimeout(()=>{try{window.print()}catch(e){}},200);};
