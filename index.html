@@ -2204,14 +2204,16 @@ window.__mvEl=function(key,redraw){const fr=document.createDocumentFragment();
   const off=(i+d<0||i+d>=ok.length);if(off){e.className='off';e.setAttribute('aria-disabled','true')}
   e.onclick=ev=>{ev.stopPropagation();ev.preventDefault();if(off)return;const f=favs(),i1=f.indexOf(key),i2=f.indexOf(ok[i+d]);if(i1<0||i2<0)return;f[i1]=ok[i+d];f[i2]=key;persist();redraw()};w.append(e)});
  fr.append(w);return fr};
+let favSeen='';
 window.__homeX=function(m){
  document.querySelectorAll('#hxCard,#hxTiles,#hxFav').forEach(e=>e.remove());
  const on0=(cur===0&&m==='table');$l('#wrap').style.display=on0?'none':'';
  if(!on0){document.querySelectorAll('#hxNav,#hxNav2').forEach(e=>e.remove());return}
+ document.querySelectorAll('#hxNav,#hxNav2').forEach(e=>e.remove());favSeen=JSON.stringify(favs());
  const h=X.h[fi];
  const c=document.createElement('div');c.id='hxCard';c.setAttribute('data-notr','');
  c.innerHTML='<div class="k">'+esc(u('know'))+'</div><div class="t"><b>'+esc(h[0])+' · '+esc(EN()?h[3]:h[1])+'.</b> '+esc(EN()?h[4]:h[2])+'</div><button type="button" id="hxA">'+esc(u('another'))+'</button><button type="button" id="hxF">'+esc(u('full'))+'</button>';
- const hero=$l('#hbox').children[0];if(hero)hero.after(c);else $l('#hbox').prepend(c);
+ const hero=$l('#hbox').querySelector('.hero');if(hero)hero.after(c);else $l('#hbox').prepend(c);
  c.querySelector('#hxA').onclick=()=>{let n;do{n=Math.floor(Math.random()*X.h.length)}while(n===fi&&X.h.length>1);fi=n;window.__homeX('table')};
  c.querySelector('#hxF').onclick=()=>openHist('f');
  const t=document.createElement('div');t.id='hxTiles';t.setAttribute('data-notr','');
@@ -2232,7 +2234,7 @@ window.__homeX=function(m){
  $l('#wrap').after(fv);
  if(window.__navHome)window.__navHome();
 };
-$l('#menu').addEventListener('close',()=>{if(cur===0)window.__homeX('table')});
+$l('#menu').addEventListener('close',()=>{if(cur!==0||JSON.stringify(favs())===favSeen)return;const sc=$l('#scroll'),y=sc.scrollTop,q=($l('#nxq')||{}).value||'';window.__homeX(curMode());sc.scrollTop=y;const i=$l('#nxq');if(i&&q){i.value=q;i.oninput()}});
 window.__menuX=function(Lst,q){
  const its=ITEMS().filter(it=>!q||nz(it[1]+' '+it[2]).indexOf(nz(q))>=0);
  let any=false;
