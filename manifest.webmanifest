@@ -1,1 +1,30 @@
-{"name":"Vaxouh","short_name":"Vaxouh","description":"Tableaux de référence du mécanicien cycles","start_url":"./","scope":"./","display":"standalone","orientation":"any","background_color":"#032042","theme_color":"#032042","lang":"fr","icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"},{"src":"icon-512-maskable.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}
+{
+ "name": "Vaxouh Bike Workbench",
+ "short_name": "Vaxouh",
+ "description": "Tableaux de référence du mécanicien cycles",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#032042",
+ "theme_color": "#032042",
+ "lang": "fr",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512-maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
