@@ -831,6 +831,13 @@ body.dark option{background:#22262e;color:#e8ecf2}
 .nxr .nxh{padding:9px 12px 5px;font-weight:700;font-size:.82em;letter-spacing:.02em;color:#184F95;background:#eaf0f8;border-bottom:1px solid #d5deea}
 .nxr a.nxa{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid #e3e9f1;text-decoration:none;color:inherit}
 @media screen{body.dark .nxr .nxh{color:#96bcee;background:#11192a;border-color:#2b313c}body.dark .nxr a.nxa{border-color:#3a414e}body.dark .nxr a.nxa:hover{background:#22262e}}
+.lxd .sp{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;flex:none;width:38px;height:34px;margin-left:8px;border:1px solid #9fb0c7;border-radius:8px;background:#fff;color:#184F95;cursor:pointer;padding:0}
+.lxd .sp.on{background:#184F95;color:#fff;border-color:#184F95}
+.lxd .ph .sp{margin-left:0}
+.lxd .ph .tg{width:auto;height:auto;min-width:0;line-height:1.25}
+.lxd .spw{clear:both;font-size:13px;margin-top:6px;padding:6px 8px;border-radius:6px;background:#fff0b3;color:#4a3a00}
+@media screen{body.dark .lxd .sp{background:#22262e;color:#96bcee;border-color:#3a414e}body.dark .lxd .sp.on{background:#184F95;color:#fff}body.dark .lxd .spw{background:#594a06;color:#fff3c4}}
+@media (max-width:760px){.lxd .sp{width:44px;height:40px}}
 #tDark{flex:none;display:inline-flex;gap:6px;align-items:center;white-space:nowrap;min-height:40px}
 #tDark .ic{display:inline}#tDark .lb{display:inline}
 </style>
@@ -2365,6 +2372,33 @@ function copy(txt,btn){
   const done=()=>{const o=btn.textContent;btn.classList.add('ok');btn.textContent=u('ok');setTimeout(()=>{btn.classList.remove('ok');btn.textContent=btn.dataset.lbl},1100)};
   try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,()=>fb())}else fb()}catch(e){fb()}
   function fb(){const ta=document.createElement('textarea');ta.value=txt;ta.style.cssText='position:fixed;opacity:0;top:0;left:0';document.body.appendChild(ta);ta.focus();ta.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(ta);done()}}
+/* prononciation : voix de l'appareil, aucun fichier audio */
+const SPK=(()=>{
+  const sy=window.speechSynthesis,ok=!!(sy&&window.SpeechSynthesisUtterance);let cur=null,keep=null,wd=0;
+  const vs=()=>{try{return sy.getVoices()||[]}catch(e){return[]}};
+  if(ok){vs();try{sy.addEventListener('voiceschanged',vs)}catch(e){}}
+  const lg=v=>String(v.lang||'').replace('_','-').toLowerCase();
+  const pick=l=>{const a=vs().filter(v=>lg(v).split('-')[0]===l),pref=l==='en'?['en-gb','en-us']:['fr-fr'];
+    const s=v=>(v.localService?4:0)+(lg(v)===pref[0]?2:lg(v)===pref[1]?1:0);return a.sort((x,y)=>s(y)-s(x))[0]||null};
+  const clean=(s,l)=>String(s).replace(/\[r[ée]f\.?\]/gi,l==='fr'?'':'reference').replace(/[\[\]]/g,'').replace(/\s*\(([^)]*)\)/g,', $1').replace(/\s*\/\s*/g,', ').replace(/[…]/g,'').trim();
+  const off=()=>{clearTimeout(wd);if(cur)cur.classList.remove('on');cur=null;keep=null};
+  const stop=()=>{if(ok){off();try{sy.cancel()}catch(e){}}};
+  const warn=(b,l,k)=>{off();document.querySelectorAll('#lxBody .spw').forEach(e=>e.remove());const d=document.createElement('div');d.className='spw';d.setAttribute('role','status');
+    d.textContent=k?(EN()?'The voice did not start. Check the sound, then try again.':"La voix n'a pas démarré. Vérifie le son de l'appareil, puis réessaie."):l==='en'?(EN()?'No English voice on this device. Add one in its text-to-speech settings, then reopen the app.':"Pas de voix anglaise sur cet appareil. Ajoute-la dans ses réglages de synthèse vocale, puis rouvre l'appli.")
+      :(EN()?'No French voice on this device. Add one in its text-to-speech settings, then reopen the app.':"Pas de voix française sur cet appareil. Ajoute-la dans ses réglages de synthèse vocale, puis rouvre l'appli.");
+    (b.closest('.lc,.ph')||b.parentNode).appendChild(d)};
+  function say(txt,l,b){
+    if(cur===b){stop();return}
+    stop();document.querySelectorAll('#lxBody .spw').forEach(e=>e.remove());
+    const v=pick(l);if(vs().length&&!v){warn(b,l);return}
+    const m=new SpeechSynthesisUtterance(clean(txt,l));m.lang=v?String(v.lang).replace('_','-'):(l==='en'?'en-GB':'fr-FR');if(v)m.voice=v;m.rate=.9;
+    let began=false;keep=m;cur=b;b.classList.add('on');
+    m.onstart=()=>{began=true;clearTimeout(wd)};m.onend=()=>{if(keep===m)off()};
+    m.onerror=e=>{if(keep!==m)return;if(e.error==='interrupted'||e.error==='canceled')off();else warn(b,l,!/language|voice/.test(e.error||''))};
+    wd=setTimeout(()=>{if(keep===m&&!began){stop();warn(b,l,1)}},4000);
+    try{sy.speak(m)}catch(e){warn(b,l,1)}}
+  const btn=l=>ok?'<button type="button" class="sp" data-sp="'+l+'" aria-label="'+esc(l==='en'?(EN()?'Listen in English':'Écouter en anglais'):(EN()?'Listen in French':'Écouter en français'))+'"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M3 9v6h4l5 4.5v-15L7 9z" fill="currentColor"/><path d="M15.2 8.6a4.6 4.6 0 0 1 0 6.8M17.8 5.8a8.6 8.6 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>':'';
+  return{ok,say,stop,btn,pick,clean}})();
 function chips(){
   const box=$l('#lxCh');const keys=ST.v==='t'?[...new Set(LEX.t.map(r=>r[0]))]:[...new Set(LEX.p.map(r=>r[0]))];
   const cnt={};(ST.v==='t'?LEX.t:LEX.p).forEach(r=>cnt[r[0]]=(cnt[r[0]]||0)+1);
@@ -2377,7 +2411,7 @@ function render(){
   const q=$l('#lxQ');q.placeholder=ST.v==='t'?u('ph'):u('phP');
   document.querySelectorAll('#lxMode [data-m]').forEach(b=>{b.textContent=u(b.dataset.m);b.classList.toggle('on',b.dataset.m===ST.m);b.style.display=ST.v==='t'?'':'none'});
   document.querySelectorAll('#lxView [data-v]').forEach(b=>{b.textContent=u(b.dataset.v);b.classList.toggle('on',b.dataset.v===ST.v)});
-  chips();
+  chips();SPK.stop();
   const body=$l('#lxBody');body.innerHTML='';
   const res=ST.v==='t'?searchT():searchP();
   const n=document.createElement('div');n.className='lxn';n.textContent=res.length+' '+(res.length>1?u('ns'):u('n'))+' · '+(ST.v==='t'?u('hintT'):u('hint'));body.appendChild(n);
@@ -2390,16 +2424,17 @@ function render(){
       d.className='lc';
       const syn=enFirst?r[3].concat(r[4]):r[4].concat(r[3]);
       const note=EN()?r[6]:r[5];
-      d.innerHTML='<button class="cp" data-lbl="'+esc(u('cpe'))+'">'+esc(u('cpe'))+'</button><div class="a">'+esc(A)+'</div><div class="b">→ '+esc(B)+'</div>'+(syn.length?'<div class="s">'+esc(u('also'))+esc(syn.join(', '))+'</div>':'')+(note?'<div class="nt">'+esc(note)+'</div>':'')+'<span class="th">'+esc(thn(r[0]))+'</span>';
-      d.querySelector('.cp').onclick=function(){copy(r[2],this)};
+      d.innerHTML='<button class="cp" data-lbl="'+esc(u('cpe'))+'">'+esc(u('cpe'))+'</button><div class="a">'+esc(A)+(enFirst?SPK.btn('en'):EN()?SPK.btn('fr'):'')+'</div><div class="b">→ '+esc(B)+(enFirst?(EN()?SPK.btn('fr'):''):SPK.btn('en'))+'</div>'+(syn.length?'<div class="s">'+esc(u('also'))+esc(syn.join(', '))+'</div>':'')+(note?'<div class="nt">'+esc(note)+'</div>':'')+'<span class="th">'+esc(thn(r[0]))+'</span>';
+      d.querySelector('.cp').onclick=function(){copy(r[2],this)};d.querySelectorAll('.sp').forEach(b=>b.onclick=()=>SPK.say(b.dataset.sp==='en'?r[2]:r[1],b.dataset.sp,b));
     }else{
       const r=x.r;d.className='ph';
-      d.innerHTML='<div class="row"><span class="tg">FR</span><span class="tx">'+brk(r[1])+'</span><button class="cp" data-lbl="'+esc(u('cp'))+'">'+esc(u('cp'))+'</button></div><div class="row"><span class="tg e">EN</span><span class="tx">'+brk(r[2])+'</span><button class="cp" data-lbl="'+esc(u('cp'))+'">'+esc(u('cp'))+'</button></div><span class="th" style="display:inline-block;font-size:11.5px;color:#fff;background:#6b7f99;border-radius:999px;padding:1px 8px;margin-top:5px">'+esc(thn(r[0]))+'</span>';
-      const bs=d.querySelectorAll('.cp');bs[0].onclick=function(){copy(r[1],this)};bs[1].onclick=function(){copy(r[2],this)};
+      d.innerHTML='<div class="row"><span class="tg">FR</span><span class="tx">'+brk(r[1])+'</span>'+(EN()?SPK.btn('fr'):'')+'<button class="cp" data-lbl="'+esc(u('cp'))+'">'+esc(u('cp'))+'</button></div><div class="row"><span class="tg e">EN</span><span class="tx">'+brk(r[2])+'</span>'+SPK.btn('en')+'<button class="cp" data-lbl="'+esc(u('cp'))+'">'+esc(u('cp'))+'</button></div><span class="th" style="display:inline-block;font-size:11.5px;color:#fff;background:#6b7f99;border-radius:999px;padding:1px 8px;margin-top:5px">'+esc(thn(r[0]))+'</span>';
+      const bs=d.querySelectorAll('.cp');bs[0].onclick=function(){copy(r[1],this)};bs[1].onclick=function(){copy(r[2],this)};d.querySelectorAll('.sp').forEach(b=>b.onclick=()=>SPK.say(b.dataset.sp==='en'?r[2]:r[1],b.dataset.sp,b));
     }
     body.appendChild(d)});
   if(res.length>ST.lim){const b=document.createElement('button');b.className='btn';b.textContent=u('more')+' ('+(res.length-ST.lim)+')';b.onclick=()=>{ST.lim+=80;render()};body.appendChild(b)}
 }
+$l('#lex').addEventListener('close',()=>SPK.stop());
 function openLex(){const d=$l('#lex');try{d.showModal()}catch(e){d.setAttribute('open','')}render();setTimeout(()=>{try{$l('#lxQ').focus()}catch(e){}},50)}
 let tm;$l('#lxQ').addEventListener('input',e=>{ST.q=e.target.value;ST.lim=60;clearTimeout(tm);tm=setTimeout(render,120)});
 $l('#lex .lxc').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.m)ST.m=b.dataset.m;if(b.dataset.v){ST.v=b.dataset.v;ST.th=''}ST.lim=60;render()});
