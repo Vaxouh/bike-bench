@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Développement et vitesse | Vaxouh Bike Workbench</title><meta name="description" content="Calculer la distance par tour de pédale et la vitesse selon la cadence."><link rel="canonical" href="https://vaxouh.github.io/bike-workbench/tableaux/developpement-et-vitesse.html">
+<meta property="og:title" content="Développement et vitesse | Vaxouh Bike Workbench"><meta property="og:description" content="Calculer la distance par tour de pédale et la vitesse selon la cadence."><meta property="og:type" content="article"><meta property="og:url" content="https://vaxouh.github.io/bike-workbench/tableaux/developpement-et-vitesse.html"><meta property="og:image" content="https://vaxouh.github.io/bike-workbench/icon-512.png">
+<meta name="theme-color" content="#0f1115"><link rel="icon" href="../icon-192.png"><link rel="stylesheet" href="style.css"></head><body>
+<header><a href="../">Vaxouh Bike Workbench</a><nav><a href="./">Tous les tableaux</a></nav></header>
+<main>
+<p class="g">Transmission</p><h1>Développement et vitesse</h1><p class="d">Calculer la distance par tour de pédale et la vitesse selon la cadence.</p>
+<p><a class="b" href="../#8">Ouvrir ce tableau dans l’appli</a></p>
+<p class="n">Dans l’appli, tu entres tes propres valeurs et le calcul se fait tout seul. Ici, les cases <span class="x">en jaune</span> sont des exemples.</p>
+<h2>TON PÉDALIER</h2>
+<div class="t"><table><thead><tr><th>Donnée</th><th>Valeur</th><th colspan="5">Aide</th></tr></thead><tbody>
+<tr><td>Plateau 1 (dents)</td><td class="x">48</td><td class="w" colspan="5">Le plus grand plateau, ou le seul si tu as un mono-plateau (1x). Les dents sont gravées sur le plateau.</td></tr>
+<tr><td>Plateau 2 (dents)</td><td class="x">36</td><td class="w" colspan="5">Vide pour un mono. Double : le petit plateau. Triple : celui du milieu.</td></tr>
+<tr><td>Plateau 3 (dents)</td><td class="x">26</td><td colspan="5">Vide, sauf pour un triple : le plus petit plateau.</td></tr>
+</tbody></table></div>
+<h2>TA ROUE ET TON PÉDALAGE</h2>
+<div class="t"><table><tbody>
+<tr><td>Circonférence de la roue (m)</td><td class="x">2,105</td><td class="w" colspan="5">Distance parcourue en 1 tour de roue. Exemples : 700x25C ≈ 2,10 m ; 700x32C ≈ 2,15 m ; 26 x 2,10 ≈ 2,07 m ; 27,5 x 2,40 ≈ 2,20 m ; 29 x 2,25 ≈ 2,30 m. Voir aussi le tableau Taille de roue (ETRTO, pouces).</td></tr>
+<tr><td>Cadence (tours de pédale par minute)</td><td class="x">90</td><td class="w" colspan="5">Nombre de tours de pédale par minute. Sert à calculer la vitesse.</td></tr>
+</tbody></table></div>
+<h2>RÉSUMÉ</h2>
+<div class="t"><table><tbody>
+<tr><td>Configuration</td><td>Triple (3x)</td><td colspan="5">Détectée d&#x27;après le nombre de plateaux remplis.</td></tr>
+<tr><td>Développement le plus court (m)</td><td>1,71</td><td class="w" colspan="5">Développement = distance parcourue à chaque tour de pédale. Le plus court est le rapport le plus léger (petit plateau, gros pignon).</td></tr>
+<tr><td>Développement le plus long (m)</td><td>9,19</td><td colspan="5">Le rapport le plus dur (grand plateau, petit pignon).</td></tr>
+<tr><td>Amplitude (le plus long ÷ le plus court)</td><td>5,37</td><td class="w" colspan="5">Plus l&#x27;amplitude est grande, plus la transmission couvre de terrains. Pratique pour comparer un mono et un double.</td></tr>
+</tbody></table></div>
+<h2>DÉVELOPPEMENT ET VITESSE POUR CHAQUE PIGNON</h2>
+<div class="t"><table><thead><tr><th>Pignon (dents)</th><th>Développement plateau 1 (m)</th><th>Développement plateau 2 (m)</th><th>Développement plateau 3 (m)</th><th>Vitesse plateau 1 (km/h)</th><th>Vitesse plateau 2 (km/h)</th><th>Vitesse plateau 3 (km/h)</th></tr></thead><tbody>
+<tr><td class="x">11</td><td>9,19</td><td>6,89</td><td>4,98</td><td>49,6</td><td>37,2</td><td>26,9</td></tr>
+<tr><td class="x">12</td><td>8,42</td><td>6,32</td><td>4,56</td><td>45,5</td><td>34,1</td><td>24,6</td></tr>
+<tr><td class="x">13</td><td>7,77</td><td>5,83</td><td>4,21</td><td>42,0</td><td>31,5</td><td>22,7</td></tr>
+<tr><td class="x">14</td><td>7,22</td><td>5,41</td><td>3,91</td><td>39,0</td><td>29,2</td><td>21,1</td></tr>
+<tr><td class="x">15</td><td>6,74</td><td>5,05</td><td>3,65</td><td>36,4</td><td>27,3</td><td>19,7</td></tr>
+<tr><td class="x">16</td><td>6,32</td><td>4,74</td><td>3,42</td><td>34,1</td><td>25,6</td><td>18,5</td></tr>
+<tr><td class="x">17</td><td>5,94</td><td>4,46</td><td>3,22</td><td>32,1</td><td>24,1</td><td>17,4</td></tr>
+<tr><td class="x">19</td><td>5,32</td><td>3,99</td><td>2,88</td><td>28,7</td><td>21,5</td><td>15,6</td></tr>
+<tr><td class="x">21</td><td>4,81</td><td>3,61</td><td>2,61</td><td>26,0</td><td>19,5</td><td>14,1</td></tr>
+<tr><td class="x">24</td><td>4,21</td><td>3,16</td><td>2,28</td><td>22,7</td><td>17,1</td><td>12,3</td></tr>
+<tr><td class="x">28</td><td>3,61</td><td>2,71</td><td>1,95</td><td>19,5</td><td>14,6</td><td>10,5</td></tr>
+<tr><td class="x">32</td><td>3,16</td><td>2,37</td><td>1,71</td><td>17,1</td><td>12,8</td><td>9,2</td></tr>
+</tbody></table></div>
+<h2>À RETENIR</h2>
+<p>Développement (m) = plateau ÷ pignon × circonférence. Vitesse (km/h) = développement × cadence × 60 ÷ 1000.</p>
+<p>Mono-plateau : mets ton plateau en Plateau 1 et laisse les plateaux 2 et 3 vides. C&#x27;est la cassette qui donne toute la plage de rapports.</p>
+<p>Les pignons de la colonne A sont modifiables : tape les dents de ta cassette (14 lignes, de quoi couvrir une cassette 13 vitesses).</p>
+<h2>SOURCES ET POINTS À FAIRE CONFIRMER</h2>
+<p>Formules exactes : développement = plateau ÷ pignon × circonférence ; vitesse = développement × cadence × 60 ÷ 1000. Les circonférences d&#x27;exemple (700x25C ≈ 2,10 m, etc.) sont des ordres de grandeur : pour être précis, mesure la tienne en roulant un tour de roue.</p>
+<h2>Dans le même thème</h2><ul class="r"><li><a href="nombre-de-maillons-de-chaine.html">Nombre de maillons de chaîne</a></li><li><a href="chaines-et-attaches-rapides.html">Chaînes et attaches rapides</a></li><li><a href="ligne-de-chaine-par-standard.html">Ligne de chaîne par standard</a></li><li><a href="cassette-et-corps-de-roue-libre.html">Cassette et corps de roue libre</a></li><li><a href="derailleur-capacite-max.html">Dérailleur (capacité max)</a></li><li><a href="plateaux-et-entraxe-bcd.html">Plateaux et entraxe (BCD)</a></li><li><a href="usure-de-chaine-mesure.html">Usure de chaîne (mesure)</a></li><li><a href="pedales-et-cales.html">Pédales et cales</a></li><li><a href="reglage-des-derailleurs.html">Réglage des dérailleurs</a></li></ul>
+</main>
+<footer>Outil gratuit pour l’atelier vélo. La notice du fabricant passe toujours en premier.</footer>
+</body></html>

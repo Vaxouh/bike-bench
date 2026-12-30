@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calcul longueur de rayon | Vaxouh Bike Workbench</title><meta name="description" content="Calculer la longueur de rayon à commander (ERD, PCD, entraxe, croisement)."><link rel="canonical" href="https://vaxouh.github.io/bike-workbench/tableaux/calcul-longueur-de-rayon.html">
+<meta property="og:title" content="Calcul longueur de rayon | Vaxouh Bike Workbench"><meta property="og:description" content="Calculer la longueur de rayon à commander (ERD, PCD, entraxe, croisement)."><meta property="og:type" content="article"><meta property="og:url" content="https://vaxouh.github.io/bike-workbench/tableaux/calcul-longueur-de-rayon.html"><meta property="og:image" content="https://vaxouh.github.io/bike-workbench/icon-512.png">
+<meta name="theme-color" content="#0f1115"><link rel="icon" href="../icon-192.png"><link rel="stylesheet" href="style.css"></head><body>
+<header><a href="../">Vaxouh Bike Workbench</a><nav><a href="./">Tous les tableaux</a></nav></header>
+<main>
+<p class="g">Roues et pneus</p><h1>Calcul longueur de rayon</h1><p class="d">Calculer la longueur de rayon à commander (ERD, PCD, entraxe, croisement).</p>
+<p><a class="b" href="../#3">Ouvrir ce tableau dans l’appli</a></p>
+<p class="n">Dans l’appli, tu entres tes propres valeurs et le calcul se fait tout seul. Ici, les cases <span class="x">en jaune</span> sont des exemples.</p>
+<h2>JANTE</h2>
+<div class="t"><table><thead><tr><th>Donnée</th><th>Valeur</th><th>Unité</th><th>Où la trouver, remarque</th></tr></thead><tbody>
+<tr><td>ERD : diamètre effectif de jante</td><td class="x">600</td><td>mm</td><td class="w">AU CHOIX, série A (l&#x27;ERD, ou le NSD, ou l&#x27;IRD avec l&#x27;épaisseur). ERD : diamètre où se trouve le bout du rayon (fente du nipple). Fiche du fabricant, ou mesure avec 2 rayons dans 2 trous opposés : ERD = 2 × longueur du rayon + distance coude à coude (méthode Park Tool). Garde la même méthode que ta calculatrice (DT Swiss, Sapim...).</td></tr>
+<tr><td>NSD : diamètre du siège de nipple</td><td></td><td>mm</td><td class="w">AU CHOIX, série A : à remplir si tu n&#x27;as pas l&#x27;ERD. Distance entre les sièges de nipple de deux trous opposés (Mavic l&#x27;appelle « Spoke Support Diameter »). La feuille y ajoute l&#x27;allongement du nipple.</td></tr>
+<tr><td>IRD : diamètre intérieur de jante</td><td></td><td>mm</td><td class="w">AU CHOIX, série A : à remplir avec l&#x27;épaisseur, si tu n&#x27;as ni l&#x27;ERD ni le NSD. Diamètre intérieur du cercle de jante.</td></tr>
+<tr><td>Épaisseur de jante au lit de rayons</td><td></td><td>mm</td><td class="w">AU CHOIX, série A : à remplir avec l&#x27;IRD. Profondeur du trou de rayon, œillet compris. Estimation : NSD ≈ IRD + 2 × épaisseur.</td></tr>
+<tr><td class="w">Allongement du nipple (à ajouter au NSD pour avoir l&#x27;ERD)</td><td class="x">3</td><td>mm</td><td class="w">FACULTATIF : sert seulement quand l&#x27;ERD est estimé à partir du NSD ou de l&#x27;IRD. Le rayon monte un peu dans la tête du nipple. Valeur courante 3 mm, certaines sources comptent jusqu&#x27;à 5 ou 6 mm. Mesure l&#x27;ERD pour être sûr.</td></tr>
+<tr><td>OSB : décalage du lit de rayons</td><td class="x">0</td><td>mm</td><td class="w">FACULTATIF : laisse 0 si la jante est symétrique (cas le plus courant). Décalage des trous par rapport au centre de la jante. Positif = trous décalés côté gauche (opposé à la cassette, ou opposé au disque à l&#x27;avant), comme sur les jantes asymétriques.</td></tr>
+</tbody></table></div>
+<h2>MOYEU</h2>
+<div class="t"><table><tbody>
+<tr><td>Longueur de moyeu sur écrous (OLD)</td><td></td><td>mm</td><td class="w">AU CHOIX, série B : mesures du moyeu, à la place des deux distances de la fiche. Ex. 100 avant, 130 ou 135 arrière. Il faut alors remplir les quatre cases de cette série : longueur de moyeu, contre-écrou gauche, contre-écrou droit, épaisseur de flasque.</td></tr>
+<tr><td>Contre-écrou → face extérieure de la flasque gauche</td><td></td><td>mm</td><td class="w">AU CHOIX, série B : mesure du contre-écrou jusqu&#x27;à la face de la flasque tournée vers lui.</td></tr>
+<tr><td class="w">Contre-écrou → face extérieure de la flasque droite (cassette)</td><td></td><td>mm</td><td>AU CHOIX, série B : même mesure côté cassette.</td></tr>
+<tr><td>Épaisseur de flasque</td><td></td><td>mm</td><td class="w">AU CHOIX, série B : la feuille ajoute la moitié de l&#x27;épaisseur pour viser le plan des trous.</td></tr>
+<tr><td>Plan central → trous, côté gauche (fiche fabricant)</td><td class="x">34</td><td>mm</td><td class="w">AU CHOIX, série B : valeur de la fiche du moyeu, à la place des quatre mesures ci-dessus. Si ces quatre mesures sont toutes remplies, elles l&#x27;emportent.</td></tr>
+<tr><td>Plan central → trous, côté droit (cassette)</td><td class="x">17</td><td>mm</td><td class="w">AU CHOIX, série B : idem, côté cassette. Les deux côtés sont différents sur une roue arrière.</td></tr>
+<tr><td>PCD gauche</td><td class="x">45</td><td>mm</td><td class="w">OBLIGATOIRE : entre-axe de deux trous opposés, de centre à centre (nombre de trous pair). Souvent entre 38 et 67 mm.</td></tr>
+<tr><td>PCD droit</td><td class="x">45</td><td>mm</td><td class="w">OBLIGATOIRE : peut différer du gauche (ex. 44 et 45 chez Shimano). Mets la même valeur que le gauche si la fiche n&#x27;en donne qu&#x27;une.</td></tr>
+<tr><td>Diamètre du trou de rayon du moyeu</td><td class="x">2,6</td><td>mm</td><td class="w">OBLIGATOIRE : diamètre du trou de rayon dans la flasque du moyeu, environ 2,6 mm en général.</td></tr>
+</tbody></table></div>
+<h2>MONTAGE</h2>
+<div class="t"><table><tbody>
+<tr><td>Nombre total de rayons</td><td class="x">36</td><td class="w">OBLIGATOIRE : le même que le nombre de trous de la jante.</td></tr>
+<tr><td>Croisements, côté gauche</td><td class="x">3</td><td>OBLIGATOIRE : 0 = radial, 1, 2 ou 3.</td></tr>
+<tr><td>Croisements, côté droit</td><td class="x">3</td><td>OBLIGATOIRE : 0 = radial, 1, 2 ou 3.</td></tr>
+</tbody></table></div>
+<h2>VALEURS UTILISÉES DANS LE CALCUL</h2>
+<div class="t"><table><tbody>
+<tr><td>ERD utilisé</td><td>600,0</td><td>mm</td><td>ERD de la fiche ou mesuré</td></tr>
+<tr><td>Plan central → trous gauche, avec OSB</td><td>34,0</td><td>mm</td><td>Distance de flasque gauche − OSB.</td></tr>
+<tr><td>Plan central → trous droit, avec OSB</td><td>17,0</td><td>mm</td><td>Distance de flasque droite + OSB.</td></tr>
+</tbody></table></div>
+<h2>RÉSULTATS</h2>
+<div class="t"><table><tbody>
+<tr><td>Angle α gauche</td><td>60,0</td><td>°</td><td>α = 360 × croisements ÷ (nombre de rayons ÷ 2).</td></tr>
+<tr><td>Angle α droit</td><td>60,0</td><td>°</td></tr>
+<tr><td>Longueur du rayon gauche</td><td>290,1</td><td>mm</td><td class="w">L = √(R² + r² − 2·R·r·cos α + W²) − ½ trou, avec R = ERD ÷ 2, r = PCD ÷ 2 et W = distance de flasque utilisée.</td></tr>
+<tr><td>Longueur du rayon droit</td><td>288,6</td><td>mm</td><td>Même formule avec le PCD droit et la distance droite.</td></tr>
+<tr><td>Rayon gauche à commander</td><td>290</td><td>mm</td><td class="w">Arrondi au mm le plus proche. Entre deux longueurs, certains fabricants (NoTubes, Mavic) conseillent la plus longue. Rayons à tirage droit : utilise le calculateur du fabricant.</td></tr>
+<tr><td>Rayon droit à commander</td><td>289</td><td>mm</td></tr>
+</tbody></table></div>
+<div class="t"><table><thead><tr><th>TENSION DES RAYONS (ordres de grandeur : la fiche de la jante prime)</th><th>Min (kgf)</th><th>Max (kgf)</th><th>Remarque</th></tr></thead><tbody>
+<tr><td>Avant sans disque (gauche et droite)</td><td class="x">90</td><td class="x">110</td><td>Tension égale des deux côtés.</td></tr>
+<tr><td>Arrière, côté cassette</td><td class="x">100</td><td class="x">120</td><td class="w">Côté fort : l&#x27;objectif de tension s&#x27;applique à ce côté (Park Tool).</td></tr>
+<tr><td>Arrière, côté gauche</td><td>50</td><td>84</td><td class="w">Résultat du centrage (dish), pas une cible : souvent 50 à 70 % de la tension du côté cassette selon le moyeu. Ne cherche jamais un chiffre de ce côté : centre d&#x27;abord la jante.</td></tr>
+<tr><td>Rayons d&#x27;un même côté</td><td class="w">Écart toléré : jusqu&#x27;à environ 20 % (réglage par défaut de la Wheel Tension App de Park Tool).</td></tr>
+</tbody></table></div>
+<p>1 kgf = 10 N. Valeurs indicatives : la tension maxi donnée par le fabricant de la jante prime toujours.</p>
+<h2>SOURCES ET POINTS À FAIRE CONFIRMER</h2>
+<p>Formule : L = √(R² + r² − 2·R·r·cos α + W²) − ½ trou (Jobst Brandt, Sheldon Brown), reprise par la plupart des calculateurs. ERD : méthode Park Tool ; chaque marque (DT Swiss, Sapim, Mavic) définit l&#x27;ERD un peu différemment : garde la même méthode partout. Tension : Park Tool (l&#x27;objectif s&#x27;applique au côté le plus tendu, écart d&#x27;environ 20 % entre rayons d&#x27;un même côté). À faire valider : les tensions indicatives et le pourcentage côté gauche. Rayons à tête droite (straight pull) : calculateur du fabricant.</p>
+<h2>Dans le même thème</h2><ul class="r"><li><a href="taille-de-roue-etrto-pouces.html">Taille de roue (ETRTO, pouces)</a></li><li><a href="pneu-adapte-a-la-jante.html">Pneu adapté à la jante</a></li><li><a href="pression-de-gonflage.html">Pression de gonflage</a></li><li><a href="axes-et-moyeux.html">Axes et moyeux</a></li><li><a href="tubeless-preventif-valves.html">Tubeless (préventif, valves)</a></li><li><a href="rayonnage-et-devoilage.html">Rayonnage et dévoilage</a></li></ul>
+</main>
+<footer>Outil gratuit pour l’atelier vélo. La notice du fabricant passe toujours en premier.</footer>
+</body></html>

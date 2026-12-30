@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nombre de maillons de chaîne | Vaxouh Bike Workbench</title><meta name="description" content="Calculer le nombre de maillons de chaîne à prévoir."><link rel="canonical" href="https://vaxouh.github.io/bike-workbench/tableaux/nombre-de-maillons-de-chaine.html">
+<meta property="og:title" content="Nombre de maillons de chaîne | Vaxouh Bike Workbench"><meta property="og:description" content="Calculer le nombre de maillons de chaîne à prévoir."><meta property="og:type" content="article"><meta property="og:url" content="https://vaxouh.github.io/bike-workbench/tableaux/nombre-de-maillons-de-chaine.html"><meta property="og:image" content="https://vaxouh.github.io/bike-workbench/icon-512.png">
+<meta name="theme-color" content="#0f1115"><link rel="icon" href="../icon-192.png"><link rel="stylesheet" href="style.css"></head><body>
+<header><a href="../">Vaxouh Bike Workbench</a><nav><a href="./">Tous les tableaux</a></nav></header>
+<main>
+<p class="g">Transmission</p><h1>Nombre de maillons de chaîne</h1><p class="d">Calculer le nombre de maillons de chaîne à prévoir.</p>
+<p><a class="b" href="../#9">Ouvrir ce tableau dans l’appli</a></p>
+<p class="n">Dans l’appli, tu entres tes propres valeurs et le calcul se fait tout seul. Ici, les cases <span class="x">en jaune</span> sont des exemples.</p>
+<h2>TON VÉLO</h2>
+<div class="t"><table><thead><tr><th>Donnée</th><th>Valeur</th><th colspan="4">Aide</th></tr></thead><tbody>
+<tr><td>Longueur du bas arrière (mm)</td><td class="x">420</td><td class="w" colspan="4">Distance entre l&#x27;axe du boîtier de pédalier et l&#x27;axe de la roue arrière, en mm. VTT tout-suspendu : mesure avec la suspension comprimée au maximum (amortisseur dégonflé).</td></tr>
+<tr><td>Grand plateau (dents)</td><td class="x">50</td><td class="w" colspan="4">Le plus grand plateau du pédalier. Mono-plateau (1x) : le seul plateau.</td></tr>
+<tr><td>Grand pignon (dents)</td><td class="x">32</td><td class="w" colspan="4">Le plus grand pignon de la cassette (celui qui travaille avec le grand plateau dans la formule).</td></tr>
+<tr><td>Marge ajoutée (pouces)</td><td class="x">1</td><td class="w" colspan="4">1 = formule de base (Park Tool). Certains calculateurs ajoutent 2 en mono-plateau avec un très gros pignon : à confirmer (voir sources).</td></tr>
+<tr><td>Nombre de maillons de la chaîne actuelle</td><td></td><td class="w" colspan="4">Facultatif. Compte les maillons de la chaîne montée (pas de 12,7 mm) pour la comparer au calcul.</td></tr>
+</tbody></table></div>
+<h2>CALCUL</h2>
+<div class="t"><table><tbody>
+<tr><td>Bas arrière (pouces)</td><td>16,535</td><td colspan="4">Bas arrière en mm divisé par 25,4.</td></tr>
+<tr><td>Longueur théorique (pouces)</td><td>54,57</td><td class="w" colspan="4">Formule : 2 × bas arrière + plateau/4 + pignon/4 + marge. Chaque dent du plateau et du pignon compte pour 1/4 de pouce (la chaîne enveloppe la moitié des dents, 2 dents par pouce).</td></tr>
+<tr><td>Nombre de maillons à prévoir (pair)</td><td>110</td><td class="w" colspan="4">Un maillon = un pas de 12,7 mm (1/2 pouce). On arrondit au nombre pair supérieur : le maillon rapide ferme la boucle.</td></tr>
+<tr><td>Longueur mini théorique, formule rigoureuse (pouces)</td><td>53,69</td><td class="w" colspan="4">Prend en compte l&#x27;écart entre plateau et pignon. Sert de contrôle : la valeur doit rester inférieure à la longueur théorique ci-dessus.</td></tr>
+</tbody></table></div>
+<h2>VERDICT</h2>
+<div class="t"><table><tbody>
+<tr><td>Verdict chaîne actuelle</td><td class="w" colspan="5">Facultatif : entre le nombre de maillons actuel pour comparer</td></tr>
+</tbody></table></div>
+<h2>À RETENIR</h2>
+<p>Contrôle toujours sur le vélo : passe la chaîne sur le grand plateau et le grand pignon sans passer dans le dérailleur, puis ajoute 1 pouce (2 maillons, maillon rapide compris). La formule est un point de départ.</p>
+<p>Un nombre pair de maillons évite le maillon coudé, déconseillé. Une chaîne trop courte force le dérailleur et peut le casser ; trop longue, elle fait du bruit et peut sauter.</p>
+<h2>EXEMPLES DE MONTAGES</h2>
+<div class="t"><table><thead><tr><th>Montage</th><th>Bas arrière (mm)</th><th>Grand plateau</th><th>Grand pignon</th><th>Maillons (pair)</th><th>Longueur (pouces)</th></tr></thead><tbody>
+<tr><td>Route compact 50/34, cassette 11-32</td><td>420</td><td>50</td><td>32</td><td>110</td><td>54,57</td></tr>
+<tr><td>VTT mono-plateau 32 dents, cassette 10-51</td><td>435</td><td>32</td><td>51</td><td>114</td><td>56</td></tr>
+<tr><td>Gravel mono-plateau 40 dents, cassette 11-42</td><td>425</td><td>40</td><td>42</td><td>110</td><td>54,96</td></tr>
+<tr><td class="w">Voyage 700C ou 26 pouces, triple 48/36/26, cassette 11-34</td><td>450</td><td>48</td><td>34</td><td>114</td><td>56,93</td></tr>
+</tbody></table></div>
+<h2>SOURCES ET POINTS À FAIRE CONFIRMER</h2>
+<div class="t"><table><thead><tr><th>Point</th><th>Statut</th><th colspan="4">Source</th></tr></thead><tbody>
+<tr><td>Formule simple L = 2×C + F/4 + R/4 + 1 (pouces)</td><td>Vérifié</td><td class="w" colspan="4">Park Tool (Chain Length Sizing), reprise par Omni Calculator et plusieurs calculateurs ; méthode « gros plateau + gros pignon + 1 pouce ».</td></tr>
+<tr><td>Formule rigoureuse (écart plateau / pignon)</td><td>Usage courant</td><td class="w" colspan="4">Omni Calculator (longueur mini théorique). Ne remplace pas l&#x27;essai sur le vélo.</td></tr>
+<tr><td>Marge de 2 pouces en mono-plateau avec très gros pignon</td><td>À confirmer</td><td class="w" colspan="4">Règle vue sur certains calculateurs, pas une norme. À confirmer avec la notice du dérailleur ou du constructeur du cadre.</td></tr>
+<tr><td>Bas arrière d&#x27;un VTT tout-suspendu</td><td>Usage courant</td><td class="w" colspan="4">À mesurer suspension comprimée au maximum pour que la chaîne ne soit jamais trop courte (BikeGremlin, calculateurs en ligne).</td></tr>
+</tbody></table></div>
+<h2>Dans le même thème</h2><ul class="r"><li><a href="developpement-et-vitesse.html">Développement et vitesse</a></li><li><a href="chaines-et-attaches-rapides.html">Chaînes et attaches rapides</a></li><li><a href="ligne-de-chaine-par-standard.html">Ligne de chaîne par standard</a></li><li><a href="cassette-et-corps-de-roue-libre.html">Cassette et corps de roue libre</a></li><li><a href="derailleur-capacite-max.html">Dérailleur (capacité max)</a></li><li><a href="plateaux-et-entraxe-bcd.html">Plateaux et entraxe (BCD)</a></li><li><a href="usure-de-chaine-mesure.html">Usure de chaîne (mesure)</a></li><li><a href="pedales-et-cales.html">Pédales et cales</a></li><li><a href="reglage-des-derailleurs.html">Réglage des dérailleurs</a></li></ul>
+</main>
+<footer>Outil gratuit pour l’atelier vélo. La notice du fabricant passe toujours en premier.</footer>
+</body></html>

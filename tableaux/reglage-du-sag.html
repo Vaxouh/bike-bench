@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Réglage du SAG | Vaxouh Bike Workbench</title><meta name="description" content="Régler l&#x27;affaissement conseillé de la fourche et de l&#x27;amortisseur."><link rel="canonical" href="https://vaxouh.github.io/bike-workbench/tableaux/reglage-du-sag.html">
+<meta property="og:title" content="Réglage du SAG | Vaxouh Bike Workbench"><meta property="og:description" content="Régler l&#x27;affaissement conseillé de la fourche et de l&#x27;amortisseur."><meta property="og:type" content="article"><meta property="og:url" content="https://vaxouh.github.io/bike-workbench/tableaux/reglage-du-sag.html"><meta property="og:image" content="https://vaxouh.github.io/bike-workbench/icon-512.png">
+<meta name="theme-color" content="#0f1115"><link rel="icon" href="../icon-192.png"><link rel="stylesheet" href="style.css"></head><body>
+<header><a href="../">Vaxouh Bike Workbench</a><nav><a href="./">Tous les tableaux</a></nav></header>
+<main>
+<p class="g">Suspension</p><h1>Réglage du SAG</h1><p class="d">Régler l&#x27;affaissement conseillé de la fourche et de l&#x27;amortisseur.</p>
+<p><a class="b" href="../#34">Ouvrir ce tableau dans l’appli</a></p>
+<p class="n">Dans l’appli, tu entres tes propres valeurs et le calcul se fait tout seul. Ici, les cases <span class="x">en jaune</span> sont des exemples.</p>
+<h2>TA SUSPENSION</h2>
+<div class="t"><table><thead><tr><th>Donnée</th><th>Valeur</th><th colspan="4">Aide</th></tr></thead><tbody>
+<tr><td>Type de suspension</td><td class="x">Fourche</td><td class="w" colspan="4">Choisis dans la liste : fourche avant ou amortisseur arrière.</td></tr>
+<tr><td>Course de l&#x27;élément (mm)</td><td class="x">160</td><td class="w" colspan="4">Fourche : débattement total (par exemple 160 mm). Amortisseur : COURSE de l&#x27;amortisseur (par exemple 52,5 mm), pas le débattement de la roue arrière.</td></tr>
+<tr><td>SAG visé (%)</td><td class="x">20</td><td class="w" colspan="4">Point de départ : fourche autour de 20 %, amortisseur 25 à 30 % de la course (guides Fox : fourche 15 à 20 %, amortisseur 25 à 30 %). Regarde aussi le guide du constructeur du vélo.</td></tr>
+<tr><td>SAG mesuré (mm)</td><td></td><td class="w" colspan="4">Facultatif : mets un joint torique sur la tige ou le fourreau, assieds-toi en position de roulage, descends sans comprimer, puis mesure la distance entre le joint et le joint spi.</td></tr>
+</tbody></table></div>
+<h2>CALCUL</h2>
+<div class="t"><table><tbody>
+<tr><td>SAG cible (mm)</td><td>32</td><td colspan="4">Course × SAG visé ÷ 100.</td></tr>
+<tr><td>SAG courant minimum pour ce type (%)</td><td>15</td><td colspan="4">Fourche : 15 %. Amortisseur arrière : 20 %.</td></tr>
+<tr><td>SAG courant maximum pour ce type (%)</td><td>25</td><td colspan="4">Fourche : 25 %. Amortisseur arrière : 30 %.</td></tr>
+<tr><td>Plage courante en mm</td><td>de 24 à 40 mm</td><td class="w" colspan="4">Entre le minimum et le maximum courants pour cette course.</td></tr>
+<tr><td>SAG mesuré en %</td><td></td><td colspan="4">SAG mesuré ÷ course × 100.</td></tr>
+</tbody></table></div>
+<h2>VERDICT</h2>
+<div class="t"><table><tbody>
+<tr><td>Verdict</td><td colspan="5">Facultatif : entre ton SAG mesuré pour comparer</td></tr>
+</tbody></table></div>
+<h2>À RETENIR</h2>
+<p>Le SAG est l&#x27;enfoncement de la suspension sous ton poids, immobile, en position de roulage. C&#x27;est un réglage de départ : on affine ensuite avec la détente (rebond) et la compression.</p>
+<p>Sur l&#x27;arrière, le pourcentage se calcule sur la course de l&#x27;amortisseur, pas sur le débattement de la roue. Exemple : 150 mm de débattement peuvent venir d&#x27;un amortisseur de 62,5 mm de course.</p>
+<h2>EXEMPLES</h2>
+<div class="t"><table><thead><tr><th>Élément</th><th>Course (mm)</th><th>SAG (%)</th><th>SAG cible (mm)</th></tr></thead><tbody>
+<tr><td>Fourche XC de 120 mm</td><td>120</td><td>20</td><td>24</td></tr>
+<tr><td>Fourche trail de 160 mm</td><td>160</td><td>20</td><td>32</td></tr>
+<tr><td>Amortisseur de 52,5 mm de course (XC)</td><td>52,5</td><td>25</td><td>13,1</td></tr>
+<tr><td>Amortisseur de 60 mm de course</td><td>60</td><td>25</td><td>15</td></tr>
+</tbody></table></div>
+<h2>SOURCES ET POINTS À FAIRE CONFIRMER</h2>
+<div class="t"><table><thead><tr><th>Point</th><th>Statut</th><th colspan="4">Source</th></tr></thead><tbody>
+<tr><td class="w">Formule SAG = enfoncement ÷ course × 100 et méthode du joint torique</td><td>Vérifié</td><td class="w" colspan="4">BikeRadar, Competitive Cyclist, mtbiking.com.au, guide Fox (mesure du SAG).</td></tr>
+<tr><td>Pourcentage sur la course de l&#x27;amortisseur</td><td>Vérifié</td><td class="w" colspan="4">mtbiking.com.au et emtbforums : le SAG arrière se calcule sur la course de l&#x27;amortisseur.</td></tr>
+<tr><td class="w">Plages 15 à 25 % (fourche) et 20 à 30 % (arrière) utilisées pour le verdict</td><td>Usage courant</td><td class="w" colspan="4">Competitive Cyclist : fourche 15 à 25 %, arrière 20 à 30 % (XC plus bas : 10 à 20 % et 15 à 25 %). Les constructeurs sont plus étroits : voir ligne suivante. Ce tableur garde la plage large pour ne pas condamner un réglage correct.</td></tr>
+<tr><td class="w">Plages des constructeurs : fourche 15 à 20 %, amortisseur 25 à 30 %</td><td>Vérifié</td><td class="w" colspan="4">Fox (guides de réglage des fourches 36 et des amortisseurs : fourche 15 à 20 %, amortisseur 25 à 30 % de la course) ; RockShox (amortisseurs à ressort : 25 à 30 %). Plus anciens : Fox 2013 donne 15 à 25 % pour la fourche.</td></tr>
+<tr><td>SAG de départ par type et seuils des verdicts</td><td>À confirmer</td><td class="w" colspan="4">Repères indicatifs : suis toujours la table du constructeur de ta fourche ou de ton amortisseur, ou celle du fabricant du vélo.</td></tr>
+<tr><td>Exemple Specialized Epic : 13 mm = 25 % de 52,5 mm</td><td>Vérifié</td><td class="w" colspan="4">Specialized (support, réglage de suspension Epic) : SAG recommandé 13 mm, soit 25 % de la course de 52,5 mm ; Epic EVO : 11 mm, 27 % de 40 mm.</td></tr>
+</tbody></table></div>
+<h2>Dans le même thème</h2><ul class="r"><li><a href="pression-suspension-et-poids.html">Pression suspension et poids</a></li><li><a href="entretien-suspension.html">Entretien suspension</a></li><li><a href="tige-telescopique.html">Tige télescopique</a></li></ul>
+</main>
+<footer>Outil gratuit pour l’atelier vélo. La notice du fabricant passe toujours en premier.</footer>
+</body></html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dérailleur (capacité max) | Vaxouh Bike Workbench</title><meta name="description" content="Vérifier qu&#x27;un dérailleur arrière accepte ce plateau et cette cassette."><link rel="canonical" href="https://vaxouh.github.io/bike-workbench/tableaux/derailleur-capacite-max.html">
+<meta property="og:title" content="Dérailleur (capacité max) | Vaxouh Bike Workbench"><meta property="og:description" content="Vérifier qu&#x27;un dérailleur arrière accepte ce plateau et cette cassette."><meta property="og:type" content="article"><meta property="og:url" content="https://vaxouh.github.io/bike-workbench/tableaux/derailleur-capacite-max.html"><meta property="og:image" content="https://vaxouh.github.io/bike-workbench/icon-512.png">
+<meta name="theme-color" content="#0f1115"><link rel="icon" href="../icon-192.png"><link rel="stylesheet" href="style.css"></head><body>
+<header><a href="../">Vaxouh Bike Workbench</a><nav><a href="./">Tous les tableaux</a></nav></header>
+<main>
+<p class="g">Transmission</p><h1>Dérailleur (capacité max)</h1><p class="d">Vérifier qu&#x27;un dérailleur arrière accepte ce plateau et cette cassette.</p>
+<p><a class="b" href="../#13">Ouvrir ce tableau dans l’appli</a></p>
+<p class="n">Dans l’appli, tu entres tes propres valeurs et le calcul se fait tout seul. Ici, les cases <span class="x">en jaune</span> sont des exemples.</p>
+<h2>TA TRANSMISSION</h2>
+<div class="t"><table><thead><tr><th>Donnée</th><th>Valeur</th><th colspan="4">Aide</th></tr></thead><tbody>
+<tr><td>Grand plateau (dents)</td><td class="x">50</td><td class="w" colspan="4">Le plus grand plateau du pédalier (devant). Dents gravées sur le plateau, ou dans la référence du pédalier (ex. 50/34).</td></tr>
+<tr><td>Petit plateau (dents)</td><td class="x">34</td><td class="w" colspan="4">Le plus petit plateau. Mono (1x) : mets le même nombre que le grand plateau. Triple : le plus petit des trois, le plateau du milieu ne compte pas.</td></tr>
+<tr><td>Grand pignon (dents)</td><td class="x">32</td><td colspan="4">Le plus grand pignon de la cassette (derrière).</td></tr>
+<tr><td>Petit pignon (dents)</td><td class="x">11</td><td colspan="4">Le plus petit pignon de la cassette.</td></tr>
+</tbody></table></div>
+<h2>LA NOTICE DU DÉRAILLEUR ARRIÈRE (à remplir)</h2>
+<div class="t"><table><tbody>
+<tr><td>Capacité totale maxi, « Total capacity » (dents)</td><td></td><td class="w" colspan="4">Écart de dents que le dérailleur arrière sait reprendre (ex. 35T, 43T). Valeur de la notice : ne l&#x27;invente pas.</td></tr>
+<tr><td>Grand pignon maxi accepté, « Max capacity » (dents)</td><td></td><td class="w" colspan="4">Plus gros pignon accepté par le dérailleur (ex. 32T, 36T, 51T).</td></tr>
+<tr><td>Petit pignon mini accepté (dents)</td><td></td><td colspan="4">Facultatif : si la notice ne le donne pas, laisse vide.</td></tr>
+<tr><td>Plus grand plateau accepté (dents)</td><td></td><td class="w" colspan="4">« Largest chainring » dans la notice. Facultatif : parfois absent, surtout en mono-plateau.</td></tr>
+</tbody></table></div>
+<h2>CALCUL</h2>
+<div class="t"><table><tbody>
+<tr><td>Écart de plateaux (dents)</td><td>16</td><td colspan="4">Grand plateau − petit plateau.</td></tr>
+<tr><td>Écart de pignons (dents)</td><td>21</td><td colspan="4">Grand pignon − petit pignon.</td></tr>
+<tr><td>Capacité totale nécessaire (dents)</td><td>37</td><td class="w" colspan="4">(grand plateau − petit plateau) + (grand pignon − petit pignon). Le dérailleur doit avoir une total capacity au moins égale.</td></tr>
+</tbody></table></div>
+<h2>VERDICTS</h2>
+<div class="t"><table><tbody>
+<tr><td>Verdict capacité totale</td><td colspan="5">Renseigne la capacité de la notice</td></tr>
+<tr><td>Verdict grand pignon (max capacity)</td><td colspan="5">Renseigne le pignon maxi de la notice</td></tr>
+<tr><td>Verdict petit pignon</td><td colspan="5">Facultatif : renseigne le pignon mini de la notice</td></tr>
+<tr><td>Verdict plateau maxi</td><td colspan="5">Facultatif : renseigne le plateau maxi de la notice</td></tr>
+</tbody></table></div>
+<h2>EXEMPLES DE MONTAGES</h2>
+<div class="t"><table><thead><tr><th>Montage</th><th>Grand plateau</th><th>Petit plateau</th><th>Grand pignon</th><th>Petit pignon</th><th>Capacité nécessaire (dents)</th></tr></thead><tbody>
+<tr><td>Route compact 50/34, cassette 11-32</td><td>50</td><td>34</td><td>32</td><td>11</td><td>37</td></tr>
+<tr><td>Route standard 53/39, cassette 11-28</td><td>53</td><td>39</td><td>28</td><td>11</td><td>31</td></tr>
+<tr><td>Route 2x 46/30, cassette 11-34</td><td>46</td><td>30</td><td>34</td><td>11</td><td>39</td></tr>
+<tr><td>Route semi-compact 52/36, cassette 11-30</td><td>52</td><td>36</td><td>30</td><td>11</td><td>35</td></tr>
+<tr><td>Gravel 1x 40, cassette 10-46</td><td>40</td><td>40</td><td>46</td><td>10</td><td>36</td></tr>
+<tr><td>VTT 1x12 32, cassette 10-51</td><td>32</td><td>32</td><td>51</td><td>10</td><td>41</td></tr>
+<tr><td>Triple 48/36/26, cassette 11-34</td><td>48</td><td>26</td><td>34</td><td>11</td><td>45</td></tr>
+<tr><td>Voyage : triple 48/36/26, cassette 11-36</td><td>48</td><td>26</td><td>36</td><td>11</td><td>47</td></tr>
+</tbody></table></div>
+<h2>À RETENIR</h2>
+<p>Total capacity = (grand plateau − petit plateau) + (grand pignon − petit pignon). Elle concerne le dérailleur ARRIÈRE : c&#x27;est lui qui reprend le mou de la chaîne.</p>
+<p>Max capacity = plus gros pignon accepté. Elle ne se compare qu&#x27;à la cassette, pas aux plateaux.</p>
+<p>Avec 3 plateaux, la formule ne change pas : on prend le plus grand et le plus petit plateau. Le dérailleur avant a ses propres limites (écart maxi entre plateaux).</p>
+<h2>SOURCES ET POINTS À FAIRE CONFIRMER</h2>
+<p>Définition usuelle de la total capacity : (grand plateau − petit plateau) + (grand pignon − petit pignon). Seule la notice du dérailleur fait foi (Shimano, SRAM, Campagnolo) : la valeur est à relire dessus. Les montages d&#x27;exemple sont des configurations courantes, pas des recommandations.</p>
+<h2>Dans le même thème</h2><ul class="r"><li><a href="developpement-et-vitesse.html">Développement et vitesse</a></li><li><a href="nombre-de-maillons-de-chaine.html">Nombre de maillons de chaîne</a></li><li><a href="chaines-et-attaches-rapides.html">Chaînes et attaches rapides</a></li><li><a href="ligne-de-chaine-par-standard.html">Ligne de chaîne par standard</a></li><li><a href="cassette-et-corps-de-roue-libre.html">Cassette et corps de roue libre</a></li><li><a href="plateaux-et-entraxe-bcd.html">Plateaux et entraxe (BCD)</a></li><li><a href="usure-de-chaine-mesure.html">Usure de chaîne (mesure)</a></li><li><a href="pedales-et-cales.html">Pédales et cales</a></li><li><a href="reglage-des-derailleurs.html">Réglage des dérailleurs</a></li></ul>
+</main>
+<footer>Outil gratuit pour l’atelier vélo. La notice du fabricant passe toujours en premier.</footer>
+</body></html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plateaux et entraxe (BCD) | Vaxouh Bike Workbench</title><meta name="description" content="Mesurer un pédalier et trouver le BCD : 4 ou 5 branches, régulières ou asymétriques, avec le plus petit plateau possible."><link rel="canonical" href="https://vaxouh.github.io/bike-workbench/tableaux/plateaux-et-entraxe-bcd.html">
+<meta property="og:title" content="Plateaux et entraxe (BCD) | Vaxouh Bike Workbench"><meta property="og:description" content="Mesurer un pédalier et trouver le BCD : 4 ou 5 branches, régulières ou asymétriques, avec le plus petit plateau possible."><meta property="og:type" content="article"><meta property="og:url" content="https://vaxouh.github.io/bike-workbench/tableaux/plateaux-et-entraxe-bcd.html"><meta property="og:image" content="https://vaxouh.github.io/bike-workbench/icon-512.png">
+<meta name="theme-color" content="#0f1115"><link rel="icon" href="../icon-192.png"><link rel="stylesheet" href="style.css"></head><body>
+<header><a href="../">Vaxouh Bike Workbench</a><nav><a href="./">Tous les tableaux</a></nav></header>
+<main>
+<p class="g">Transmission</p><h1>Plateaux et entraxe (BCD)</h1><p class="d">Mesurer un pédalier et trouver le BCD : 4 ou 5 branches, régulières ou asymétriques, avec le plus petit plateau possible.</p>
+<p><a class="b" href="../#14">Ouvrir ce tableau dans l’appli</a></p>
+<p class="n">Dans l’appli, tu entres tes propres valeurs et le calcul se fait tout seul. Ici, les cases <span class="x">en jaune</span> sont des exemples.</p>
+<h2>TON PÉDALIER</h2>
+<div class="t"><table><thead><tr><th>Donnée</th><th>Valeur</th><th colspan="4">Aide</th></tr></thead><tbody>
+<tr><td>Nombre de branches (vis de plateau)</td><td class="x">5</td><td class="w" colspan="4">Compte les vis qui tiennent le plateau : 4 ou 5. Une 5e vis est parfois cachée derrière la manivelle.</td></tr>
+<tr><td>Entraxe entre deux trous voisins (mm)</td><td class="x">64,7</td><td class="w" colspan="4">De centre à centre. Plus simple : mesure du bord gauche d&#x27;un trou au bord gauche du trou voisin.</td></tr>
+<tr><td>Autre entraxe, si 4 branches asymétriques (mm)</td><td></td><td class="w" colspan="4">Facultatif : les pédaliers récents à 4 branches ont un grand et un petit entraxe. Mesure les deux.</td></tr>
+</tbody></table></div>
+<h2>RÉSULTAT</h2>
+<div class="t"><table><tbody>
+<tr><td>BCD calculé (mm)</td><td>110,1</td><td class="w" colspan="4">BCD : diamètre du cercle qui passe par le centre des vis. À 5 branches : entraxe ÷ 0,588. À 4 branches : racine de (entraxe 1² + entraxe 2²).</td></tr>
+<tr><td>Standard le plus proche</td><td colspan="5">110 mm, 5 branches</td></tr>
+<tr><td>Où on le trouve</td><td class="w" colspan="5">Route compact (50/34), gravel. Plus petit plateau : 33 dents.</td></tr>
+</tbody></table></div>
+<h2>À RETENIR</h2>
+<p>Même BCD ne veut pas toujours dire compatible : un plateau 110 à 5 branches ne va pas sur un 110 à 4 branches, et un 4 branches Shimano n&#x27;est pas un 4 branches FSA ou SRAM.</p>
+<p>Mesure directe à 4 branches régulières : du centre d&#x27;un trou au centre du trou opposé. À 5 branches, il n&#x27;y a pas de trou en face : utilise l&#x27;entraxe ci-dessus.</p>
+<p>Plateau « direct mount » : pas de branches ni de BCD. Le plateau se fixe sur des cannelures propres à chaque marque (SRAM 3 ou 8 vis, Shimano 12 v).</p>
+<p>Plateau à dents alternées (1x) : ne jamais l&#x27;utiliser avec un dérailleur avant. Vérifie aussi la vitesse de chaîne (11, 12, T-Type) et la ligne de chaîne.</p>
+<p>Exemples à vérifier avec ta mesure : 5 branches et 64,7 mm donnent 110 ; 4 branches et 73,5 mm donnent 104 ; 4 branches avec 90,1 et 63,1 mm donnent le 110 Shimano.</p>
+<h2>TABLEAU DES BCD</h2>
+<div class="t"><table><thead><tr><th>Standard</th><th>BCD (mm)</th><th>Branches</th><th>Grand entraxe (mm)</th><th>Petit entraxe (mm)</th><th>Usage</th><th>Écart avec ta mesure (mm)</th></tr></thead><tbody>
+<tr><td>144 mm, 5 branches</td><td>144</td><td>5</td><td>84,6</td><td>84,6</td><td class="w">Piste, anciens Campagnolo. Plus petit plateau : 41 dents.</td><td>39,8</td></tr>
+<tr><td>135 mm, 5 branches</td><td>135</td><td>5</td><td>79,4</td><td>79,4</td><td class="w">Campagnolo route avant 2015. Plus petit plateau : 39 dents.</td><td>29,4</td></tr>
+<tr><td>130 mm, 5 branches</td><td>130</td><td>5</td><td>76,4</td><td>76,4</td><td class="w">Route double classique (53/39). Plus petit plateau : 38 dents.</td><td>23,4</td></tr>
+<tr><td>110 mm, 5 branches</td><td>110</td><td>5</td><td>64,7</td><td>64,7</td><td class="w">Route compact (50/34), gravel. Plus petit plateau : 33 dents.</td><td>0</td></tr>
+<tr><td>94 mm, 5 branches</td><td>94</td><td>5</td><td>55,3</td><td>55,3</td><td class="w">Anciens VTT à triple compact. Plus petit plateau : 29 dents.</td><td>18,8</td></tr>
+<tr><td>74 mm, 5 branches</td><td>74</td><td>5</td><td>43,5</td><td>43,5</td><td class="w">Petit plateau des triples. Plus petit plateau : 24 dents.</td><td>42,4</td></tr>
+<tr><td>58 mm, 5 branches</td><td>58</td><td>5</td><td>34,1</td><td>34,1</td><td class="w">Petit plateau des anciens VTT. Plus petit plateau : 20 dents.</td><td>61,2</td></tr>
+<tr><td>120 mm, 4 branches</td><td>120</td><td>4</td><td>84,9</td><td>84,9</td><td>SRAM XX 2x10. Plus petit plateau : 36 dents.</td><td></td></tr>
+<tr><td>104 mm, 4 branches</td><td>104</td><td>4</td><td>73,5</td><td>73,5</td><td class="w">VTT et trekking, le plus courant. Plus petit plateau : 30 dents.</td><td></td></tr>
+<tr><td>96 mm, 4 branches régulières</td><td>96</td><td>4</td><td>67,9</td><td>67,9</td><td class="w">Triples Shimano VTT (M782, M672, M612). Plus petit plateau : 30 dents.</td><td></td></tr>
+<tr><td>94 mm, 4 branches</td><td>94</td><td>4</td><td>66,5</td><td>66,5</td><td>SRAM X01, X1, GX, NX. Plus petit plateau : 30 dents.</td><td></td></tr>
+<tr><td>64 mm, 4 branches</td><td>64</td><td>4</td><td>45,3</td><td>45,3</td><td class="w">Petit plateau VTT, avec le 104. Plus petit plateau : 22 dents.</td><td></td></tr>
+<tr><td>145 mm, 4 branches asymétriques</td><td>145</td><td>4</td><td>111,1</td><td>93,2</td><td>Campagnolo depuis 2015, grand plateau.</td><td></td></tr>
+<tr><td>123 mm, 4 branches asymétriques</td><td>123</td><td>4</td><td>93,9</td><td>79,1</td><td class="w">Campagnolo Chorus et Ekar. Plus petit plateau : 38 dents.</td><td></td></tr>
+<tr><td>112 mm, 4 branches asymétriques</td><td>112</td><td>4</td><td>85,8</td><td>72</td><td>Campagnolo depuis 2015, petit plateau : 34 dents mini.</td><td></td></tr>
+<tr><td>110 mm, 4 branches asymétriques (Shimano)</td><td>110</td><td>4</td><td>90,1</td><td>63,1</td><td class="w">Dura-Ace, Ultegra, 105 et Tiagra récents, GRX extérieur. Plus petit plateau : 34 dents.</td><td></td></tr>
+<tr><td>107 mm, 4 branches asymétriques (SRAM)</td><td>107</td><td>4</td><td>86,6</td><td>62,9</td><td>SRAM route AXS (Force, Rival).</td><td></td></tr>
+<tr><td>96 mm, 4 branches asymétriques (Shimano)</td><td>96</td><td>4</td><td>78,6</td><td>55,1</td><td class="w">XT, SLX, Deore et XTR en 11 v. Plus petit plateau : 30 dents.</td><td></td></tr>
+<tr><td>80 mm, 4 branches asymétriques (Shimano GRX)</td><td>80</td><td>4</td><td>65,5</td><td>45,9</td><td>GRX, petit plateau : 30 dents mini.</td><td></td></tr>
+<tr><td>64 mm, 4 branches asymétriques (Shimano)</td><td>64</td><td>4</td><td>52,4</td><td>36,7</td><td>XT, SLX et XTR 11 v, petit plateau : 22 dents mini.</td><td></td></tr>
+</tbody></table></div>
+<h2>SOURCES ET POINTS À FAIRE CONFIRMER</h2>
+<div class="t"><table><thead><tr><th>Point</th><th>Statut</th><th colspan="4">Source</th></tr></thead><tbody>
+<tr><td>BCD, entraxes et plus petits plateaux</td><td>Vérifié</td><td class="w" colspan="4">Sheldon Brown (Chainring Bolt Circle Crib Sheet). Entraxes recalculés : tous conformes à 0,3 mm près.</td></tr>
+<tr><td>Marques et modèles récents</td><td>Vérifié</td><td class="w" colspan="4">BikeRadar (mesurer un BCD) et Sheldon Brown. Le modèle exact du pédalier prime.</td></tr>
+<tr><td>Seuil de 3 mm pour « standard proche »</td><td>À confirmer</td><td colspan="4">Seuil pratique choisi pour ce tableur, pas une norme.</td></tr>
+</tbody></table></div>
+<h2>Dans le même thème</h2><ul class="r"><li><a href="developpement-et-vitesse.html">Développement et vitesse</a></li><li><a href="nombre-de-maillons-de-chaine.html">Nombre de maillons de chaîne</a></li><li><a href="chaines-et-attaches-rapides.html">Chaînes et attaches rapides</a></li><li><a href="ligne-de-chaine-par-standard.html">Ligne de chaîne par standard</a></li><li><a href="cassette-et-corps-de-roue-libre.html">Cassette et corps de roue libre</a></li><li><a href="derailleur-capacite-max.html">Dérailleur (capacité max)</a></li><li><a href="usure-de-chaine-mesure.html">Usure de chaîne (mesure)</a></li><li><a href="pedales-et-cales.html">Pédales et cales</a></li><li><a href="reglage-des-derailleurs.html">Réglage des dérailleurs</a></li></ul>
+</main>
+<footer>Outil gratuit pour l’atelier vélo. La notice du fabricant passe toujours en premier.</footer>
+</body></html>

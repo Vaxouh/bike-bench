@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trouver le pas d&#x27;un filetage | Vaxouh Bike Workbench</title><meta name="description" content="Mesurer un filetage inconnu pour en déduire le pas."><link rel="canonical" href="https://vaxouh.github.io/bike-workbench/tableaux/trouver-le-pas-d-un-filetage.html">
+<meta property="og:title" content="Trouver le pas d&#x27;un filetage | Vaxouh Bike Workbench"><meta property="og:description" content="Mesurer un filetage inconnu pour en déduire le pas."><meta property="og:type" content="article"><meta property="og:url" content="https://vaxouh.github.io/bike-workbench/tableaux/trouver-le-pas-d-un-filetage.html"><meta property="og:image" content="https://vaxouh.github.io/bike-workbench/icon-512.png">
+<meta name="theme-color" content="#0f1115"><link rel="icon" href="../icon-192.png"><link rel="stylesheet" href="style.css"></head><body>
+<header><a href="../">Vaxouh Bike Workbench</a><nav><a href="./">Tous les tableaux</a></nav></header>
+<main>
+<p class="g">Atelier et outils</p><h1>Trouver le pas d&#x27;un filetage</h1><p class="d">Mesurer un filetage inconnu pour en déduire le pas.</p>
+<p><a class="b" href="../#40">Ouvrir ce tableau dans l’appli</a></p>
+<p class="n">Dans l’appli, tu entres tes propres valeurs et le calcul se fait tout seul. Ici, les cases <span class="x">en jaune</span> sont des exemples.</p>
+<h2>1. TPI → pas (mm)</h2>
+<div class="t"><table><thead><tr><th>Donnée</th><th>Valeur</th><th colspan="2">Aide</th></tr></thead><tbody>
+<tr><td>Filets par pouce (TPI)</td><td class="x">24</td><td class="w" colspan="2">TPI = Threads Per Inch : nombre de filets sur 1 pouce (25,4 mm). Ex. 24 TPI sur un boîtier BSA ou un jeu de direction fileté.</td></tr>
+<tr><td>Pas (mm)</td><td>1,058</td><td class="w" colspan="2">Pas = distance entre deux sommets de filet voisins. Pas = 25,4 ÷ TPI.</td></tr>
+</tbody></table></div>
+<h2>2. Pas (mm) → TPI</h2>
+<div class="t"><table><tbody>
+<tr><td>Pas (mm)</td><td class="x">1,25</td><td class="w" colspan="2">Pas d&#x27;un filetage métrique : dans M8 x 1,25, le pas est 1,25 mm.</td></tr>
+<tr><td>TPI correspondant</td><td>20,32</td><td colspan="2">TPI = 25,4 ÷ pas.</td></tr>
+</tbody></table></div>
+<h2>3. Mesure au pied à coulisse</h2>
+<div class="t"><table><tbody>
+<tr><td>Distance entre deux sommets (mm)</td><td class="x">6,25</td><td class="w" colspan="2">Mesure de sommet à sommet sur plusieurs filets : plus tu comptes de filets, plus le résultat est précis.</td></tr>
+<tr><td>Nombre d&#x27;intervalles comptés</td><td class="x">5</td><td class="w" colspan="2">Compte les intervalles entre sommets, pas les sommets : 6 sommets = 5 intervalles.</td></tr>
+<tr><td>Pas mesuré (mm)</td><td>1,250</td><td colspan="2">Distance ÷ nombre d&#x27;intervalles.</td></tr>
+<tr><td>TPI correspondant</td><td>20,32</td><td colspan="2">Pour comparer avec un pas en pouces (ex. 24 TPI).</td></tr>
+<tr><td>Pas métrique courant le plus proche (mm)</td><td>1,25</td><td class="w" colspan="2">Le pas du tableau ci-dessous qui est le plus proche de ta mesure.</td></tr>
+</tbody></table></div>
+<h2>PAS MÉTRIQUES COURANTS</h2>
+<div class="t"><table><thead><tr><th>Pas (mm)</th><th>TPI correspondant</th><th colspan="2">Écart avec la mesure (mm)</th></tr></thead><tbody>
+<tr><td>0,50</td><td>50,80</td><td>0,750</td></tr>
+<tr><td>0,70</td><td>36,29</td><td>0,550</td></tr>
+<tr><td>0,75</td><td>33,87</td><td>0,500</td></tr>
+<tr><td>0,80</td><td>31,75</td><td>0,450</td></tr>
+<tr><td>1,00</td><td>25,40</td><td>0,250</td></tr>
+<tr><td>1,25</td><td>20,32</td><td>0,000</td></tr>
+<tr><td>1,50</td><td>16,93</td><td>0,250</td></tr>
+<tr><td>1,75</td><td>14,51</td><td>0,500</td></tr>
+<tr><td>2,00</td><td>12,70</td><td>0,750</td></tr>
+</tbody></table></div>
+<h2>À RETENIR</h2>
+<p>Pas (mm) = 25,4 ÷ TPI. TPI = 25,4 ÷ pas (mm).</p>
+<p>Filetage à droite : les traits montent vers la droite et on serre dans le sens horaire.</p>
+<p>Filetage à gauche (inversé) : pédale gauche et côté transmission d&#x27;un boîtier BSA. On serre dans le sens anti-horaire.</p>
+<h2>SOURCES ET POINTS À FAIRE CONFIRMER</h2>
+<p>Formules exactes : 1 pouce = 25,4 mm, donc pas = 25,4 ÷ TPI. Pas métriques du tableau : pas normalisés ISO courants (M5 x 0,8, M6 x 1, M8 x 1,25, M10 x 1,5, M12 x 1,5 ou 1,75). Rien à confirmer, à part le filetage réel de la pièce à mesurer.</p>
+<h2>Dans le même thème</h2><ul class="r"><li><a href="couples-de-serrage-nm.html">Couples de serrage (Nm)</a></li><li><a href="filetages-pas-et-sens.html">Filetages (pas et sens)</a></li><li><a href="convertisseur-d-unites.html">Convertisseur d&#x27;unités</a></li><li><a href="velos-electriques-vae.html">Vélos électriques (VAE)</a></li><li><a href="eclairage-et-dynamo.html">Éclairage et dynamo</a></li><li><a href="roulements-references.html">Roulements (références)</a></li></ul>
+</main>
+<footer>Outil gratuit pour l’atelier vélo. La notice du fabricant passe toujours en premier.</footer>
+</body></html>

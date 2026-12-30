@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pression de gonflage | Vaxouh Bike Workbench</title><meta name="description" content="Trouver la pression de départ selon ton poids, la largeur du pneu et le tubeless."><link rel="canonical" href="https://vaxouh.github.io/bike-workbench/tableaux/pression-de-gonflage.html">
+<meta property="og:title" content="Pression de gonflage | Vaxouh Bike Workbench"><meta property="og:description" content="Trouver la pression de départ selon ton poids, la largeur du pneu et le tubeless."><meta property="og:type" content="article"><meta property="og:url" content="https://vaxouh.github.io/bike-workbench/tableaux/pression-de-gonflage.html"><meta property="og:image" content="https://vaxouh.github.io/bike-workbench/icon-512.png">
+<meta name="theme-color" content="#0f1115"><link rel="icon" href="../icon-192.png"><link rel="stylesheet" href="style.css"></head><body>
+<header><a href="../">Vaxouh Bike Workbench</a><nav><a href="./">Tous les tableaux</a></nav></header>
+<main>
+<p class="g">Roues et pneus</p><h1>Pression de gonflage</h1><p class="d">Trouver la pression de départ selon ton poids, la largeur du pneu et le tubeless.</p>
+<p><a class="b" href="../#4">Ouvrir ce tableau dans l’appli</a></p>
+<p class="n">Dans l’appli, tu entres tes propres valeurs et le calcul se fait tout seul. Ici, les cases <span class="x">en jaune</span> sont des exemples.</p>
+<h2>TOI ET TON VÉLO</h2>
+<div class="t"><table><thead><tr><th>Donnée</th><th>Valeur</th><th colspan="4">Aide</th></tr></thead><tbody>
+<tr><td>Poids du cycliste équipé (kg)</td><td class="x">75</td><td class="w" colspan="4">Avec vêtements, sac, bidons : tout ce que le vélo porte en plus de lui-même. En voyage, ajoute aussi le poids des bagages.</td></tr>
+<tr><td>Poids du vélo (kg)</td><td class="x">9</td><td colspan="4">Vélo complet, avec roues et accessoires fixés.</td></tr>
+<tr><td class="w">Largeur réelle du pneu (mm), vide = valeur de la pratique</td><td></td><td class="w" colspan="4">Utilisée dans le calcul : 28 mm. Vide = largeur typique de la pratique ; tape ici la largeur mesurée de ton pneu (pied à coulisse, jante montée et gonflée) pour la remplacer.</td></tr>
+<tr><td>Part du poids sur la roue avant (%)</td><td class="x">45</td><td class="w" colspan="4">Route : environ 40 % à l&#x27;avant. Vélo de ville : environ 35 %. Pour mesurer : une balance sous chaque roue, vélo à plat. Vélo de voyage avec quatre sacoches : environ 40 % à l&#x27;avant (TOUR Magazin).</td></tr>
+<tr><td>Pratique du vélo</td><td class="x">Route (25 à 28 mm)</td><td class="w" colspan="4">Choisis ta discipline : elle règle la pression. Un VTT roule bien plus bas qu&#x27;un vélo de route avec le même poids. Route en jante hookless : 5 bar maximum. Voyage : 700C et 26 pouces n’ont pas les mêmes pneus, choisis selon ta roue.</td></tr>
+<tr><td>Montage du pneu</td><td class="x">Chambre à air</td><td class="w" colspan="4">Choisis dans la liste. En tubeless, la pression peut être un peu plus basse.</td></tr>
+<tr><td>Réduction si tubeless (%)</td><td class="x">10</td><td class="w" colspan="4">Réglage indicatif choisi pour ce tableur, pas une norme. Sans effet avec chambre à air. À valider par un professionnel.</td></tr>
+<tr><td>Type de jante</td><td class="x">À crochets</td><td class="w" colspan="4">Sans crochets (hookless) : la pression est limitée par le maxi ETRTO selon la largeur du pneu (voir le résultat plus bas). Si tu ne sais pas, regarde la jante ou sa fiche.</td></tr>
+<tr><td>Pression maxi du flanc (bar)</td><td></td><td class="w" colspan="4">Facultatif : la pression maxi inscrite sur le pneu, pour vérifier que le résultat reste en dessous.</td></tr>
+</tbody></table></div>
+<h2>CALCUL</h2>
+<div class="t"><table><tbody>
+<tr><td>Poids total (kg)</td><td>84</td><td colspan="4">Cycliste équipé + vélo.</td></tr>
+<tr><td>Charge sur la roue avant (kg)</td><td>37,8</td><td colspan="4">Poids total × part avant.</td></tr>
+<tr><td>Charge sur la roue arrière (kg)</td><td>46,2</td><td class="w" colspan="4">Le reste du poids : la roue arrière porte en général 55 à 65 % de la charge.</td></tr>
+<tr><td>Largeur de pneu utilisée (mm)</td><td>28</td><td class="w" colspan="4">Ta largeur saisie, sinon la largeur typique de la pratique (tableau « Pratiques » en bas).</td></tr>
+<tr><td>Coefficient selon la pratique</td><td>1</td><td class="w" colspan="4">Lu dans le tableau « Pratiques » en bas de la page. Il multiplie la pression calculée (1 pour route, gravel, ville et voyage ; 0,7 pour le VTT).</td></tr>
+<tr><td>Pression avant, chambre à air (psi)</td><td>59,8</td><td class="w" colspan="4">Formule 15 % d&#x27;affaissement : 600 × charge (en livres) ÷ largeur² + 0,75 × largeur − 25.</td></tr>
+<tr><td>Pression arrière, chambre à air (psi)</td><td>73,9</td><td colspan="4">Même formule avec la charge arrière.</td></tr>
+</tbody></table></div>
+<h2>RÉSULTAT</h2>
+<div class="t"><table><tbody>
+<tr><td>Pression avant conseillée (bar)</td><td>4,6</td><td class="w" colspan="4">1 bar = 14,5 psi environ. L&#x27;avant n&#x27;est jamais plus de 0,5 bar sous l&#x27;arrière (tableau Schwalbe : 0,2 à 0,6 bar).</td></tr>
+<tr><td>Pression arrière conseillée (bar)</td><td>5,1</td><td class="w" colspan="4">Point de départ : ajuste de 0,1 à 0,2 bar selon le terrain et le grip voulu.</td></tr>
+<tr><td>Pression avant conseillée (psi)</td><td>67</td></tr>
+<tr><td>Pression arrière conseillée (psi)</td><td>74</td></tr>
+<tr><td>Verdict</td><td class="w" colspan="5">Facultatif : entre la pression maxi du flanc pour comparer</td></tr>
+<tr><td>Jante sans crochets : maxi ETRTO</td><td class="w" colspan="5">Jante à crochets : respecte le maxi inscrit sur la jante et sur le pneu</td></tr>
+<tr><td>Dans la plage de la pratique ?</td><td colspan="5">Dans le repère (4 à 7 bar, roue arrière)</td></tr>
+</tbody></table></div>
+<h2>À RETENIR</h2>
+<p>Résultat indicatif, pas une vérité : c&#x27;est la règle des 15 % d&#x27;affaissement du pneu sous la charge (Frank Berto), multipliée par un coefficient selon ta pratique (route, gravel, VTT…). Reste toujours dans la plage inscrite sur le flanc et ajuste selon la route, la pluie et le confort.</p>
+<p>Les jantes larges donnent un pneu plus volumineux : l&#x27;étude d&#x27;origine a été faite sur des jantes de 19 mm de large intérieure. Sur une jante plus large, on peut souvent rouler un peu plus bas. Jante hookless : respecte aussi le maxi ETRTO selon la largeur du pneu (5 bar pour 25 à 29 mm, 4,5 bar pour 30 à 34 mm). Voyage chargé : vérifie aussi la charge maxi du pneu (Schwalbe Marathon Mondial : 121 à 132 kg par pneu selon la taille).</p>
+<h2>SOURCES ET POINTS À FAIRE CONFIRMER</h2>
+<div class="t"><table><thead><tr><th>Point</th><th>Statut</th><th colspan="4">Source</th></tr></thead><tbody>
+<tr><td>Principe : affaissement de 15 % de la largeur du pneu</td><td>Vérifié</td><td class="w" colspan="4">Frank Berto, « All About Tire Inflation » ; road.cc ; Jan Heine (Rene Herse Cycles).</td></tr>
+<tr><td class="w">Formule P = 600×L/W² + 0,75×W − 25 (L en livres, W en mm)</td><td>À confirmer</td><td class="w" colspan="4">Ajustement empirique d&#x27;un utilisateur de BikeForums (RubeRad, 2013) sur les courbes du graphique « 15 % tire drop » de Bicycle Quarterly (mesures de Frank Berto, pneus 700C) : écart annoncé d&#x27;environ 2 psi. Pas une formule officielle. Contrôle croisé avec Schwalbe : ligne ci-dessous.</td></tr>
+<tr><td>Répartition du poids avant / arrière</td><td>Usage courant</td><td class="w" colspan="4">Jan Heine : 40/60 course, 35/65 ville ; road.cc : la roue arrière porte 55 à 65 %.</td></tr>
+<tr><td>Réduction de 10 % en tubeless</td><td>À confirmer</td><td class="w" colspan="4">Repère de revendeur : Competitive Cyclist indique que le tubeless permet de rouler environ 10 à 20 % plus bas. Le tableau Schwalbe (Pro One TLE, tubeless) n&#x27;a pas de colonne séparée. Valeur de 10 % choisie par prudence.</td></tr>
+<tr><td>Mesure de la charge par roue</td><td>Vérifié</td><td colspan="4">road.cc : balance sous chaque roue, vélo mis à plat.</td></tr>
+<tr><td>Avant plus bas que l&#x27;arrière (écart de charge)</td><td>À confirmer</td><td class="w" colspan="4">Le tableau Schwalbe (Pro One TLE) met l&#x27;avant seulement 0,2 à 0,6 bar sous l&#x27;arrière. Berto et Heine calculent chaque roue selon sa charge (écart plus grand) ; Heine et Jobst Brandt conseillent parfois la même pression. Ce tableur : avant = le plus grand entre le calcul et l&#x27;arrière moins 0,5 bar.</td></tr>
+<tr><td>Coefficient selon la pratique (1 ; VTT 0,7)</td><td>À confirmer</td><td class="w" colspan="4">Réglage choisi pour ce tableur : aucune source ne donne de coefficient. Le graphique de Berto couvre des pneus fins à moyens (exemples de 20 à 37 mm) : pour un gros pneu de VTT, la formule donne des pressions trop hautes ; 0,7 ramène le résultat dans les repères VTT. Le coefficient s&#x27;applique avec chambre à air comme en tubeless (le tubeless retire en plus 10 %). À valider par un professionnel. Modifiable dans le tableau « Pratiques » en bas. Voyage : coefficient 1, le résultat tombe dans les plages de pression données par Schwalbe.</td></tr>
+<tr><td>Ordres de grandeur par pratique (bar)</td><td class="x">Repère</td><td class="w" colspan="4">Route : tableau Schwalbe Pro One TLE (25 à 28 mm, 55 à 85 kg) : 4,0 à 7,0 bar. Gravel, VTT, ville : repères de revendeurs et fabricants (Canyon : gravel 2,5 à 4,5, cross-country 1,8 à 2,5, enduro 1,6 à 2,2, tourisme 3 à 5 ; Lebel : gravel 1,9 à 2,8, cross-country 1,4 à 1,9, enduro 1,5 à 2,1, hybride 3,1 à 4,5 ; Bike Magazin : gravel 40 mm 2,0 à 3,0). Plages retenues : gravel 2 à 3,5, VTT 1,4 à 2,4, ville 3 à 5. Pour vérifier un résultat, pas des limites. Avec chambre à air, le montage tubeless permettant de rouler plus bas, un résultat dans le haut de la plage est normal. Largeur de pneu typique si rien n&#x27;est saisi : milieu de la plage du nom de la pratique (route 28 mm, gravel 40, VTT 61 = 2,4 po, ville 42), choix de ce tableur, modifiable dans le tableau « Pratiques ». Voyage : plages du Schwalbe Marathon Mondial : 42-622 3,5 à 5,5 bar ; 47-622 3 à 5 ; 50-622 et 50-559 (26 × 2,00) 2,5 à 4,5. Retenu : 700C 3 à 5,5 ; 26 pouces 2,5 à 4,5.</td></tr>
+<tr><td class="w">Contrôle croisé avec le tableau Schwalbe (pneus 25, 28 et 30 mm ; 55 à 85 kg)</td><td>Vérifié</td><td class="w" colspan="4">Roue arrière, sans réduction tubeless, répartition 40/60, vélo de 9 kg : la formule est de 0 à 12 % au-dessus des 18 valeurs du tableau Schwalbe Pro One TLE (jante de 19 mm), soit 5,6 % en moyenne. Ce contrôle ne valide pas la formule pour d&#x27;autres pneus.</td></tr>
+<tr><td class="w">Jante hookless : pression maxi selon la largeur du pneu (ETRTO)</td><td>Vérifié</td><td class="w" colspan="4">Schwalbe (pneus TLE et TLR, selon l&#x27;ETRTO) : 25 à 29 mm 5 bar ; 30 à 34 mm 4,5 ; 35 à 39 mm 4 ; 40 à 44 mm 3,5 ; 45 à 54 mm 3 ; 55 à 64 mm 2,5. La valeur la plus basse entre pneu, jante et ce tableau s&#x27;applique.</td></tr>
+</tbody></table></div>
+<h2>PRATIQUES : COEFFICIENT ET ORDRE DE GRANDEUR (modifiable)</h2>
+<div class="t"><table><thead><tr><th>Pratique</th><th>Coefficient</th><th>Repère bas (bar)</th><th>Repère haut (bar)</th><th>Largeur typique (mm)</th></tr></thead><tbody>
+<tr><td>Route (25 à 28 mm)</td><td>1</td><td>4</td><td>7</td><td>28</td></tr>
+<tr><td>Gravel (38 à 45 mm)</td><td class="x">1</td><td>2</td><td>3,5</td><td>40</td></tr>
+<tr><td>VTT (2,2 à 2,6 po)</td><td class="x">0,7</td><td>1,4</td><td>2,4</td><td>61</td></tr>
+<tr><td>Ville (37 à 47 mm)</td><td class="x">1</td><td>3</td><td>5</td><td>42</td></tr>
+<tr><td>Voyage 700C (38 à 50 mm)</td><td class="x">1</td><td>3</td><td>5,5</td><td>42</td></tr>
+<tr><td>Voyage 26 pouces (44 à 54 mm)</td><td class="x">1</td><td>2,5</td><td>4,5</td><td>50</td></tr>
+</tbody></table></div>
+<h2>Dans le même thème</h2><ul class="r"><li><a href="taille-de-roue-etrto-pouces.html">Taille de roue (ETRTO, pouces)</a></li><li><a href="pneu-adapte-a-la-jante.html">Pneu adapté à la jante</a></li><li><a href="calcul-longueur-de-rayon.html">Calcul longueur de rayon</a></li><li><a href="axes-et-moyeux.html">Axes et moyeux</a></li><li><a href="tubeless-preventif-valves.html">Tubeless (préventif, valves)</a></li><li><a href="rayonnage-et-devoilage.html">Rayonnage et dévoilage</a></li></ul>
+</main>
+<footer>Outil gratuit pour l’atelier vélo. La notice du fabricant passe toujours en premier.</footer>
+</body></html>
