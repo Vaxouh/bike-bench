@@ -7,26 +7,29 @@
 <main>
 <p class="g">Transmission</p><h1>Usure de chaîne (mesure)</h1><p class="d">Contrôler l&#x27;usure de la chaîne (testeur ou règle) selon la transmission : dérailleur, monovitesse, moyeu à vitesses ou courroie.</p>
 <p><a class="b" href="../#15">Ouvrir ce tableau dans l’appli</a></p>
-<p class="n">Dans l’appli, tu entres tes propres valeurs et le calcul se fait tout seul. Ici, les cases <span class="x">en jaune</span> sont des exemples.</p>
+<p class="n">Dans l’appli, tu entres tes propres valeurs et le calcul se fait tout seul.</p>
 <h2>CONTRÔLE DE LA CHAÎNE</h2>
 <div class="t"><table><thead><tr><th>Donnée</th><th>Valeur</th><th colspan="4">Aide</th></tr></thead><tbody>
-<tr><td>Type de transmission</td><td class="x">11 à 13 vitesses</td><td class="w" colspan="4">Choisis ton type : dérailleur 5 à 10 vitesses ou 11 à 13 vitesses, monovitesse (une seule vitesse, pignon fixe), moyeu à vitesses (Nexus, Rohloff… avec une chaîne) ou courroie. Il fixe le seuil de remplacement.</td></tr>
-<tr><td>Lecture du testeur d&#x27;usure (outil de contrôle)</td><td class="x">0,5 % atteint</td><td class="w" colspan="4">Repère atteint sur ton testeur de chaîne (type Park Tool CC-4.2, qui indique 0,5 / 0,75 / 1,0 %). Laisse vide si tu n&#x27;as pas contrôlé à l&#x27;outil. Suis la notice de ton outil pour la manipulation.</td></tr>
-<tr><td>Longueur sur 12 maillons complets (mm), à la règle</td><td class="x">306,5</td><td class="w" colspan="4">Facultatif : distance sur 12 maillons complets (12 pouces) avec une règle ou un pied à coulisse. Chaîne neuve : 304,8 mm. Tu peux remplir la règle, l&#x27;outil ou les deux : on garde l&#x27;usure la plus forte.</td></tr>
+<tr><td>Type de transmission</td><td></td><td class="w" colspan="4">Compte les pignons derrière. Chaîne SRAM en 12 ou 13 vitesses (Eagle, AXS) : prends la ligne SRAM. Une seule vitesse, moyeu à vitesses (Nexus, Rohloff…) ou courroie : choisis la ligne qui correspond.</td></tr>
+<tr><td>Lecture du testeur d&#x27;usure (outil de contrôle)</td><td></td><td class="w" colspan="4">Le repère où l&#x27;outil rentre complètement dans la chaîne. S&#x27;il ne rentre nulle part : « Sous 0,5 % ». Suis la notice de ton outil. Avec le testeur SRAM, le repère est 0,8 %.</td></tr>
 </tbody></table></div>
 <h2>RÉSULTAT</h2>
 <div class="t"><table><tbody>
-<tr><td>Allongement mesuré à la règle (%)</td><td>0,56</td><td class="w" colspan="4">Allongement = (mesure − 304,8) ÷ 304,8 × 100. Vide si tu n&#x27;as pas mesuré à la règle.</td></tr>
-<tr><td>Usure lue au testeur (% au moins)</td><td>0,50</td><td class="w" colspan="4">Valeur minimale du repère lu. « Sous 0,5 % » compte pour 0. Vide si tu n&#x27;as pas contrôlé à l&#x27;outil.</td></tr>
-<tr><td>Usure retenue (%)</td><td>0,56</td><td class="w" colspan="4">La plus forte des deux usures (règle et testeur). C&#x27;est elle qui est comparée au seuil.</td></tr>
-<tr><td>Seuil de remplacement de la chaîne (%)</td><td>0,50</td><td class="w" colspan="4">5 à 10 vitesses : 0,75 %. 11 à 13 vitesses : 0,5 %. Monovitesse et moyeu à vitesses : 1 % (seuil Park Tool pour une chaîne à un seul pignon). Vide pour une courroie (pas de chaîne).</td></tr>
-<tr><td>Verdict</td><td colspan="5">Remplacer la chaîne</td></tr>
+<tr><td>Verdict</td><td colspan="5">Choisis le type de transmission</td></tr>
+<tr><td>Seuil de remplacement de la chaîne (%)</td><td></td><td class="w" colspan="4">5 à 10 vitesses : 0,75 %. 11 à 13 vitesses : 0,5 %. Monovitesse et moyeu à vitesses : 1 % (Park Tool). SRAM 12 ou 13 vitesses : 0,8 % (SRAM). Vide pour une courroie.</td></tr>
+</tbody></table></div>
+<h2>SANS TESTEUR : À LA RÈGLE (facultatif, moins précis)</h2>
+<div class="t"><table><tbody>
+<tr><td>Longueur sur 12 maillons complets (mm), à la règle</td><td></td><td class="w" colspan="4">Seulement si tu n&#x27;as pas de testeur. Mesure 12 maillons complets (12 pouces), chaîne tendue. Neuve : 304,8 mm. À 0,5 % : 306,3 mm. À 0,75 % : 307,1 mm. Un écart de 0,2 mm suffit à changer le résultat : un testeur est plus sûr.</td></tr>
+<tr><td>Allongement mesuré à la règle (%)</td><td></td><td class="w" colspan="4">Allongement = (mesure − 304,8) ÷ 304,8 × 100. Vide si tu n&#x27;as pas mesuré à la règle.</td></tr>
+<tr><td>Usure retenue (%)</td><td></td><td class="w" colspan="4">La plus forte des deux : testeur ou règle. C’est elle qui est comparée au seuil.</td></tr>
 </tbody></table></div>
 <h2>SUIVI DES CHAÎNES</h2>
 <h2>TRANSMISSIONS ET SEUILS DE REMPLACEMENT</h2>
 <div class="t"><table><thead><tr><th>Type de transmission</th><th>Seuil (%)</th><th colspan="4">Remarque</th></tr></thead><tbody>
 <tr><td>5 à 10 vitesses</td><td>0,75</td><td colspan="4">Dérailleur. Park Tool : remplacer la chaîne à 0,75 %.</td></tr>
-<tr><td>11 à 13 vitesses</td><td>0,50</td><td colspan="4">Dérailleur. Park Tool : remplacer la chaîne à 0,5 %.</td></tr>
+<tr><td>11 à 13 vitesses</td><td>0,50</td><td class="w" colspan="4">Shimano, KMC, Campagnolo… Park Tool : remplacer la chaîne à 0,5 %.</td></tr>
+<tr><td>SRAM 12 ou 13 vitesses</td><td>0,80</td><td class="w" colspan="4">Eagle, AXS, Flattop. SRAM : remplacer la chaîne à 0,8 % sur un testeur accepté par SRAM.</td></tr>
 <tr><td>Monovitesse</td><td>1,00</td><td class="w" colspan="4">Une seule vitesse ou pignon fixe. Park Tool : 1 % pour une chaîne à un seul pignon.</td></tr>
 <tr><td>Moyeu à vitesses (chaîne)</td><td>1,00</td><td class="w" colspan="4">Nexus, Alfine, Rohloff… : un seul pignon, on applique le seuil monovitesse. À confirmer : aucun seuil précis trouvé chez Shimano ni Rohloff.</td></tr>
 <tr><td>Courroie</td><td>—</td><td class="w" colspan="4">Pas d&#x27;allongement à mesurer : contrôle visuel (fibres apparentes, dents manquantes, fissures), poulies, tension à la jauge.</td></tr>
@@ -41,7 +44,7 @@
 <h2>SOURCES ET POINTS À FAIRE CONFIRMER</h2>
 <p>Park Tool (parktool.com, Chain Checker CC-4.2 et article When to Replace a Worn Chain) : 0,5 % pour 11 à 13 vitesses, 0,75 % pour 5 à 10 vitesses, 1 % pour une chaîne monovitesse (vérifié en ligne). Rohloff (rohloff.de, manuel SPEEDHUB) : vidange annuelle ou tous les 5000 km, pièces d&#x27;usure listées. Tern (support, entretien de la courroie) : courroie 2 à 4 fois plus durable qu&#x27;une chaîne, jusqu&#x27;à 30 000 km. À CONFIRMER : le seuil de 1 % pour un moyeu à vitesses (aucun chiffre trouvé chez Shimano ni Rohloff, on applique la règle monovitesse) ; la règle « 1 % = cassette à changer » (règle d&#x27;atelier) ; l&#x27;usure plus rapide en vélo électrique (sites de revendeurs). Suis aussi la recommandation du fabricant de la chaîne.</p>
 <h2>Ouvrir les sources</h2>
-<ul><li><a href="https://www.parktool.com/en-us/blog/repair-help/when-to-replace-a-chain-on-a-bicycle" rel="noopener">Park Tool : quand changer la chaîne</a></li></ul>
+<ul><li><a href="https://www.parktool.com/en-us/blog/repair-help/when-to-replace-a-chain-on-a-bicycle" rel="noopener">Park Tool : quand changer la chaîne</a></li><li><a href="https://support.sram.com/hc/en-us/articles/25563525293339-When-should-the-chain-on-my-SRAM-RED-AXS-groupset-be-replaced" rel="noopener">SRAM : quand changer la chaîne</a></li></ul>
 <h2>Dans le même thème</h2><ul class="r"><li><a href="developpement-et-vitesse.html">Développement et vitesse</a></li><li><a href="nombre-de-maillons-de-chaine.html">Nombre de maillons de chaîne</a></li><li><a href="chaines-et-attaches-rapides.html">Chaînes et attaches rapides</a></li><li><a href="ligne-de-chaine-par-standard.html">Ligne de chaîne par standard</a></li><li><a href="cassette-et-corps-de-roue-libre.html">Cassette et corps de roue libre</a></li><li><a href="derailleur-capacite-max.html">Dérailleur (capacité max)</a></li><li><a href="plateaux-et-entraxe-bcd.html">Plateaux et entraxe (BCD)</a></li><li><a href="pedales-et-cales.html">Pédales et cales</a></li><li><a href="reglage-des-derailleurs.html">Réglage des dérailleurs</a></li></ul>
 </main>
 <footer>Outil gratuit pour l’atelier vélo. La notice du fabricant passe toujours en premier.</footer>
